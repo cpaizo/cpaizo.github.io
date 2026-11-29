@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🪄 花仙子 × AI 智慧產品體驗館｜提示詞創作手冊</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7D3C98;
+            --primary-light: #EBDEF0;
+            --accent: #2E86C1;
+            --mint: #1ABC9C;
+            --bg-page: #F8F5FA;
+            --text-dark: #2C3E50;
+            --text-muted: #566573;
+            --border-color: #D7BDE2;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.7;
+            padding: 30px 15px 60px;
+        }
+        .manual-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 24px;
+            box-shadow: 0 12px 35px rgba(125, 60, 152, 0.08);
+            border: 2px solid var(--border-color);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #7D3C98 0%, #A569BD 55%, #F7DC6F 100%);
+            color: #FFFFFF;
+            padding: 45px 35px;
+            text-align: center;
+            position: relative;
+        }
+        header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(4px);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+        header h1 {
+            font-size: 2.1rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+            margin-bottom: 12px;
+        }
+        header p {
+            font-size: 1.05rem;
+            max-width: 680px;
+            margin: 0 auto;
+            opacity: 0.96;
+        }
+        .content {
+            padding: 40px 35px;
+        }
+        .mission-banner {
+            background: #FEF9E7;
+            border-left: 6px solid #F1C40F;
+            padding: 20px 24px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+        }
+        .mission-banner h2 {
+            color: #9A7D0A;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .step-card {
+            border: 2px solid #EFE6F5;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 30px;
+            background: #FFFFFF;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .step-card:hover {
+            box-shadow: 0 6px 20px rgba(125, 60, 152, 0.06);
+        }
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .step-num {
+            background: var(--primary);
+            color: #FFFFFF;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .step-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+        .guide-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+        .guide-list li {
+            padding-left: 24px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        .guide-list li::before {
+            content: "✦";
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        .example-showcase {
+            background: #F9F6FC;
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 16px;
+            border: 1px dashed var(--border-color);
+        }
+        .example-showcase h4 {
+            color: #5B2C6F;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+        .product-sample-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+        .sample-item {
+            background: #FFFFFF;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #E8DAEF;
+        }
+        .sample-item .p-name {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .tag {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+        .voice-script {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background: #FAFAFA;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border-left: 3px solid var(--mint);
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .feature-box {
+            background: #F4F9F9;
+            border: 1px solid #D1F2EB;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .feature-box strong {
+            color: #117864;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.02rem;
+        }
+        .prompt-box-wrapper {
+            background: #212F3D;
+            color: #F8F9F9;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 18px;
+            position: relative;
+        }
+        .prompt-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #34495E;
+        }
+        .prompt-box-header span {
+            font-weight: 700;
+            color: #F7DC6F;
+            font-size: 0.95rem;
+        }
+        .copy-btn {
+            background: #1ABC9C;
+            color: #FFFFFF;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover {
+            background: #16A085;
+        }
+        pre.prompt-code {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Noto Sans TC', monospace;
+            font-size: 0.95rem;
+            line-height: 1.75;
+            color: #ECF0F1;
+        }
+        .highlight-var {
+            color: #F9E79F;
+            font-weight: 700;
+        }
+        .tips-section {
+            background: #EBF5FB;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 30px;
+        }
+        .tips-section h3 {
+            color: #1B4F72;
+            margin-bottom: 12px;
+            font-size: 1.15rem;
+        }
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #F4ECF7;
+            color: #6C3483;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        @media (max-width: 600px) {
+            header { padding: 30px 20px; }
+            header h1 { font-size: 1.6rem; }
+            .content { padding: 25px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="manual-container">
+    <header>
+        <div class="badge">AI 網頁創作與品牌導覽實作課程</div>
+        <h1>🪄 花仙子 × AI 智慧產品體驗館</h1>
+        <p>從認識產品特色出發，一步步寫出你的專屬 AI 提示詞（Prompt），打造會說話的智慧導覽網頁！</p>
+    </header>
+
+    <div class="content">
+        <div class="mission-banner">
+            <h2>📌 任務核心精神：聚焦「產品特色」與「居家生活提案」</h2>
+            <p>本次創作不走商業促銷路線，<strong>全站不設定任何打折、買一送一或優惠券功能</strong>。請同學化身「花仙子品牌導覽員」，透過觀察產品包裝與成分特色，讓 AI 鏡頭與語音系統幫顧客介紹最適合的居家清潔好幫手！</p>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-num">1</div>
+                <div class="step-title">確立體驗館主題與品牌歡迎詞</div>
+            </div>
+            <p>在向 AI 下指令前，先為你的線上體驗館定調，思考你希望顧客一進到網頁時感受到什麼樣的氛圍：</p>
+            <ul class="guide-list">
+                <li><strong>構思專屬館名</strong>：結合花仙子或旗下品牌（如驅塵氏、去味大師、克潮靈、茶樹莊園），取一個有記憶點的名字。例如：「<em>花仙子森林香氛體驗館</em>」或「<em>驅塵氏潔淨魔法實驗室</em>」。</li>
+                <li><strong>撰寫品牌歡迎詞</strong>：用一句溫暖、有質感的標語代替促銷口號，傳達居家潔淨與舒適生活的理念。例如：「<em>讓天然植萃與科技清潔力，為你的家帶來清爽深呼吸的每一天！</em>」</li>
+                <li><strong>宣告課程設計規範</strong>：在提示詞中明確告訴 AI，網頁重點在於「產品特色介紹」，移除所有促銷字眼。</li>
+            </ul>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-num">2</div>
+                <div class="step-title">提煉 3～4 項花仙子產品的「特色標籤」與「語音導覽詞」</div>
+            </div>
+            <p>挑選你想在體驗館展示的花仙子產品，觀察它們的材質、香氛或專利設計，為每樣商品寫出<strong>2 個特色關鍵字</strong>與<strong>一段 20～40 字的 AI 語音介紹詞</strong>（當鏡頭辨識到商品時，網頁就會自動念出來！）：</p>
+
+            <div class="example-showcase">
+                <h4>💡 產品特色撰寫示範（同學可參考此架構自行發揮）：</h4>
+                <div class="product-sample-grid">
+                    <div class="sample-item">
+                        <div class="p-name">1. 驅塵氏黏塵滾輪</div>
+                        <div class="tag-group">
+                            <span class="tag">#斜撕設計不沾手</span>
+                            <span class="tag">#強力黏除毛髮</span>
+                        </div>
+                        <div class="voice-script">「採用貼心斜撕設計，用完一張輕鬆撕除完全不沾手，沙發上的寵物毛髮與灰塵一滾就乾淨！」</div>
+                    </div>
+                    <div class="sample-item">
+                        <div class="p-name">2. 驅塵氏抗菌濕拖巾-木質麝香</div>
+                        <div class="tag-group">
+                            <span class="tag">#天然木質麝香</span>
+                            <span class="tag">#免水桶高效抗菌</span>
+                        </div>
+                        <div class="voice-script">「添加溫潤木質麝香與抗菌配方，不用提水桶就能輕鬆拖地，擦完地板還會散發森林般的清新香氣喔！」</div>
+                    </div>
+                    <div class="sample-item">
+                        <div class="p-name">3. 驅塵氏雙軌密封夾鏈袋</div>
+                        <div class="tag-group">
+                            <span class="tag">#雙軌緊密防漏</span>
+                            <span class="tag">#換季防潮收納</span>
+                        </div>
+                        <div class="voice-script">「擁有雙軌緊密壓條設計，密封效果加倍，無論是食材保鮮還是換季衣物防潮防塵都超級安心！」</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-num">3</div>
+                <div class="step-title">挑選你想加入的「AI 特色導覽功能」</div>
+            </div>
+            <p>為了讓顧客更了解產品優點，請從下方挑選 <strong>2～3 項互動功能</strong>寫進你的提示詞中，讓 AI 幫你升級原本的網頁程式碼：</p>
+
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <strong>🏷️ 彩色產品特色標籤卡</strong>
+                    在展示櫃的每張商品卡片上，自動顯示該產品的特色關鍵字標籤，讓亮點一目了然。
+                </div>
+                <div class="feature-box">
+                    <strong>🗣️ AI 導覽員語音解說</strong>
+                    當鏡頭掃描到商品或點擊卡片時，自動用中文語音念出你撰寫的「產品特色介紹詞」。
+                </div>
+                <div class="feature-box">
+                    <strong>📖 花仙子清潔小百科</strong>
+                    將原本的隱藏評語區，改造成「居家清潔小知識」，隨機分享產品使用小撇步。
+                </div>
+                <div class="feature-box">
+                    <strong>📋 專屬居家清潔方案清單</strong>
+                    按下結帳按鈕後，跳出的視窗會彙整顧客挑選的所有產品名稱與對應的特色亮點。
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-num">4</div>
+                <div class="step-title">設定體驗館的「視覺配色」與「氛圍特效」</div>
+            </div>
+            <p>根據你挑選的花仙子系列主題，為網頁搭配專屬的色彩與結帳飄落特效：</p>
+            <ul class="guide-list">
+                <li><strong>主題色系靈感</strong>：草本茶樹風（<em>森林清新綠</em>）、薰衣草香氛風（<em>夢幻薰衣草紫</em>）、海洋除濕風（<em>清爽海洋藍</em>）、柑橘潔淨風（<em>陽光檸檬黃</em>）。</li>
+                <li><strong>飄落動畫符號（Emoji）</strong>：結帳完成時從畫面頂端飄落的圖案，例如 <code>🌿 ✨ 🌸 💧 🍋 🫧</code>。</li>
+            </ul>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-num">5</div>
+                <div class="step-title">組合你的完整提示詞並交給 AI 生成</div>
+            </div>
+            <p>點擊下方按鈕複製提示詞架構，將 <span style="background:#FEF9E7; padding:2px 6px; border-radius:4px; font-weight:bold; color:#9A7D0A;">【中括號內的說明】</span> 替換成你自己的創意內容，並在最後附上老師提供的原始 HTML 程式碼，送出給 AI 即可！</p>
+
+            <div class="prompt-box-wrapper">
+                <div class="prompt-box-header">
+                    <span>📋 AI 提示詞標準結構範本</span>
+                    <button class="copy-btn" onclick="copyPromptTemplate()">一鍵複製提示詞架構</button>
+                </div>
+                <pre class="prompt-code" id="prompt-template">你好！請幫我修改以下這份「商店網頁生成器」的 HTML 程式碼，改造成我的專屬「花仙子產品特色體驗館」。
+
+【一、品牌定位與課程規範】
+1. 網頁中絕對不能出現任何打折、促銷、買一送一或優惠券字眼，所有文字與功能都要圍繞在「介紹花仙子產品特色與居家清潔用途」。
+2. 商店名稱預設為：<span class="highlight-var">【請輸入你的體驗館名稱】</span>
+3. 歡迎標語預設為：<span class="highlight-var">【請輸入你的品牌歡迎詞】</span>
+
+【二、預設產品與特色資料】
+請將生成器中的預設商品清單修改為以下內容，並為每項商品增加「特色標籤」與「語音介紹詞」欄位：
+- 商品 1：<span class="highlight-var">【商品名稱】</span>｜特色標籤：<span class="highlight-var">【#特色1、#特色2】</span>｜語音介紹詞：「<span class="highlight-var">【20～40字產品特色介紹】</span>」
+- 商品 2：<span class="highlight-var">【商品名稱】</span>｜特色標籤：<span class="highlight-var">【#特色1、#特色2】</span>｜語音介紹詞：「<span class="highlight-var">【20～40字產品特色介紹】</span>」
+- 商品 3：<span class="highlight-var">【商品名稱】</span>｜特色標籤：<span class="highlight-var">【#特色1、#特色2】</span>｜語音介紹詞：「<span class="highlight-var">【20～40字產品特色介紹】</span>」
+
+【三、AI 互動導覽功能升級】
+1. 請在生成器介面補上「➕ 新增商品」按鈕，方便自由擴充產品。
+2. <span class="highlight-var">【請寫入你在步驟三挑選的 2～3 項互動功能，例如：商品卡片顯示彩色特色標籤、鏡頭辨識成功時自動語音朗讀產品介紹詞、結帳後顯示包含產品特色的清潔方案清單】</span>
+
+【四、視覺風格設計】
+請將網頁的主題配色調整為「<span class="highlight-var">【請輸入主題色系，如：森林清新綠】</span>」，結帳時的飄落動畫圖案改為「<span class="highlight-var">【請輸入 3～5 個 Emoji】</span>」。
+
+請保留原本 Teachable Machine 鏡頭辨識與購物車的核心邏輯，並提供修改後的完整 HTML 程式碼：
+
+<span class="highlight-var">【請在此處貼上老師提供的原始 HTML 程式碼】</span></pre>
+            </div>
+
+            <div class="tips-section">
+                <h3>🛠️ 實作測試與除錯小秘訣</h3>
+                <ul class="guide-list">
+                    <li><strong>標籤名稱要完全一致</strong>：網頁裡的「商品名稱」必須跟你在 Teachable Machine 訓練時的類別名稱（Class Name）一字不差，鏡頭才能順利感應喔！</li>
+                    <li><strong>遇到按鈕沒反應怎麼辦？</strong>：如果 AI 修改後的網頁有功能異常，可以直接在同一視窗回覆 AI：「<em>剛剛生成的程式碼中，按下【某某按鈕】沒有反應，請幫我檢查 JavaScript 錯誤並修正</em>」，AI 就會幫你完成除錯。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        花仙子品牌產品導覽 × AI 網頁實作教學手冊｜本教材僅供資訊教育與功能模擬學習使用
+    </footer>
+</div>
+
+<script>
+    function copyPromptTemplate() {
+        const text = document.getElementById('prompt-template').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const btn = document.querySelector('.copy-btn');
+            const originalText = btn.innerText;
+            btn.innerText = '✅ 已複製到剪貼簿！';
+            btn.style.background = '#27AE60';
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = '#1ABC9C';
+            }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
