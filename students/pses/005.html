@@ -1,0 +1,155 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陶小萱 ♡ My World</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:#fff8f7;
+  color:#6e535b;
+  font-family:"Microsoft JhengHei",sans-serif;
+}
+header {
+  text-align:center;
+  padding:75px 20px;
+  background:linear-gradient(135deg,#f8dce5,#fff1e9,#fce5ee);
+}
+header .small { letter-spacing:6px;font-size:12px; }
+h1 { font-size:52px; margin:18px 0; }
+header p { letter-spacing:3px; }
+nav {
+  text-align:center;
+  padding:20px;
+  background:#fff;
+  position:sticky;top:0;
+}
+nav a {
+  color:#a77c8a;
+  text-decoration:none;
+  margin:0 15px;
+}
+main { max-width:1000px;margin:auto;padding:50px 22px; }
+h2 { text-align:center;font-size:27px; }
+.intro { text-align:center;line-height:2;color:#967b82; }
+.photos {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+  margin-top:35px;
+}
+.photo {
+  background:white;
+  padding:12px;
+  border-radius:20px;
+  box-shadow:0 8px 30px #d8b9c344;
+  cursor:pointer;
+}
+.photo img {
+  width:100%;
+  height:390px;
+  object-fit:cover;
+  border-radius:14px;
+  display:block;
+  transition:.3s;
+}
+.photo:hover img { transform:scale(1.02); }
+.caption {text-align:center;padding:12px;}
+footer {
+  text-align:center;
+  padding:40px;
+  background:#f9e5e9;
+  letter-spacing:3px;
+}
+#viewer {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#24191deF;
+  z-index:10;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+#viewer img {
+  max-width:95%;
+  max-height:90vh;
+  object-fit:contain;
+  border-radius:12px;
+}
+#viewer span {
+  position:absolute;right:25px;top:20px;
+  color:white;font-size:35px;cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="small">WELCOME TO MY WORLD</div>
+  <h1>♡ 陶小萱 ♡</h1>
+  <p>MY LITTLE DIARY</p>
+  <div>✿ 生活・回憶・美好 ✿</div>
+</header>
+
+<nav>
+  <a href="#about">ABOUT</a>
+  <a href="#photos">PHOTOS</a>
+</nav>
+
+<main>
+  <section id="about">
+    <h2>♡ ABOUT ME ♡</h2>
+    <p class="intro">
+      歡迎來到陶小萱的小天地！<br>
+      把每個平凡的日子，都變成值得收藏的回憶。
+    </p>
+  </section>
+
+  <section id="photos">
+    <h2>✿ MY PHOTO ALBUM ✿</h2>
+    <div class="photos">
+
+      <div class="photo" onclick="showPhoto(this)">
+        <img
+          src="https://drive.google.com/thumbnail?id=1l-Fr6b6_-wDTGrvxkuLbs0okobJ-vrhX&sz=w1600"
+          alt="陶小萱照片一">
+        <div class="caption">♡ MEMORY 01 ♡</div>
+      </div>
+
+      <div class="photo" onclick="showPhoto(this)">
+        <img
+          src="https://drive.google.com/thumbnail?id=15gRqBTrtSIEMWaD0zSJh3wo-l9L1K62O&sz=w1600"
+          alt="陶小萱照片二">
+        <div class="caption">♡ MEMORY 02 ♡</div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="viewer" onclick="this.style.display='none'">
+  <span>×</span>
+  <img src="" alt="放大照片">
+</div>
+
+<footer>
+  ♡ TAO XIAO XUAN ♡<br><br>
+  Made with love ✿
+</footer>
+
+<script>
+function showPhoto(card) {
+  const viewer = document.getElementById('viewer');
+  viewer.querySelector('img').src =
+    card.querySelector('img').src;
+  viewer.style.display = 'flex';
+}
+</script>
+
+</body>
+</html>
