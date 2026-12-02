@@ -1,1 +1,1339 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王詩晴的貓咪小天地 🐱✨</title>
+    <!-- 引入可愛圓潤的繁體中文字型 -->
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
+        body {
+            font-family: 'Zen Maru Gothic', "Microsoft JhengHei", sans-serif;
+            background-color: #fdf6e9;
+            background-image: 
+                radial-gradient(#e6ccb2 2.5px, transparent 2.5px), 
+                radial-gradient(#f3e5d0 2.5px, #fcf8f2 2.5px);
+            background-size: 44px 44px;
+            background-position: 0 0, 22px 22px;
+            color: #4a3728;
+            line-height: 1.6;
+            padding: 35px 15px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: rgba(255, 253, 249, 0.97);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 12px 32px rgba(168, 124, 86, 0.16);
+            border: 4px solid #d4a373;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 14px;
+            background: linear-gradient(90deg, #d4a373, #faedcd, #f4acb7, #faedcd, #d4a373);
+            border-bottom: 2px solid #bc8a5f;
+        }
+
+        /* 頂部個人資料區塊 */
+        .profile-header {
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 35px;
+        }
+
+        .avatar-wrapper {
+            width: 175px;
+            height: 175px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            padding: 7px;
+            background: linear-gradient(135deg, #bc8a5f, #e6ccb2, #f4acb7);
+            box-shadow: 0 8px 20px rgba(188, 138, 95, 0.3);
+            position: relative;
+        }
+
+        .avatar-wrapper::after {
+            content: "🐱";
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 1.9rem;
+            background: #ffffff;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(74, 55, 40, 0.12);
+            border: 2.5px solid #d4a373;
+            z-index: 2;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            background-color: #faedcd;
+            display: block;
+        }
+
+        /* 純 CSS 繪製「呆萌 Q 版米色小貓咪」 */
+        .cute-cat {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            margin-right: 12px;
+            position: relative;
+            width: 48px;
+            height: 38px;
+            background: #f3d5b5;
+            border-radius: 48% 48% 45% 45%;
+            border: 2.5px solid #6f4e37;
+        }
+
+        .cute-cat::before,
+        .cute-cat::after {
+            content: "";
+            position: absolute;
+            top: -10px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 14px solid #f3d5b5;
+            filter: drop-shadow(0 -2px 0 #6f4e37);
+        }
+
+        .cute-cat::before { left: 3px; transform: rotate(-18deg); }
+        .cute-cat::after { right: 3px; transform: rotate(18deg); }
+
+        .cat-face {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .cat-face::before,
+        .cat-face::after {
+            content: "";
+            position: absolute;
+            top: 12px;
+            width: 5.5px;
+            height: 5.5px;
+            background: #4a3728;
+            border-radius: 50%;
+        }
+
+        .cat-face::before { left: 10px; }
+        .cat-face::after { right: 10px; }
+
+        .cat-mouth {
+            position: absolute;
+            top: 17px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            font-weight: 900;
+            color: #6f4e37;
+            line-height: 1;
+        }
+
+        .cat-blush-l, .cat-blush-r {
+            position: absolute;
+            top: 18px;
+            width: 7px;
+            height: 4px;
+            background: #f4acb7;
+            border-radius: 50%;
+        }
+        .cat-blush-l { left: 4px; }
+        .cat-blush-r { right: 4px; }
+
+        h1 {
+            font-size: 2.3rem;
+            color: #6f4e37;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #faedcd;
+            color: #6f4e37;
+            border: 2px solid #d4a373;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* 內容卡片區塊 */
+        .section {
+            background-color: #fcf7ee;
+            border-radius: 20px;
+            padding: 22px 25px;
+            margin-bottom: 22px;
+            border-left: 7px solid #d4a373;
+            border-top: 1px solid #f3e5d0;
+            border-right: 1px solid #f3e5d0;
+            border-bottom: 1px solid #f3e5d0;
+        }
+
+        .section h2 {
+            font-size: 1.35rem;
+            color: #7f5539;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .photo-card {
+            background: #ffffff;
+            padding: 14px 14px 20px 14px;
+            border-radius: 18px;
+            box-shadow: 0 6px 16px rgba(127, 85, 57, 0.08);
+            text-align: center;
+            max-width: 450px;
+            margin: 12px auto 0;
+            border: 2.5px dashed #d4a373;
+        }
+
+        .life-photo {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .photo-caption {
+            font-size: 0.98rem;
+            color: #9c6644;
+            font-weight: bold;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background-color: #faedcd;
+            color: #6f4e37;
+            border: 1.5px solid #d4a373;
+            padding: 7px 16px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .tag:hover {
+            transform: scale(1.06) rotate(-1deg);
+        }
+
+        .tag:nth-child(even) {
+            background-color: #ffe5ec;
+            color: #a44a63;
+            border-color: #f4acb7;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .fav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #e5989b;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(229, 152, 155, 0.35);
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .fav-btn:hover {
+            background-color: #d67a7e;
+            transform: translateY(-2px);
+        }
+
+        .relax-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #d4a373, #b07d4f);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 25px;
+            font-weight: 900;
+            font-size: 1.05rem;
+            box-shadow: 0 5px 15px rgba(176, 125, 79, 0.35);
+            transition: all 0.2s ease;
+            border: 2px solid #faedcd;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .relax-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.92rem;
+            color: #9c6644;
+            font-weight: bold;
+        }
+
+        /* =========================================
+           🐾 貓咪紓壓樂園（互動彈窗網站）樣式
+        ========================================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(74, 55, 40, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .relax-world {
+            background: #fffdf9;
+            width: 100%;
+            max-width: 700px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 28px;
+            border: 4px solid #d4a373;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            background: #faedcd;
+            border: 2px solid #d4a373;
+            color: #6f4e37;
+            font-weight: 900;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .game-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .tab-btn {
+            background: #faedcd;
+            color: #6f4e37;
+            border: 2px solid #e6ccb2;
+            padding: 7px 12px;
+            border-radius: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn.active {
+            background: #d4a373;
+            color: #fff;
+            border-color: #9c6644;
+        }
+
+        .game-panel {
+            display: none;
+            background: #fcf7ee;
+            border-radius: 20px;
+            padding: 20px;
+            border: 2px dashed #d4a373;
+            min-height: 320px;
+        }
+
+        .game-panel.active {
+            display: block;
+        }
+
+        /* =========================================
+           🧶 遊戲 1：三種造型捏捏樂（毛球 / 圓形貓爪 / 貓咪本貓）
+        ========================================= */
+        .squishy-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0 16px;
+        }
+
+        .type-chip {
+            background: #fff;
+            border: 2px solid #d4a373;
+            color: #6f4e37;
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.92rem;
+        }
+        .type-chip.active {
+            background: #f4acb7;
+            border-color: #a44a63;
+            color: #fff;
+        }
+
+        .squishy-stage {
+            height: 155px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px auto;
+        }
+
+        .squishy-item {
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .squishy-item.squished {
+            transform: scale(1.2, 0.76) translateY(8px);
+        }
+
+        .squishy-item:active {
+            transform: scale(1.28, 0.68) translateY(12px);
+        }
+
+        /* 造型 A：毛球 */
+        .toy-pompom {
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fff5eb, #f3d5b5 55%, #d4a373 100%);
+            border: 3.5px dashed #b07d4f;
+            box-shadow: 0 9px 0 #b07d4f, 0 14px 20px rgba(74, 55, 40, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+        }
+
+        /* 造型 B：圓形貓爪 */
+        .toy-round-paw {
+            width: 138px;
+            height: 138px;
+            border-radius: 50%;
+            background: #fff5f7;
+            border: 4px solid #f4acb7;
+            box-shadow: 0 9px 0 #e5989b, 0 14px 20px rgba(229, 152, 155, 0.25);
+            position: relative;
+        }
+        .rp-toe {
+            position: absolute;
+            width: 22px;
+            height: 26px;
+            background: #f4acb7;
+            border-radius: 50%;
+        }
+        .rp-t1 { top: 28px; left: 22px; transform: rotate(-22deg); }
+        .rp-t2 { top: 16px; left: 45px; transform: rotate(-8deg); }
+        .rp-t3 { top: 16px; right: 45px; transform: rotate(8deg); }
+        .rp-t4 { top: 28px; right: 22px; transform: rotate(22deg); }
+        .rp-pad {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 58px;
+            height: 44px;
+            background: #f4acb7;
+            border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+        }
+
+        /* 造型 C：貓咪本貓 */
+        .toy-cat-body {
+            width: 140px;
+            height: 118px;
+            background: #f3d5b5;
+            border: 4px solid #7f5539;
+            border-radius: 50% 50% 46% 46%;
+            box-shadow: 0 9px 0 #7f5539, 0 14px 20px rgba(74, 55, 40, 0.18);
+            position: relative;
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .toy-cat-body::before,
+        .toy-cat-body::after {
+            content: "";
+            position: absolute;
+            top: -18px;
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-bottom: 26px solid #f3d5b5;
+            filter: drop-shadow(0 -3px 0 #7f5539);
+        }
+        .toy-cat-body::before { left: 10px; transform: rotate(-16deg); }
+        .toy-cat-body::after { right: 10px; transform: rotate(16deg); }
+
+        .reset-btn {
+            margin-top: 10px;
+            background: #ffffff;
+            color: #7f5539;
+            border: 2px solid #d4a373;
+            padding: 7px 18px;
+            border-radius: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        .reset-btn:hover { background: #faedcd; }
+
+        /* =========================================
+           🐱 遊戲 2：嚕貓療癒區（10 種花色）
+        ========================================= */
+        .coat-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin: 10px 0 14px;
+        }
+
+        .coat-btn {
+            background: #fff;
+            border: 1.5px solid #d4a373;
+            color: #6f4e37;
+            padding: 4px 10px;
+            border-radius: 14px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .coat-btn.active {
+            background: #d4a373;
+            color: #fff;
+            border-color: #7f5539;
+        }
+
+        .pet-cat-stage {
+            position: relative;
+            width: 175px;
+            height: 145px;
+            margin: 18px auto 12px;
+            border-radius: 50% 50% 45% 45%;
+            border: 4px solid #5c4033;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 8px 18px rgba(74, 55, 40, 0.15);
+            transition: transform 0.15s, background 0.3s;
+        }
+        .pet-cat-stage:active {
+            cursor: grabbing;
+            transform: scale(1.05, 0.94);
+        }
+
+        /* 嚕貓耳朵 */
+        .pet-ear-l, .pet-ear-r {
+            position: absolute;
+            top: -20px;
+            width: 0;
+            height: 0;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-bottom: 28px solid var(--ear-color, #f3d5b5);
+            filter: drop-shadow(0 -3px 0 #5c4033);
+        }
+        .pet-ear-l { left: 14px; transform: rotate(-16deg); }
+        .pet-ear-r { right: 14px; transform: rotate(16deg); }
+
+        .pet-face-text {
+            font-size: 2.1rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            z-index: 2;
+        }
+
+        .heart-float {
+            position: absolute;
+            top: -15px;
+            right: 10px;
+            font-size: 1.6rem;
+            opacity: 0;
+            transition: opacity 0.2s, transform 0.4s;
+        }
+        .heart-float.show {
+            opacity: 1;
+            transform: translateY(-14px);
+        }
+
+        /* =========================================
+           ⌨️ 遊戲 3：舒壓機械鍵盤
+        ========================================= */
+        .mech-keyboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 380px;
+            margin: 15px auto;
+        }
+
+        .keycap {
+            background: #fff;
+            border: 2px solid #d4a373;
+            border-bottom: 6px solid #b07d4f;
+            border-radius: 12px;
+            padding: 14px 0;
+            font-weight: 900;
+            font-size: 1.05rem;
+            color: #6f4e37;
+            cursor: pointer;
+            user-select: none;
+            transition: 0.08s;
+        }
+
+        .keycap:active, .keycap.pressed {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+            background: #ffe5ec;
+        }
+
+        /* =========================================
+           🪶 遊戲 4：追逗貓棒（打地鼠）
+        ========================================= */
+        .whack-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .ctrl-btn {
+            padding: 6px 16px;
+            border-radius: 15px;
+            border: 2px solid #b07d4f;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            background: #fff;
+            color: #6f4e37;
+        }
+        .ctrl-btn.start { background: #d4a373; color: #fff; }
+
+        .whack-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 330px;
+            margin: 14px auto 0;
+        }
+        .cat-hole {
+            height: 82px;
+            background: #e6ccb2;
+            border-radius: 20px;
+            border: 3px solid #b07d4f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: inset 0 6px 10px rgba(74, 55, 40, 0.2);
+            transition: transform 0.1s;
+        }
+        .cat-hole:active { transform: scale(0.94); }
+
+        /* =========================================
+           🎰 遊戲 5：抽獎扭蛋機 & 🎀 遊戲 6：換裝貓咪
+        ========================================= */
+        .gacha-box { font-size: 4.5rem; margin: 10px 0; }
+        .gacha-shake { animation: shake 0.5s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            50% { transform: rotate(15deg); }
+            75% { transform: rotate(-10deg); }
+        }
+
+        .dressup-stage {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 10px auto;
+            background: #fff;
+            border-radius: 50%;
+            border: 3px solid #d4a373;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+        .cat-hat { position: absolute; top: -8px; font-size: 2.5rem; }
+        .cat-neck { position: absolute; bottom: 8px; font-size: 2.1rem; }
+        .outfit-btns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 個人頭像與基本資料 -->
+        <header class="profile-header">
+            <div class="avatar-wrapper">
+                <img src="https://lh3.googleusercontent.com/d/1LQK_q317aSmhdhEU43JFu332tt0lvBy7" alt="王詩晴的個人照片" class="avatar">
+            </div>
+            <h1>
+                <span class="cute-cat">
+                    <span class="cat-face">
+                        <span class="cat-blush-l"></span>
+                        <span class="cat-mouth">ω</span>
+                        <span class="cat-blush-r"></span>
+                    </span>
+                </span>王詩晴
+            </h1>
+            <span class="badge">🐾 國小六年級 | 暖呼呼的米色貓咪小天地</span>
+        </header>
+
+        <!-- 自我介紹 -->
+        <section class="section">
+            <h2>🐱 關於我</h2>
+            <p>
+                大家好！我是目前就讀六年級的王詩晴。很高興認識大家！<br>
+                我最喜歡軟萌可愛的小貓咪和溫柔的奶油米色，平常在學校喜歡和同學一起學習、探索新事物，希望能在六年級留下最美好、最難忘的回憶！
+            </p>
+        </section>
+
+        <!-- 日常生活與美食時刻 -->
+        <section class="section">
+            <h2>🥐 我的日常美食時刻</h2>
+            <p>享受美食就像小貓咪吃到香噴噴的小魚乾一樣，是一天當中最幸福的事情！</p>
+            <div class="photo-card">
+                <img src="https://lh3.googleusercontent.com/d/1IbR-pNWQmrrLawiOSejacJy-qhsecyCo" alt="王詩晴的吃飯照" class="life-photo">
+                <p class="photo-caption">😋 開動啦！幸福的吃飯時間 🐾✨</p>
+            </div>
+        </section>
+
+        <!-- 興趣與專長 -->
+        <section class="section">
+            <h2>🧶 我的興趣與專長</h2>
+            <div class="tags">
+                <span class="tag">📚 閱讀故事書</span>
+                <span class="tag">🐱 收集貓咪小物</span>
+                <span class="tag">🖌️ 畫畫創作</span>
+                <span class="tag">🍜 品嚐美食</span>
+                <span class="tag">💻 網頁設計</span>
+            </div>
+        </section>
+
+        <!-- 最喜歡的網站與紓壓小遊戲入口 -->
+        <section class="section">
+            <h2>🧸 靈感與紓壓小角落</h2>
+            <p style="margin-bottom: 12px;">
+                平常喜歡在 Pinterest 尋找可愛的 Q 版貓咪插畫與手作靈感；如果讀書累了，歡迎點擊右邊按鈕進入我的<strong>貓咪紓壓小遊戲網站</strong>放鬆一下！
+            </p>
+            <div class="btn-group">
+                <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" class="fav-btn">
+                    📌 前往 Pinterest 逛逛
+                </a>
+                <button type="button" class="relax-btn" onclick="openRelaxModal()">
+                    🐾 進入貓咪紓壓樂園（捏捏樂 / 嚕貓 / 鍵盤 / 逗貓棒 / 抽獎 / 換裝）
+                </button>
+            </div>
+        </section>
+
+        <footer>
+            <p>🐱 © 2026 王詩晴的奶油米色貓咪小天地 🐾</p>
+        </footer>
+    </div>
+
+    <!-- =========================================
+         🐾 互動紓壓網站彈窗
+    ========================================= -->
+    <div class="modal-overlay" id="relaxModal">
+        <div class="relax-world">
+            <button class="close-modal" onclick="closeRelaxModal()" title="關閉">✕</button>
+            <h2 style="color:#6f4e37; font-size:1.55rem;">🐾 詩晴的貓咪紓壓樂園 🐾</h2>
+            <p style="font-size:0.92rem; color:#8c6239;">挑一個喜歡的小遊戲，把煩惱通通按掉吧！</p>
+
+            <!-- 遊戲切換選單 -->
+            <div class="game-tabs">
+                <button class="tab-btn active" onclick="switchGame('squishy', this)">🧶 三款捏捏樂</button>
+                <button class="tab-btn" onclick="switchGame('petting', this)">🐱 嚕貓療癒區</button>
+                <button class="tab-btn" onclick="switchGame('keyboard', this)">⌨️ 舒壓鍵盤</button>
+                <button class="tab-btn" onclick="switchGame('whack', this)">🪶 追逗貓棒</button>
+                <button class="tab-btn" onclick="switchGame('gacha', this)">🎰 幸運抽獎</button>
+                <button class="tab-btn" onclick="switchGame('dressup', this)">🎀 換裝貓咪</button>
+            </div>
+
+            <!-- 1. 三種造型捏捏樂（毛球 / 圓形貓爪 / 貓咪本貓） -->
+            <div class="game-panel active" id="game-squishy">
+                <h3>✨ 選擇你喜歡的捏捏樂 ✨</h3>
+                <div class="squishy-selector">
+                    <button type="button" class="type-chip active" onclick="selectSquishyType('pompom', this)">🧶 軟萌毛球</button>
+                    <button type="button" class="type-chip" onclick="selectSquishyType('roundpaw', this)">🐾 圓形貓爪</button>
+                    <button type="button" class="type-chip" onclick="selectSquishyType('cat', this)">🐱 貓咪本貓</button>
+                </div>
+
+                <div class="squishy-stage">
+                    <!-- 造型 A：毛球 -->
+                    <div class="squishy-item toy-pompom" id="toy-pompom" onclick="squishToy('pompom')">
+                        ✨🧶✨
+                    </div>
+
+                    <!-- 造型 B：圓形貓爪 -->
+                    <div class="squishy-item toy-round-paw" id="toy-roundpaw" style="display:none;" onclick="squishToy('roundpaw')">
+                        <div class="rp-toe rp-t1"></div>
+                        <div class="rp-toe rp-t2"></div>
+                        <div class="rp-toe rp-t3"></div>
+                        <div class="rp-toe rp-t4"></div>
+                        <div class="rp-pad"></div>
+                    </div>
+
+                    <!-- 造型 C：貓咪本貓 -->
+                    <div class="squishy-item toy-cat-body" id="toy-cat" style="display:none;" onclick="squishToy('cat')">
+                        <div style="font-size:1.7rem; font-weight:900; color:#5c4033;">• ω •</div>
+                        <div style="font-size:0.85rem; color:#e5989b; font-weight:bold;">腮紅軟綿綿</div>
+                    </div>
+                </div>
+
+                <p style="font-weight:bold; color:#9c6644; font-size:1.05rem;">
+                    已捏療癒次數：<span id="squishCount">0</span> 下 <span id="meowText"></span>
+                </p>
+                <button type="button" class="reset-btn" onclick="resetSquishy()">🔄 復原歸零</button>
+            </div>
+
+            <!-- 2. 新增：嚕貓療癒區（10 種花色 + 呼嚕 / 喵 / 阿烏 隨機音效） -->
+            <div class="game-panel" id="game-petting">
+                <h3>🐱 選一隻小貓咪來嚕一嚕吧！</h3>
+                <p style="font-size:0.88rem; color:#7f5539;">點擊或用滑鼠在貓咪身上來回撫摸，聽聽牠的反應～</p>
+
+                <!-- 10 種貓咪花色選單 -->
+                <div class="coat-grid" id="coatButtons"></div>
+
+                <!-- 可撫摸的小貓咪舞台 -->
+                <div class="pet-cat-stage" id="petCatStage"
+                     style="background:#f3d5b5; color:#4a3728; --ear-color:#f3d5b5;"
+                     onclick="petTheCat()"
+                     onmousemove="handlePetMove(event)">
+                    <span class="heart-float" id="petHeart">💖</span>
+                    <div class="pet-ear-l" id="petEarL"></div>
+                    <div class="pet-ear-r" id="petEarR"></div>
+                    <div class="pet-face-text" id="petFaceText">• ω •</div>
+                    <div id="petCoatName" style="font-size:0.82rem; font-weight:bold; margin-top:4px; opacity:0.85;">奶油米貓</div>
+                </div>
+
+                <p style="font-weight:bold; color:#a44a63; font-size:1.05rem;" id="petSoundText">
+                    摸摸貓咪，牠會發出「呼嚕」、「喵」或「阿烏」喔！
+                </p>
+            </div>
+
+            <!-- 3. 舒壓機械鍵盤（支援 1~8 鍵盤按鍵） -->
+            <div class="game-panel" id="game-keyboard">
+                <h3>⌨️ 咔噠咔噠！貓咪舒壓鍵盤</h3>
+                <p style="font-size:0.9rem; margin-top:4px;">點擊按鍵或直接敲擊電腦數字鍵 <strong>1 ～ 8</strong>！</p>
+                <div class="mech-keyboard" id="keyboardGrid">
+                    <div class="keycap" data-key="1" onclick="pressKey(this, 523)">1 🐱</div>
+                    <div class="keycap" data-key="2" onclick="pressKey(this, 587)">2 🐟</div>
+                    <div class="keycap" data-key="3" onclick="pressKey(this, 659)">3 🧶</div>
+                    <div class="keycap" data-key="4" onclick="pressKey(this, 698)">4 🐾</div>
+                    <div class="keycap" data-key="5" onclick="pressKey(this, 784)">5 發呆</div>
+                    <div class="keycap" data-key="6" onclick="pressKey(this, 880)">6 放空</div>
+                    <div class="keycap" data-key="7" onclick="pressKey(this, 987)">7 開心</div>
+                    <div class="keycap" data-key="8" onclick="pressKey(this, 1046)">8 喵嗚</div>
+                </div>
+                <p id="keyFeedback" style="color:#a44a63; font-weight:bold;">敲敲看數字 1~8，聽聽清脆的聲音～</p>
+            </div>
+
+            <!-- 4. 追逗貓棒（打地鼠小遊戲） -->
+            <div class="game-panel" id="game-whack">
+                <h3>🪶 追逗貓棒大作戰！</h3>
+                <p style="font-size:0.92rem; font-weight:bold; color:#7f5539; margin-top:4px;">
+                    抓到次數：<span id="whackScore">0</span> 分 ｜ 狀態：<span id="whackStatus">準備開始</span>
+                </p>
+                <div class="whack-controls">
+                    <button type="button" class="ctrl-btn start" onclick="startWhack()">▶ 開始</button>
+                    <button type="button" class="ctrl-btn" onclick="pauseWhack()">⏸ 暫停</button>
+                    <button type="button" class="ctrl-btn" onclick="stopWhack()">⏹ 結束</button>
+                </div>
+                <div class="whack-grid" id="whackGrid">
+                    <div class="cat-hole" onclick="hitHole(0)"></div>
+                    <div class="cat-hole" onclick="hitHole(1)"></div>
+                    <div class="cat-hole" onclick="hitHole(2)"></div>
+                    <div class="cat-hole" onclick="hitHole(3)"></div>
+                    <div class="cat-hole" onclick="hitHole(4)"></div>
+                    <div class="cat-hole" onclick="hitHole(5)"></div>
+                </div>
+            </div>
+
+            <!-- 5. 抽獎遊戲 -->
+            <div class="game-panel" id="game-gacha">
+                <h3>🎰 貓咪幸運扭蛋機</h3>
+                <p style="font-size:0.9rem; margin-top:4px;">抽一顆今天的幸運貓咪扭蛋吧！</p>
+                <div class="gacha-box" id="gachaIcon">🔮</div>
+                <button class="relax-btn" onclick="playGacha()">✨ 轉動扭蛋抽獎！</button>
+                <p id="gachaResult" style="margin-top:15px; font-weight:bold; color:#6f4e37; font-size:1.05rem;"></p>
+            </div>
+
+            <!-- 6. 換裝貓咪 -->
+            <div class="game-panel" id="game-dressup">
+                <h3>🎀 幫小貓咪打扮吧！</h3>
+                <div class="dressup-stage">
+                    <span class="cat-hat" id="catHat">👑</span>
+                    <span>🐱</span>
+                    <span class="cat-neck" id="catNeck">🎀</span>
+                </div>
+                <div class="outfit-btns">
+                    <button class="tab-btn" onclick="setHat('👑')">👑 小皇冠</button>
+                    <button class="tab-btn" onclick="setHat('🎩')">🎩 紳士帽</button>
+                    <button class="tab-btn" onclick="setHat('🌸')">🌸 櫻花髮飾</button>
+                    <button class="tab-btn" onclick="setHat('')">❌ 脫掉頭飾</button>
+                </div>
+                <div class="outfit-btns">
+                    <button class="tab-btn" onclick="setNeck('🎀')">🎀 粉紅領結</button>
+                    <button class="tab-btn" onclick="setNeck('🧣')">🧣 溫暖圍巾</button>
+                    <button class="tab-btn" onclick="setNeck('🔔')">🔔 金色鈴鐺</button>
+                    <button class="tab-btn" onclick="setNeck('')">❌ 脫掉頸飾</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================
+        // 🔊 豐富合成音效系統（毛球 / 貓爪 / 喵 / 呼嚕 / 阿烏）
+        // =========================================
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function ensureAudio() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.12) {
+            ensureAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        // 1. 毛球音效：低頻柔和「噗啾」
+        function playPompomSound() {
+            ensureAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(190, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.18);
+            gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.18);
+        }
+
+        // 2. 圓形貓爪音效：高頻Q彈「啵啾」
+        function playRoundPawSound() {
+            ensureAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(360, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(680, audioCtx.currentTime + 0.14);
+            gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.14);
+        }
+
+        // 3. 貓咪叫聲：「喵～」滑音
+        function playMeowSound() {
+            ensureAudio();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(480, now);
+            osc.frequency.linearRampToValueAtTime(760, now + 0.14);
+            osc.frequency.exponentialRampToValueAtTime(420, now + 0.36);
+
+            gain.gain.setValueAtTime(0.01, now);
+            gain.gain.linearRampToValueAtTime(0.2, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.36);
+        }
+
+        // 4. 嚕貓專屬：「呼嚕嚕～」低頻震動音效
+        function playPurrSound() {
+            ensureAudio();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            const mainGain = audioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(55, now);
+
+            lfo.type = 'sine';
+            lfo.frequency.setValueAtTime(24, now);
+            lfoGain.gain.setValueAtTime(18, now);
+
+            lfo.connect(lfoGain);
+            lfoGain.connect(osc.frequency);
+
+            mainGain.gain.setValueAtTime(0.08, now);
+            mainGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+            osc.connect(mainGain);
+            mainGain.connect(audioCtx.destination);
+
+            osc.start(now);
+            lfo.start(now);
+            osc.stop(now + 0.45);
+            lfo.stop(now + 0.45);
+        }
+
+        // 5. 嚕貓專屬：「阿烏～」撒嬌雙音節
+        function playAwuSound() {
+            ensureAudio();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(380, now);
+            osc.frequency.linearRampToValueAtTime(520, now + 0.15);
+            osc.frequency.linearRampToValueAtTime(640, now + 0.28);
+            osc.frequency.exponentialRampToValueAtTime(350, now + 0.48);
+
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.48);
+        }
+
+        // =========================================
+        // 彈窗與分頁控制
+        // =========================================
+        function openRelaxModal() {
+            document.getElementById('relaxModal').classList.add('active');
+        }
+        function closeRelaxModal() {
+            document.getElementById('relaxModal').classList.remove('active');
+            stopWhack();
+        }
+        function switchGame(gameId, btn) {
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('game-' + gameId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // =========================================
+        // 🧶 1. 三種捏捏樂控制邏輯
+        // =========================================
+        let currentSquishy = 'pompom';
+        let squishTotal = 0;
+
+        function selectSquishyType(type, btn) {
+            currentSquishy = type;
+            document.querySelectorAll('.type-chip').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.getElementById('toy-pompom').style.display = (type === 'pompom') ? 'flex' : 'none';
+            document.getElementById('toy-roundpaw').style.display = (type === 'roundpaw') ? 'block' : 'none';
+            document.getElementById('toy-cat').style.display = (type === 'cat') ? 'flex' : 'none';
+            resetSquishy();
+        }
+
+        function squishToy(type) {
+            squishTotal++;
+            document.getElementById('squishCount').textContent = squishTotal;
+            const el = document.getElementById('toy-' + type);
+            el.classList.add('squished');
+
+            if (type === 'pompom') {
+                playPompomSound();
+                document.getElementById('meowText').textContent = '（噗啾～毛球好軟！）';
+            } else if (type === 'roundpaw') {
+                playRoundPawSound();
+                document.getElementById('meowText').textContent = '（啵啾！粉紅肉球彈彈～）';
+            } else if (type === 'cat') {
+                playMeowSound();
+                document.getElementById('meowText').textContent = '（喵～嗚！被捏扁啦～）';
+            }
+        }
+
+        function resetSquishy() {
+            squishTotal = 0;
+            document.getElementById('squishCount').textContent = '0';
+            document.querySelectorAll('.squishy-item').forEach(item => item.classList.remove('squished'));
+            document.getElementById('meowText').textContent = '（已恢復澎澎原狀✨）';
+            playTone(523, 'sine', 0.1);
+        }
+
+        // =========================================
+        // 🐱 2. 嚕貓療癒區（10 種花色 + 隨機三種音效）
+        // =========================================
+        const catCoats = [
+            { name: '奶油米貓', bg: '#f3d5b5', ear: '#e6ccb2', text: '#4a3728' },
+            { name: '大橘貓', bg: 'linear-gradient(135deg, #ffb74d, #ffe0b2)', ear: '#ffa726', text: '#4a3728' },
+            { name: '三花貓', bg: 'radial-gradient(circle at 25% 30%, #ffb74d 22%, transparent 23%), radial-gradient(circle at 75% 65%, #5d4037 22%, #ffffff 23%)', ear: '#ffb74d', text: '#3e2723' },
+            { name: '賓士貓', bg: 'linear-gradient(180deg, #333333 48%, #ffffff 49%)', ear: '#333333', text: '#d4a373' },
+            { name: '暹羅貓', bg: 'radial-gradient(circle, #6d4c41 25%, #efebe9 75%)', ear: '#4e342e', text: '#fff8e1' },
+            { name: '美短虎斑', bg: 'repeating-linear-gradient(45deg, #cfd8dc, #cfd8dc 10px, #90a4ae 10px, #90a4ae 18px)', ear: '#90a4ae', text: '#263238' },
+            { name: '俄羅斯藍貓', bg: '#90a4ae', ear: '#78909c', text: '#ffffff' },
+            { name: '純白波斯貓', bg: '#ffffff', ear: '#fce4ec', text: '#6f4e37' },
+            { name: '黑貓警長', bg: '#2c2c2c', ear: '#1f1f1f', text: '#fde047' },
+            { name: '焦糖玳瑁貓', bg: 'radial-gradient(circle at 30% 40%, #8d6e63 30%, #d7ccc8 60%, #4e342e 100%)', ear: '#5d4037', text: '#fff3e0' }
+        ];
+
+        // 初始化 10 種花色按鈕
+        const coatContainer = document.getElementById('coatButtons');
+        catCoats.forEach((coat, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'coat-btn' + (idx === 0 ? ' active' : '');
+            btn.textContent = coat.name;
+            btn.onclick = () => selectCatCoat(idx, btn);
+            coatContainer.appendChild(btn);
+        });
+
+        function selectCatCoat(idx, btn) {
+            document.querySelectorAll('.coat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const c = catCoats[idx];
+            const stage = document.getElementById('petCatStage');
+            stage.style.background = c.bg;
+            stage.style.color = c.text;
+            document.getElementById('petEarL').style.borderBottomColor = c.ear;
+            document.getElementById('petEarR').style.borderBottomColor = c.ear;
+            document.getElementById('petCoatName').textContent = c.name;
+            playMeowSound();
+        }
+
+        let lastPetTime = 0;
+        function handlePetMove(e) {
+            const now = Date.now();
+            if (now - lastPetTime > 650) { // 每 0.65 秒撫摸觸發一次
+                lastPetTime = now;
+                petTheCat();
+            }
+        }
+
+        function petTheCat() {
+            const face = document.getElementById('petFaceText');
+            const heart = document.getElementById('petHeart');
+            const soundText = document.getElementById('petSoundText');
+
+            face.textContent = '^ ω ^';
+            heart.classList.add('show');
+
+            // 隨機三種音效：呼嚕 / 喵 / 阿烏
+            const choice = Math.floor(Math.random() * 3);
+            if (choice === 0) {
+                playPurrSound();
+                soundText.textContent = '💕 呼嚕嚕嚕～（小貓咪舒服到開馬達啦！）';
+            } else if (choice === 1) {
+                playMeowSound();
+                soundText.textContent = '🎵 喵～（小貓咪開心地回應你！）';
+            } else {
+                playAwuSound();
+                soundText.textContent = '✨ 阿烏～（小貓咪正在跟你撒嬌呢！）';
+            }
+
+            setTimeout(() => {
+                face.textContent = '• ω •';
+                heart.classList.remove('show');
+            }, 600);
+        }
+
+        // =========================================
+        // ⌨️ 3. 舒壓鍵盤邏輯（支援數字鍵 1~8）
+        // =========================================
+        function pressKey(el, freq) {
+            el.classList.add('pressed');
+            playTone(freq, 'square', 0.08);
+            document.getElementById('keyFeedback').textContent = '✨ 咔噠！按下了「' + el.textContent + '」';
+            setTimeout(() => el.classList.remove('pressed'), 120);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('relaxModal').classList.contains('active')) return;
+            const target = document.querySelector(`.keycap[data-key="${e.key}"]`);
+            if (target) target.click();
+        });
+
+        // =========================================
+        // 🪶 4. 追逗貓棒（打地鼠）邏輯
+        // =========================================
+        let whackTimer = null;
+        let whackScore = 0;
+        let activeHole = -1;
+        let isWhackRunning = false;
+        const toys = ['🪶', '🐭', '🧶', '🐟'];
+
+        function clearHoles() {
+            document.querySelectorAll('.cat-hole').forEach(h => h.textContent = '');
+            activeHole = -1;
+        }
+
+        function startWhack() {
+            if (isWhackRunning) return;
+            isWhackRunning = true;
+            document.getElementById('whackStatus').textContent = '遊戲進行中！快抓！';
+            whackTimer = setInterval(() => {
+                clearHoles();
+                const holes = document.querySelectorAll('.cat-hole');
+                activeHole = Math.floor(Math.random() * holes.length);
+                holes[activeHole].textContent = toys[Math.floor(Math.random() * toys.length)];
+            }, 800);
+        }
+
+        function pauseWhack() {
+            if (!isWhackRunning) return;
+            clearInterval(whackTimer);
+            isWhackRunning = false;
+            document.getElementById('whackStatus').textContent = '已暫停 ⏸';
+        }
+
+        function stopWhack() {
+            clearInterval(whackTimer);
+            isWhackRunning = false;
+            clearHoles();
+            document.getElementById('whackStatus').textContent = '已結束（共抓到 ' + whackScore + ' 分）';
+            whackScore = 0;
+            document.getElementById('whackScore').textContent = '0';
+        }
+
+        function hitHole(index) {
+            if (!isWhackRunning) return;
+            if (index === activeHole) {
+                whackScore++;
+                document.getElementById('whackScore').textContent = whackScore;
+                playTone(784, 'sine', 0.1);
+                clearHoles();
+            }
+        }
+
+        // =========================================
+        // 🎰 5. 抽獎遊戲 & 🎀 6. 換裝貓咪
+        // =========================================
+        const prizes = [
+            '🌟 大吉！獲得「黃金小魚乾」一尾，今天做什麼都超順利！',
+            '🎀 幸運！獲得「草莓奶油貓掌印」，好心情一整天！',
+            '🍀 超吉！獲得「四葉草幸運貓鈴鐺」，考試靈感滿滿！',
+            '🧸 療癒！獲得「軟綿綿雲朵抱枕」，煩惱通通飛走啦！',
+            '🎨 靈感！獲得「彩虹畫筆組」，畫畫創作超有感覺！'
+        ];
+        function playGacha() {
+            const box = document.getElementById('gachaIcon');
+            const res = document.getElementById('gachaResult');
+            box.classList.remove('gacha-shake');
+            void box.offsetWidth;
+            box.classList.add('gacha-shake');
+            playTone(440, 'sine', 0.1);
+            setTimeout(() => playTone(660, 'sine', 0.2), 150);
+            res.textContent = '轉動中...';
+            setTimeout(() => {
+                const win = prizes[Math.floor(Math.random() * prizes.length)];
+                res.textContent = win;
+            }, 500);
+        }
+
+        function setHat(emoji) {
+            document.getElementById('catHat').textContent = emoji;
+            playTone(587, 'sine', 0.1);
+        }
+        function setNeck(emoji) {
+            document.getElementById('catNeck').textContent = emoji;
+            playTone(659, 'sine', 0.1);
+        }
+    </script>
+
+</body>
+</html>
