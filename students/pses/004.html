@@ -1,0 +1,202 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的夢幻紫色小天地 💜</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    text-align: center;
+    color: #704b91;
+    background: linear-gradient(
+        135deg,
+        #f4e6ff,
+        #d9c2ff,
+        #c7a5f5,
+        #f8e2ff
+    );
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 65px 15px;
+    background: linear-gradient(135deg, #c8a5ff, #f1d5ff);
+    border-radius: 0 0 45px 45px;
+}
+
+header h1 {
+    font-size: 35px;
+}
+
+nav {
+    padding: 22px;
+}
+
+nav a {
+    display: inline-block;
+    color: #8055a9;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: #d16bc9;
+}
+
+section {
+    background: rgba(255,255,255,0.8);
+    width: 90%;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px #9d78c955;
+}
+
+h2 {
+    color: #a16bc9;
+}
+
+img {
+    width: 90%;
+    max-width: 400px;
+    border-radius: 20px;
+    margin: 15px auto;
+}
+
+button {
+    border: none;
+    background: #b78be5;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #9364c7;
+    transform: scale(1.05);
+}
+
+footer {
+    padding: 30px;
+}
+
+/* 點擊檸檬動畫 */
+.lemon {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 45px;
+    animation: lemonFly 1.3s ease-out forwards;
+}
+
+@keyframes lemonFly {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%)
+                   scale(0.2) rotate(0deg);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translate(-50%, -100%)
+                   scale(1.5) rotate(40deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -200%)
+                   scale(0.8) rotate(160deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>💜 歡迎來到我的小天地 💜</h1>
+    <p>✨ 這裡記錄我的喜歡與小小夢想 ✨</p>
+    <p>🍋 點擊畫面會出現檸檬喔！</p>
+</header>
+
+<nav>
+    <a href="#pie">🍋 最愛檸檬派</a>
+    <a href="#music">🎵 最愛直笛</a>
+    <a href="#website">🌷 最愛網站</a>
+</nav>
+
+<section id="pie">
+    <h2>🍋 我的最愛：檸檬派</h2>
+    <p>酸酸甜甜的檸檬派，超級好吃！</p>
+
+    <img
+    src="https://drive.google.com/thumbnail?id=1WKMPrA0JNbUlZNF2BHwgL8xSXBB-QYsl&sz=w1000"
+    alt="檸檬派">
+
+    <p>🥧 檸檬派是我的最愛！</p>
+</section>
+
+<section id="music">
+    <h2>🎵 我的興趣：吹直笛</h2>
+    <p>我最喜歡吹直笛，音樂讓我很開心！</p>
+
+    <img
+    src="https://drive.google.com/thumbnail?id=1KUTEgAhrQmfsnc7160P0i8dOgcy4Kzkn&sz=w1000"
+    alt="吹直笛">
+
+    <p>🎶 讓我們一起享受音樂吧！</p>
+</section>
+
+<section id="website">
+    <h2>🌷 我最喜歡的網站</h2>
+    <p>Pinterest 是我喜歡逛的網站！</p>
+
+    <a href="https://www.pinterest.com/"
+       target="_blank" rel="noopener noreferrer">
+       <button>前往 Pinterest ✨</button>
+    </a>
+</section>
+
+<footer>
+    <h3>💜 謝謝來到我的小天地 💜</h3>
+    <p>🍋 每天都有一點甜甜的小幸福 🍋</p>
+</footer>
+
+<script>
+// 點擊畫面，出現檸檬
+document.addEventListener("click", function(event) {
+
+    const lemon = document.createElement("div");
+
+    lemon.className = "lemon";
+    lemon.textContent = "🍋";
+
+    lemon.style.left = event.clientX + "px";
+    lemon.style.top = event.clientY + "px";
+
+    document.body.appendChild(lemon);
+
+    setTimeout(function() {
+        lemon.remove();
+    }, 1300);
+
+});
+</script>
+
+</body>
+</html>
+
