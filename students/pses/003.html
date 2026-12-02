@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zach 的個人網頁</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-accent: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 45%),
+                   radial-gradient(circle at 85% 80%, rgba(129, 140, 248, 0.16), transparent 45%);
+      --card: rgba(30, 41, 59, 0.78);
+      --card-border: rgba(148, 163, 184, 0.18);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --badge-bg: rgba(56, 189, 248, 0.14);
+      --shadow: 0 20px 40px rgba(2, 6, 23, 0.45);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --bg-accent: radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.12), transparent 45%),
+                   radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.12), transparent 45%);
+      --card: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(15, 23, 42, 0.08);
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-accent);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* 頂部工具列 */
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1rem;
+    }
+
+    .theme-btn {
+      background: var(--card);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    /* 玻璃擬態卡片 */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      margin-bottom: 1.75rem;
+    }
+
+    /* 個人主視覺區 */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .avatar-wrap {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      flex-shrink: 0;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.3);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #1e293b;
+    }
+
+    .hero-info h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-info p {
+      color: var(--text-sub);
+      font-size: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      background: var(--badge-bg);
+      color: var(--primary);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* 區塊標題 */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .section-header span {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    /* 個人相簿 */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .photo-item {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.4);
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      group: true;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(transparent, rgba(2, 6, 23, 0.85));
+      color: #f8fafc;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .photo-caption a {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+
+    .photo-caption a:hover {
+      text-decoration: underline;
+    }
+
+    /* 喜歡的網站卡片 */
+    .fav-site {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 18px;
+      border: 1px solid var(--card-border);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1));
+      flex-wrap: wrap;
+    }
+
+    .fav-site-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .site-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fav-site-info h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .fav-site-info p {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      word-break: break-all;
+    }
+
+    .visit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.7rem 1.3rem;
+      border-radius: 12px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .visit-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* 燈箱放大預覽 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 100;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 85vh;
+      border-radius: 16px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .tags {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <button class="theme-btn" id="themeToggle">☀️ 切換淺色模式</button>
+    </div>
+
+    <!-- 個人簡介 -->
+    <section class="card hero">
+      <div class="avatar-wrap">
+        <img
+          src="https://drive.google.com/thumbnail?id=1gjJdXwlL74O7_9RnJrWZdkXlLc9-yWls&sz=w1000"
+          alt="Zach 個人頭像"
+          onerror="this.onerror=null; this.src='https://placehold.co/300x300/1e293b/38bdf8?text=Zach';"
+        />
+      </div>
+      <div class="hero-info">
+        <h1>Hi, I'm Zach 👋</h1>
+        <p>歡迎來到我的個人小天地！平時喜歡逛網頁、玩輕鬆有趣的線上小遊戲。</p>
+        <div class="tags">
+          <span class="tag">#Zach</span>
+          <span class="tag">#IO遊戲玩家</span>
+          <span class="tag">#個人主頁</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 個人照片牆 -->
+    <section class="card">
+      <div class="section-header">
+        <h2>📸 個人照片</h2>
+        <span>點擊照片可放大檢視</span>
+      </div>
+
+      <div class="photo-grid">
+        <!-- 第一張照片 -->
+        <div class="photo-item" data-full="https://drive.google.com/thumbnail?id=1gjJdXwlL74O7_9RnJrWZdkXlLc9-yWls&sz=w1200">
+          <img
+            src="https://drive.google.com/thumbnail?id=1gjJdXwlL74O7_9RnJrWZdkXlLc9-yWls&sz=w1000"
+            alt="Zach 個人照片 1"
+            onerror="this.onerror=null; this.src='https://placehold.co/800x600/1e293b/38bdf8?text=Photo+1+(請開啟雲端連結檢視權限)';"
+          />
+          <div class="photo-caption">
+            <span>個人照片 #1</span>
+            <a href="https://drive.google.com/file/d/1gjJdXwlL74O7_9RnJrWZdkXlLc9-yWls/view?usp=drive_link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">雲端原圖 ↗</a>
+          </div>
+        </div>
+
+        <!-- 第二張照片 -->
+        <div class="photo-item" data-full="https://drive.google.com/thumbnail?id=10MsoQPki_Z6LMphfLK30MzJgKzxdrf2j&sz=w1200">
+          <img
+            src="https://drive.google.com/thumbnail?id=10MsoQPki_Z6LMphfLK30MzJgKzxdrf2j&sz=w1000"
+            alt="Zach 個人照片 2"
+            onerror="this.onerror=null; this.src='https://placehold.co/800x600/1e293b/818cf8?text=Photo+2+(請開啟雲端連結檢視權限)';"
+          />
+          <div class="photo-caption">
+            <span>個人照片 #2</span>
+            <a href="https://drive.google.com/file/d/10MsoQPki_Z6LMphfLK30MzJgKzxdrf2j/view?usp=drive_link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">雲端原圖 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 喜歡的網站 -->
+    <section class="card">
+      <div class="section-header">
+        <h2>🎮 我喜歡的網站</h2>
+        <span>最常造訪的遊戲平台</span>
+      </div>
+
+      <div class="fav-site">
+        <div class="fav-site-info">
+          <div class="site-icon">🕹️</div>
+          <div>
+            <h3>MSN Play — IO 遊戲專區</h3>
+            <p>https://www.msn.com/zh-tw/play/io</p>
+          </div>
+        </div>
+        <a
+          class="visit-btn"
+          href="https://www.msn.com/zh-tw/play/io"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          前往網站 ↗
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Zach's Personal Page
+    </footer>
+  </div>
+
+  <!-- 圖片放大燈箱 -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="放大預覽" />
+  </div>
+
+  <script>
+    // 深色 / 淺色主題切換
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      const isLight = document.body.classList.contains("light");
+      themeToggle.textContent = isLight ? "🌙 切換深色模式" : "☀️ 切換淺色模式";
+    });
+
+    // 點擊照片放大預覽
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    document.querySelectorAll(".photo-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        lightboxImg.src = item.dataset.full;
+        lightbox.classList.add("active");
+      });
+    });
+
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("active");
+    });
+  </script>
+</body>
+</html>
