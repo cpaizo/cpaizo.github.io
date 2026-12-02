@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高梓芯的個人小天地</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: linear-gradient(135deg, #fff5f7 0%, #fff0db 100%);
+      color: #4a4a4a;
+      line-height: 1.6;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(255, 154, 158, 0.2);
+      overflow: hidden;
+    }
+    header {
+      background: linear-gradient(120deg, #ff9a9e 0%, #fecfef 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    header h1 {
+      font-size: 2.2em;
+      letter-spacing: 2px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.15);
+    }
+    .badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.3);
+      padding: 5px 15px;
+      border-radius: 20px;
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 1em;
+    }
+    .content {
+      padding: 35px;
+    }
+    section {
+      margin-bottom: 35px;
+    }
+    h2 {
+      color: #ff758c;
+      border-left: 5px solid #ff758c;
+      padding-left: 12px;
+      margin-bottom: 18px;
+      font-size: 1.4em;
+    }
+    .about-text {
+      background-color: #fff9fa;
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px dashed #ffb6c1;
+    }
+    .photo-gallery {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .photo-card {
+      flex: 1 1 300px;
+      max-width: 340px;
+      background: #fff;
+      padding: 12px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .photo-card:hover {
+      transform: translateY(-5px);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      background-color: #f8f8f8;
+    }
+    .photo-card p {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #666;
+    }
+    .fav-box {
+      text-align: center;
+      background-color: #fff8e7;
+      padding: 25px;
+      border-radius: 16px;
+      border: 1px solid #ffe4b5;
+    }
+    .btn-link {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 28px;
+      background-color: #ff9f43;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(255, 159, 67, 0.3);
+      transition: background-color 0.3s, transform 0.2s;
+    }
+    .btn-link:hover {
+      background-color: #ee5253;
+      transform: scale(1.05);
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #fafafa;
+      color: #999;
+      font-size: 0.9em;
+      border-top: 1px solid #eee;
+    }
+
+    /* 彩色星星特效樣式 */
+    .click-star {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      z-index: 9999;
+      animation: starFly 0.85s ease-out forwards;
+    }
+
+    @keyframes starFly {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(180deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>高梓芯的個人網頁</h1>
+      <div class="badge">✨ 國小六年級 ✨</div>
+    </header>
+
+    <div class="content">
+      <section>
+        <h2>關於我</h2>
+        <div class="about-text">
+          <p>嗨！大家好，我是<strong>高梓芯</strong>，目前就讀國小六年級。</p>
+          <p>歡迎來到我的專屬網頁！在這裡你可以看到我的生活照片，還有我平常最喜歡逛的網站推薦喔！（試著在網頁上到處點點看，會有彩色星星飛出來喔！）</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>我的個人照片</h2>
+        <div class="photo-gallery">
+          <div class="photo-card">
+            <img src="https://drive.google.com/thumbnail?id=1w4xVQzpVYE51FXWge10sXGdrTGseW3bZ&sz=w1000" alt="高梓芯的個人照片 1">
+            <p>📸 個人照 1</p>
+          </div>
+          <div class="photo-card">
+            <img src="https://drive.google.com/thumbnail?id=1xBV4osE9m2wf4zwJoU8xK6OGJxK5p4YY&sz=w1000" alt="高梓芯的個人照片 2">
+            <p>📸 個人照 2</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>我最喜歡的網頁</h2>
+        <div class="fav-box">
+          <p>🍳 平常我最喜歡玩的烹飪料理小遊戲網站：</p>
+          <a href="https://4388.fun/c/cooking" target="_blank" rel="noopener noreferrer" class="btn-link">
+            前往烹飪遊戲網頁 👉
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      © 2026 高梓芯的個人網頁 | 製作於六年級
+    </footer>
+  </div>
+
+  <!-- 滑鼠點擊產生彩色星星 -->
+  <script>
+    document.addEventListener('click', function(e) {
+      const colors = ['#ff6b81', '#ff9f43', '#feca57', '#1dd1a1', '#54a0ff', '#a29bfe', '#ff9ff3'];
+      const shapes = ['★', '✦', '✧', '✩'];
+      const starCount = 8;
+
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('span');
+        star.className = 'click-star';
+        star.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+        star.style.color = colors[Math.floor(Math.random() * colors.length)];
+        
+        const size = Math.floor(Math.random() * 13) + 14;
+        star.style.fontSize = size + 'px';
+
+        star.style.left = e.clientX + 'px';
+        star.style.top = e.clientY + 'px';
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 70 + 30;
+        star.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+        star.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
+
+        document.body.appendChild(star);
+
+        setTimeout(() => {
+          star.remove();
+        }, 850);
+      }
+    });
+  </script>
+
+</body>
+</html>
