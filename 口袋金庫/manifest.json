@@ -1,0 +1,10 @@
+{
+  "name": "財脈｜WealthPulse",
+  "short_name": "財脈帳本",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#ffa64d",
+  "orientation": "portrait-primary",
+  "icons": []
+}
