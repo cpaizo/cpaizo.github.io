@@ -6,5 +6,16 @@
   "background_color": "#faf7f2",
   "theme_color": "#ffa64d",
   "orientation": "portrait-primary",
-  "icons": []
+  "icons": [
+    {
+      "src": "./hxh.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "./hxh.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
 }
