@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企業贊助與 ESG 教育合作簡報｜AI 時代國小教師數位教學增能計畫</title>
+  <style>
+    :root {
+      --bg-canvas: #eef2f5;
+      --slide-bg: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #0369a1;
+      --accent-soft: #f0f9ff;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --border: #cbd5e1;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 簡報頂部控制列 */
+    .deck-topbar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .deck-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+    }
+
+    .deck-tag {
+      background: rgba(94, 234, 212, 0.15);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, #0369a1 0%, #0f766e 100%);
+      border-color: transparent;
+    }
+
+    .slide-indicator {
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0 8px;
+      color: #e2e8f0;
+    }
+
+    /* 簡報主舞台 */
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 20px 14px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      background: var(--slide-bg);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid #dbe4ee;
+      padding: 40px 48px 34px;
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    /* 封面頁樣式 */
+    .slide.cover {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 62%, #0f766e 100%);
+      color: #ffffff;
+      border: none;
+      justify-content: center;
+      padding: 52px 60px;
+    }
+
+    .cover-kicker {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #99f6e4;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .cover h1 {
+      margin: 0 0 14px;
+      font-size: 2.55rem;
+      line-height: 1.24;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .cover .subtitle {
+      margin: 0 0 28px;
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 840px;
+      line-height: 1.5;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .cover-meta-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .cover-meta-card .m-lbl {
+      display: block;
+      font-size: 0.8rem;
+      color: #99f6e4;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .cover-meta-card .m-val {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* 內容投影片標頭與頁尾 */
+    .slide-header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .slide-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .slide-num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .slide-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .slide-section-tag {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #bae6fd;
+      padding: 3px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .course-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0369a1 0%, #0f766e 100%);
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+
+    .course-link-pill:hover {
+      opacity: 0.9;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .slide-footer {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .slide-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .slide-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* 卡片與排版元件 */
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .cols-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .p-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .p-card.sky {
+      border-top-color: var(--accent);
+      background: #f8fbff;
+    }
+
+    .p-card.amber {
+      border-top-color: var(--amber);
+      background: #fffdf8;
+    }
+
+    .p-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .p-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    ul.clean-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+
+    .callout {
+      background: var(--primary-soft);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 14px;
+      font-size: 0.95rem;
+      line-height: 1.52;
+      color: #0f172a;
+    }
+
+    /* 簡報表格 */
+    table.deck-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.deck-table th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border: 1px solid var(--primary-dark);
+    }
+
+    table.deck-table td {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+      line-height: 1.4;
+      color: #1e293b;
+    }
+
+    table.deck-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    table.deck-table tr.total-row td {
+      background: var(--primary-soft);
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-top: 2px solid var(--primary);
+    }
+
+    .num-col {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* 底部縮圖導覽列 */
+    .slide-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 20px 24px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .dot-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dot-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* 列印／匯出講義模式：展開所有投影片 */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .deck-topbar, .slide-strip {
+        display: none !important;
+      }
+      .stage-wrap {
+        display: block;
+        padding: 0;
+      }
+      .slide {
+        display: flex !important;
+        width: 100%;
+        max-width: none;
+        aspect-ratio: auto;
+        min-height: 92vh;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        border-radius: 0;
+        margin-bottom: 24px;
+        page-break-after: always;
+        break-after: page;
+        padding: 28px 32px;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .slide {
+        aspect-ratio: auto;
+        min-height: 540px;
+        padding: 26px 22px;
+      }
+      .cover {
+        padding: 34px 26px;
+      }
+      .cover h1 {
+        font-size: 1.85rem;
+      }
+      .cover-meta-grid, .cols-3, .cols-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="deck-topbar">
+    <div class="deck-brand">
+      <span>社團法人科丁聯盟協會</span>
+      <span class="deck-tag">企業贊助與 ESG 教育合作簡報</span>
+    </div>
+    <div class="deck-controls">
+      <button class="ctrl-btn" id="prevBtn" onclick="changeSlide(-1)">◀ 上一頁</button>
+      <span class="slide-indicator" id="slideIndicator">第 1 / 7 頁</span>
+      <button class="ctrl-btn" id="nextBtn" onclick="changeSlide(1)">下一頁 ▶</button>
+      <button class="ctrl-btn primary" onclick="window.print()">🖨️ 匯出／列印全部投影片</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+
+    <!-- 投影片 1：封面 -->
+    <section class="slide cover active" data-slide="0">
+      <div>
+        <div class="cover-kicker">公益教育專案 × 企業 ESG 合作提案</div>
+        <h1>AI 時代國小教師數位教學增能計畫</h1>
+        <p class="subtitle">
+          《AI × 單檔 HTML 互動教具》初階五單元建置推廣與「連接資料庫」生活應用延伸
+        </p>
+      </div>
+      <div class="cover-meta-grid">
+        <div class="cover-meta-card">
+          <span class="m-lbl">提案單位</span>
+          <span class="m-val">社團法人科丁聯盟協會</span>
+        </div>
+        <div class="cover-meta-card">
+          <span class="m-lbl">專案進度</span>
+          <span class="m-val">初階 5 單元完成／進階規劃中</span>
+        </div>
+        <div class="cover-meta-card">
+          <span class="m-lbl">適用對象</span>
+          <span class="m-val">國小第一線教師與中高年級學生</span>
+        </div>
+        <div class="cover-meta-card">
+          <span class="m-lbl">建議贊助基準</span>
+          <span class="m-val">新台幣 200,000 元（標準推廣版）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 投影片 2：專案背景與現場痛點 -->
+    <section class="slide" data-slide="1">
+      <div>
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-num">01</span>
+            <h2 class="slide-title">專案背景與教育現場痛點</h2>
+          </div>
+          <span class="slide-section-tag">為什麼需要這套教材？</span>
+        </div>
+        <div class="slide-body">
+          <div class="cols-3">
+            <div class="p-card">
+              <h3>工具更迭過快，教師難落地</h3>
+              <p>AI 工具介面頻繁改版，許多國小教師缺乏程式背景，也找不到貼合課綱與年級程度的互動素材，備課門檻高。</p>
+            </div>
+            <div class="p-card sky">
+              <h3>易淪於模仿或盲信輸出</h3>
+              <p>只給固定範例容易讓學生照抄或三選一；缺少「拆解 → 下指令 → 驗證抓蟲」流程，學生難真正理解邏輯與合理性。</p>
+            </div>
+            <div class="p-card amber">
+              <h3>需要零成本、可離線教具</h3>
+              <p>部分商用工具需付費、綁帳號或高度依賴網路。單檔 HTML 開檔即可操作，更貼近教室與偏鄉設備現況。</p>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>科丁聯盟協會定位：</strong>協助國小教師以低門檻快速上手，引導學生把 AI 作為「思考、拆解與驗證」的學習夥伴。
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>社團法人科丁聯盟協會｜企業贊助計畫書</span>
+        <span>1 / 7</span>
+      </div>
+    </section>
+
+    <!-- 投影片 3：初階課程架構（前導＋5 單元） -->
+    <section class="slide" data-slide="2">
+      <div>
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-num">02</span>
+            <h2 class="slide-title">初階課程架構與現階段成果（共 5 單元）</h2>
+          </div>
+          <div class="slide-header-right">
+            <a class="course-link-pill" href="https://cpaizo.github.io/Coding/index.html" target="_blank" rel="noopener noreferrer">🔗 課程總覽入口 ↗</a>
+            <span class="slide-section-tag">已完成核心建置</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <table class="deck-table">
+            <thead>
+              <tr>
+                <th style="width: 15%;">階段</th>
+                <th style="width: 28%;">課程主題</th>
+                <th style="width: 31%;">教學與技術重點</th>
+                <th style="width: 26%;">學生／課堂思維訓練</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>前導課程</strong></td>
+                <td>工具與檔案操作暖身</td>
+                <td>輕量編輯器、副檔名與「編輯／瀏覽」差異</td>
+                <td>檔案管理與單檔運作基礎</td>
+              </tr>
+              <tr>
+                <td><strong>單元 01</strong></td>
+                <td>《黃鶴樓》紙本閱讀與互動網頁</td>
+                <td>拆解景色、時間、情感與關鍵詞，寫提示詞</td>
+                <td>打破三選一模仿框架</td>
+              </tr>
+              <tr>
+                <td><strong>單元 02</strong></td>
+                <td>《冰塊融化與水溫變化模擬器》</td>
+                <td>調整環境溫度、水量與容器隔熱變因</td>
+                <td>一次只改一變因與科學抓蟲</td>
+              </tr>
+              <tr>
+                <td><strong>單元 03</strong></td>
+                <td>《個人自我介紹網頁》與雲端連結</td>
+                <td>雲端資料夾、檢視權限、複製連結與嵌入</td>
+                <td>連結分享權限與個資安全</td>
+              </tr>
+              <tr>
+                <td><strong>單元 04</strong></td>
+                <td>《班級投票與閱讀／習慣統計》</td>
+                <td>即時投票長條圖與每週閱讀／習慣分類統計</td>
+                <td>總數、比例、平均與分類判讀</td>
+              </tr>
+              <tr>
+                <td><strong>單元 05</strong></td>
+                <td>《班級永續行動方案挑選》</td>
+                <td>有限點數預算挑選方案並看剩餘與影響</td>
+                <td>有限資源取捨與理由表達</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>初階課程架構與現階段成果（共 5 單元）：<a href="https://cpaizo.github.io/Coding/index.html" target="_blank" rel="noopener noreferrer">https://cpaizo.github.io/Coding/index.html</a></span>
+        <span>2 / 7</span>
+      </div>
+    </section>
+
+    <!-- 投影片 4：未來進階藍圖（連接資料庫） -->
+    <section class="slide" data-slide="3">
+      <div>
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-num">03</span>
+            <h2 class="slide-title">未來進階藍圖：「連接資料庫」生活應用</h2>
+          </div>
+          <span class="slide-section-tag">跨次儲存 × 長期累積</span>
+        </div>
+        <div class="slide-body">
+          <div class="cols-2">
+            <div class="p-card">
+              <h3>生活與個人管理應用範例</h3>
+              <ul class="clean-list">
+                <li><strong>《個人理財與零用錢記帳本》</strong>：紀錄收支、儲蓄目標與類別統計，跨次開啟保留餘額。</li>
+                <li><strong>《每週閱讀與好習慣打卡牆》</strong>：跨週累積閱讀分鐘數與習慣打卡，看見成長軌跡。</li>
+                <li><strong>《健康飲食與作息觀察日誌》</strong>：連續記錄餐點、睡眠與心情，觀察作息關聯。</li>
+              </ul>
+            </div>
+            <div class="p-card sky">
+              <h3>班級、家庭與探究紀錄應用範例</h3>
+              <ul class="clean-list">
+                <li><strong>《班級／家庭物品借還管理系統》</strong>：登錄圖書角或器材借還狀態，清楚追蹤流轉。</li>
+                <li><strong>《校園／社區生態觀察紀錄庫》</strong>：針對同一觀察點多次紀錄，累積長期探究資料。</li>
+                <li><strong>《活動預算與待辦清單小管家》</strong>：分次填寫準備項目與花費明細，掌握預算與進度。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>先期規劃內涵：</strong>先確立「進階單元架構（學習路線與資安提醒）」與「生活應用範例規格雛型（如個人理財欄位、功能與初步原型）」，確認順暢後再全面擴充。
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>從單檔當下互動，延伸至具備歷史紀錄與查詢的生活工具</span>
+        <span>3 / 7</span>
+      </div>
+    </section>
+
+    <!-- 投影片 5：執行期程規劃 -->
+    <section class="slide" data-slide="4">
+      <div>
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-num">04</span>
+            <h2 class="slide-title">執行期程規劃（以六個月為例）</h2>
+          </div>
+          <span class="slide-section-tag">三階段穩健推進</span>
+        </div>
+        <div class="slide-body">
+          <table class="deck-table">
+            <thead>
+              <tr>
+                <th style="width: 16%;">執行階段</th>
+                <th style="width: 17%;">建議時程</th>
+                <th style="width: 39%;">主要工作項目</th>
+                <th style="width: 28%;">階段產出</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>第一階段</strong></td>
+                <td>第 1～2 個月</td>
+                <td>初階前導＋5 單元教案與單檔 HTML 範例優化、跨瀏覽器與離線測試、課程總覽與清單維運</td>
+                <td>完整初階教材包、穩定可離線互動範例與課程入口</td>
+              </tr>
+              <tr>
+                <td><strong>第二階段</strong></td>
+                <td>第 3～4 個月</td>
+                <td>辦理國小教師增能研習工作坊、收集第一線教學回饋與常見問題排除指引</td>
+                <td>教師研習紀錄、教學回饋修正版手冊</td>
+              </tr>
+              <tr>
+                <td><strong>第三階段</strong></td>
+                <td>第 5～6 個月</td>
+                <td>規劃「連接資料庫」進階單元架構與生活應用範例規格雛型，並完成專案結案</td>
+                <td>進階單元架構藍圖與生活應用範例規格雛型</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>兼顧初階教師上手落地與進階資料庫課程銜接</span>
+        <span>4 / 7</span>
+      </div>
+    </section>
+
+    <!-- 投影片 6：經費預算編列 -->
+    <section class="slide" data-slide="5">
+      <div>
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-num">05</span>
+            <h2 class="slide-title">經費預算編列（標準推廣版 NT$ 200,000）</h2>
+          </div>
+          <span class="slide-section-tag">可依 ESG 規模彈性調整</span>
+        </div>
+        <div class="slide-body">
+          <table class="deck-table">
+            <thead>
+              <tr>
+                <th style="width: 28%;">預算項目</th>
+                <th style="width: 18%;">估算基準</th>
+                <th class="num-col" style="width: 12%;">金額 (NT$)</th>
+                <th class="num-col" style="width: 8%;">占比</th>
+                <th style="width: 34%;">經費用途說明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. 課程教案與提示詞架構研發</td>
+                <td>前導＋5 單元審修</td>
+                <td class="num-col">38,000</td>
+                <td class="num-col">19.0%</td>
+                <td>統整目標、流程、提示詞骨架與抓蟲檢核表</td>
+              </tr>
+              <tr>
+                <td>2. 單檔 HTML 互動範例開發測試</td>
+                <td>程式與防呆驗證</td>
+                <td class="num-col">52,000</td>
+                <td class="num-col">26.0%</td>
+                <td>零外部套件依賴、計算防呆與離線測試</td>
+              </tr>
+              <tr>
+                <td>3. 國小教師增能研習工作坊</td>
+                <td>規劃、講師與回饋</td>
+                <td class="num-col">36,000</td>
+                <td class="num-col">18.0%</td>
+                <td>辦理教師增能說明／實作場次與蒐集回饋</td>
+              </tr>
+              <tr>
+                <td>4. 課程總覽入口與教材包彙整</td>
+                <td>平台維運與整理</td>
+                <td class="num-col">34,000</td>
+                <td class="num-col">17.0%</td>
+                <td>維持課程總覽與索引順暢，彙整教材包</td>
+              </tr>
+              <tr>
+                <td>5. 進階「連接資料庫」先期規劃</td>
+                <td>架構與範例雛型</td>
+                <td class="num-col">25,000</td>
+                <td class="num-col">12.5%</td>
+                <td>規劃資料庫串接架構與個人理財等範例雛型</td>
+              </tr>
+              <tr>
+                <td>6. 專案行政與測試雜支</td>
+                <td>測試與行政庶務</td>
+                <td class="num-col">15,000</td>
+                <td class="num-col">7.5%</td>
+                <td>測試資源、文件印製與專案協調行政費用</td>
+              </tr>
+              <tr class="total-row">
+                <td>合計</td>
+                <td>標準推廣版總計</td>
+                <td class="num-col">200,000</td>
+                <td class="num-col">100.0%</td>
+                <td>可依企業需求提供正式收據與執行紀錄</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>另可依企業推動規模調整為精實版（約 12～15 萬元）或完整擴充版（約 38～50 萬元）</span>
+        <span>5 / 7</span>
+      </div>
+    </section>
+
+    <!-- 投影片 7：預期效益與企業贊助回饋 -->
+    <section class="slide" data-slide="6">
+      <div>
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-num">06</span>
+            <h2 class="slide-title">預期效益與企業贊助回饋</h2>
+          </div>
+          <span class="slide-section-tag">攜手推動數位教育</span>
+        </div>
+        <div class="slide-body">
+          <div class="cols-2">
+            <div class="p-card">
+              <h3>教育與學習成效</h3>
+              <ul class="clean-list">
+                <li><strong>降低教師導入門檻</strong>：單檔範例與提示詞引導，縮短備課與試錯時間。</li>
+                <li><strong>培養思辨與抓蟲力</strong>：從閱讀轉譯、變因實驗、資料統計到資源取捨，先想再做並驗證結果。</li>
+                <li><strong>延伸生活實務素養</strong>：銜接連接資料庫的理財與習慣應用，讓技能走入日常。</li>
+              </ul>
+            </div>
+            <div class="p-card sky">
+              <h3>企業 ESG 與合作回饋</h3>
+              <ul class="clean-list">
+                <li><strong>品牌與教育夥伴露出</strong>：於課程總覽、教學手冊與研習文宣露出贊助單位名稱。</li>
+                <li><strong>ESG 教育倡議呼應</strong>：支持第一線教師數位增能、科普與永續思辨推廣。</li>
+                <li><strong>彈性合作洽談</strong>：可依贊助規模協商辦理主題示範場次或後續進階合作。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>誠摯邀請貴企業成為教育夥伴：</strong>與社團法人科丁聯盟協會一同陪伴國小老師與學生，在 AI 時代穩健培養思考與創作能力。
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>社團法人科丁聯盟協會｜感謝貴企業支持</span>
+        <span>6 / 7</span>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="slide-strip" aria-label="投影片快速切換">
+    <button class="dot-btn active" onclick="goToSlide(0)">封面</button>
+    <button class="dot-btn" onclick="goToSlide(1)">01 背景痛點</button>
+    <button class="dot-btn" onclick="goToSlide(2)">02 初階五單元</button>
+    <button class="dot-btn" onclick="goToSlide(3)">03 進階資料庫</button>
+    <button class="dot-btn" onclick="goToSlide(4)">04 執行期程</button>
+    <button class="dot-btn" onclick="goToSlide(5)">05 經費預算</button>
+    <button class="dot-btn" onclick="goToSlide(6)">06 效益與回饋</button>
+  </nav>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".dot-btn");
+    const indicator = document.getElementById("slideIndicator");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    let currentIndex = 0;
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentIndex].classList.remove("active");
+      dots[currentIndex].classList.remove("active");
+      currentIndex = index;
+      slides[currentIndex].classList.add("active");
+      dots[currentIndex].classList.add("active");
+      indicator.textContent = `第 ${currentIndex + 1} / ${slides.length} 頁`;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === slides.length - 1;
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentIndex + delta);
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "PageDown") {
+        changeSlide(1);
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        changeSlide(-1);
+      }
+    });
+
+    goToSlide(0);
+  </script>
+</body>
+</html>
