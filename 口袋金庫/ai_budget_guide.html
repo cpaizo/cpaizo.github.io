@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跟 AI 對談做出理財系統｜Step-by-Step 教學手冊</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --bg-warm: #fff1de;
+      --card: #ffffff;
+      --ink: #2b2825;
+      --muted: #6b645c;
+      --accent: #ffa64d;
+      --accent-dark: #e07b18;
+      --accent-soft: #fff3e3;
+      --green: #25855a;
+      --green-soft: #ecfbf3;
+      --blue: #2b6cb0;
+      --blue-soft: #ebf5ff;
+      --border: #eadbc6;
+      --radius: 20px;
+      --shadow: 0 8px 24px rgba(55, 38, 15, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 64px 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-warm) 100%);
+      color: var(--ink);
+      line-height: 1.78;
+      font-size: 16.5px;
+    }
+
+    /* 頂部橫幅 */
+    .hero {
+      background: linear-gradient(135deg, #ffb76b 0%, #ffa64d 100%);
+      color: #ffffff;
+      padding: 38px 20px 34px;
+      text-align: center;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 10px 28px rgba(224, 123, 24, 0.22);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.24);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 640px;
+      font-size: 1.03rem;
+      opacity: 0.97;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    /* 目錄卡 */
+    .toc {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .toc-title {
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fffaf2;
+      border: 1.5px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .toc a:hover {
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    /* 步驟卡片 */
+    .step-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      scroll-margin-top: 20px;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 4px 13px;
+      border-radius: 999px;
+    }
+
+    .step-card h2 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .sub-box {
+      background: #fffcf7;
+      border-left: 5px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 14px 14px 0;
+      margin: 12px 0;
+    }
+
+    .sub-box strong {
+      color: var(--accent-dark);
+    }
+
+    /* 提示詞對談框 */
+    .prompt-box {
+      background: var(--blue-soft);
+      border: 1.5px solid #90cdf4;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 0.92rem;
+    }
+
+    .copy-btn {
+      border: none;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .copy-btn:active {
+      opacity: 0.85;
+    }
+
+    pre.prompt-text {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: "Noto Sans TC", "PingFang TC", sans-serif;
+      font-size: 0.95rem;
+      color: #1a365d;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .callout-good {
+      background: var(--green-soft);
+      border: 1.5px solid #9ae6b4;
+      color: #1c4532;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    /* 對比表 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1.5px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--accent-soft);
+      font-weight: 800;
+    }
+
+    /* 檢核清單 */
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fffaf2;
+      border: 1.5px dashed var(--accent);
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .check-row input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .score-box {
+      text-align: center;
+      font-weight: 800;
+      color: var(--green);
+      font-size: 1.05rem;
+      margin-top: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2b2825;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 28px;
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-tag">AI 協作創作 Step-by-Step</div>
+    <h1>怎麼跟 AI 對談，做出自己的理財系統？</h1>
+    <p>先想清楚「要算什麼、怎麼用」，再用一步步對談讓 AI 寫出網頁理財系統，最後自己測試與修改！</p>
+  </header>
+
+  <div id="toast" class="toast">已複製提示詞！</div>
+
+  <main class="wrap">
+
+    <!-- 目錄 -->
+    <nav class="toc">
+      <div class="toc-title">學習地圖（點一下跳轉步驟）</div>
+      <div class="toc-grid">
+        <a href="#s1">Step 1：先跟 AI 說「誰要用、要算什麼」</a>
+        <a href="#s2">Step 2：請 AI 寫出第一版能跑的網頁</a>
+        <a href="#s3">Step 3：測試與「追問修改」的對談法</a>
+        <a href="#s4">Step 4：逐步加上進階理財功能</a>
+        <a href="#s5">Step 5：好問法 vs 不好問法比一比</a>
+        <a href="#s6">Step 6：學生實作過關檢核表</a>
+      </div>
+    </nav>
+
+    <!-- Step 1 -->
+    <section id="s1" class="step-card">
+      <div class="step-top">
+        <span class="badge">STEP 1</span>
+        <h2>先想清楚需求，再跟 AI 開口</h2>
+      </div>
+      <p>跟 AI 對談做出系統，最重要的不是背程式語法，而是<strong>把想法講清楚</strong>。開口前可以先回答三個問題：</p>
+      <div class="sub-box">
+        <strong>1. 誰要用？</strong> 例如：國小生、班級存錢筒、或是自己管零用錢。
+      </div>
+      <div class="sub-box">
+        <strong>2. 有哪些錢？</strong> 例如：手頭現金、存錢筒、銀行帳戶、或是還沒拿到的待收款項。
+      </div>
+      <div class="sub-box">
+        <strong>3. 想要看到什麼？</strong> 例如：現在剩多少錢、這個月花了多少、哪些分類花最多。
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>對談起手式提示詞（第 1 輪）</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">複製提示詞</button>
+        </div>
+        <pre class="prompt-text">我想做一個給國小生用的「零用錢與理財系統」單檔 HTML 網頁。
+我希望可以：
+1. 記錄「收入」（例如零用錢、獎金）和「支出」（例如餐飲、文具、交通、娛樂）。
+2. 自動算出目前總金額、本月總收入、本月總支出與結餘。
+3. 資料會暫存在瀏覽器裡，重新整理不會不見。
+請先用簡單的話告訴我你會怎麼設計這個網頁，等我確認後再寫出完整程式碼。</pre>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section id="s2" class="step-card">
+      <div class="step-top">
+        <span class="badge">STEP 2</span>
+        <h2>請 AI 寫出第一版能跑的網頁</h2>
+      </div>
+      <p>確認 AI 的設計方向沒問題後，請它一次提供<strong>完整的單一 HTML 檔案</strong>。拿到程式碼後，照著下面做就能看到成果：</p>
+      <div class="sub-box">
+        <strong>2-1 存成網頁檔：</strong>把 AI 給的程式碼貼到記事本或編輯器，存成 <code>my-budget.html</code>。
+      </div>
+      <div class="sub-box">
+        <strong>2-2 打開看畫面：</strong>用瀏覽器打開 <code>my-budget.html</code>，馬上試著輸入一筆零用錢和一筆花費，看看數字有沒有跟著變。
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>請 AI 產出第一版程式碼（第 2 輪）</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">複製提示詞</button>
+        </div>
+        <pre class="prompt-text">很好，就照這個方向幫我寫出完整的單檔 index.html。
+要求：
+- 畫面乾淨好懂、按鈕清楚、適合在手機或電腦操作。
+- 加上範例資料或清楚的提示，讓我一打開就能測試記帳與看總金額。
+- 所有 CSS 與 JavaScript 都寫在同一個 HTML 檔案裡。</pre>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section id="s3" class="step-card">
+      <div class="step-top">
+        <span class="badge">STEP 3</span>
+        <h2>遇到 Bug 或不順手，用「三句話」跟 AI 改</h2>
+      </div>
+      <p>第一次做出來的系統通常還不是最完美的，這很正常！當發現問題或想改畫面時，試著用這<strong>三句話結構</strong>跟 AI 對談：</p>
+      <div class="sub-box">
+        <strong>第 1 句（我做了什麼）：</strong>「我剛剛在記帳區輸入支出 100 元，分類選文具……」
+      </div>
+      <div class="sub-box">
+        <strong>第 2 句（發生了什麼事）：</strong>「結果總金額沒有扣掉 100 元／畫面跳出錯誤……」
+      </div>
+      <div class="sub-box">
+        <strong>第 3 句（我希望變成怎樣）：</strong>「我希望送出支出後，總金額立刻減 100 元，並顯示在明細最上面。請幫我改好並給我完整 HTML。」
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>修改與除錯對談範本（第 3 輪）</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">複製提示詞</button>
+        </div>
+        <pre class="prompt-text">我測試剛剛的網頁時發現一個問題：
+【這裡填入你做了什麼、看到什麼現象】
+請幫我找出原因並修正，同時把「分類」加上：餐飲、交通、文具、娛樂、其他。
+請提供修改後的完整 index.html。</pre>
+      </div>
+    </section>
+
+    <!-- Step 4 -->
+    <section id="s4" class="step-card">
+      <div class="step-top">
+        <span class="badge">STEP 4</span>
+        <h2>一次加一個新功能，慢慢升級系統</h2>
+      </div>
+      <p>不要一次要求 AI 做十件事，<strong>一次只加一個功能</strong>，每加完就測試一次，最不容易出錯。例如可以依序跟 AI 聊：</p>
+      <div class="sub-box">
+        <strong>升級 1：</strong>「幫我加上『編輯』和『刪除』每一筆紀錄的功能，改完金額要重新算總數。」
+      </div>
+      <div class="sub-box">
+        <strong>升級 2：</strong>「幫我加上『月份查詢』，可以挑某一個月看整個月的收入、支出和結餘。」
+      </div>
+      <div class="sub-box">
+        <strong>升級 3：</strong>「幫我加上『待入帳清單』，可以把還沒拿到的錢先記下來，收到後再打勾入帳。」
+      </div>
+      <div class="sub-box">
+        <strong>升級 4：</strong>「幫我加上一張簡單的長條圖或圓餅圖，顯示各分類花了多少錢。」
+      </div>
+
+      <div class="callout-good">
+        <strong>老師／家長引導小技巧：</strong>讓學生先自己想出「想要什麼功能」，再把想法翻成給 AI 的提示詞，這就是在練習<strong>問題拆解</strong>與<strong>運算思維</strong>！
+      </div>
+    </section>
+
+    <!-- Step 5 -->
+    <section id="s5" class="step-card">
+      <div class="step-top">
+        <span class="badge">STEP 5</span>
+        <h2>怎麼問 AI 最好？對比看看！</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th>比較難得到好結果的問法</th>
+            <th>清楚有效的對談問法</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>講需求</strong></td>
+            <td>「幫我做一個理財系統。」</td>
+            <td>「幫我做一個給國小生記零用錢的單檔 HTML，要有收入、支出、分類、總金額與明細。」</td>
+          </tr>
+          <tr>
+            <td><strong>改問題</strong></td>
+            <td>「怪怪的，不能用。」</td>
+            <td>「按『送出記帳』後沒有新增明細，且金額輸入負數時沒有提醒。請修正並給完整程式。」</td>
+          </tr>
+          <tr>
+            <td><strong>加功能</strong></td>
+            <td>「幫我把圖表、匯出、記帳、預算都做好。」</td>
+            <td>「先幫我加上『每月收支查詢』，可以選月份看當月收入、支出與結餘，完成後我再測下一步。」</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Step 6 -->
+    <section id="s6" class="step-card">
+      <div class="step-top">
+        <span class="badge">STEP 6</span>
+        <h2>學生 AI 創作過關檢核表</h2>
+      </div>
+      <p>完成自己的理財系統後，勾勾看自己有沒有做到這些步驟：</p>
+
+      <label class="check-row">
+        <input type="checkbox" class="step-chk" onchange="updateScore()" />
+        <span>我先想好了系統要算哪些錢、有哪些分類，才跟 AI 說。</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" class="step-chk" onchange="updateScore()" />
+        <span>我成功把 AI 寫的程式碼存成 HTML 檔，並在瀏覽器打開測試。</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" class="step-chk" onchange="updateScore()" />
+        <span>遇到問題或想改畫面時，我有清楚描述現象並請 AI 修正。</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" class="step-chk" onchange="updateScore()" />
+        <span>我至少替系統加上了一個自己想到的新功能（例如查整月收支或編輯紀錄）。</span>
+      </label>
+
+      <div class="score-box" id="scoreText">目前完成 0 / 4 項，開始跟 AI 對談吧！</div>
+    </section>
+
+  </main>
+
+  <footer>
+    跟 AI 對談做理財系統｜清楚提問、動手測試、一步步做出屬於自己的工具
+  </footer>
+
+  <script>
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function copyPrompt(btn) {
+      const box = btn.closest('.prompt-box');
+      const text = box ? box.querySelector('.prompt-text').innerText : '';
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('已複製提示詞，貼給 AI 就能用！');
+      }).catch(() => {
+        showToast('請手動選取複製提示詞');
+      });
+    }
+
+    function updateScore() {
+      const all = document.querySelectorAll('.step-chk');
+      const done = document.querySelectorAll('.step-chk:checked');
+      const el = document.getElementById('scoreText');
+      if (done.length === all.length) {
+        el.textContent = '太棒了！4 / 4 全部完成，你已經學會跟 AI 一起做出理財系統了！';
+      } else {
+        el.textContent = `目前完成 ${done.length} / ${all.length} 項，繼續加油！`;
+      }
+    }
+  </script>
+</body>
+</html>
