@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>財脈｜WealthPulse</title>
+  <meta name="theme-color" content="#ffa64d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="財脈帳本" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/jpeg" href="./hxh.jpg" />
+  <link rel="apple-touch-icon" href="./hxh.jpg" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-cream: #faf7f2;
+      --bg-oat: #f2ece1;
+      --surface: #ffffff;
+      --surface-soft: #fffaf3;
+      --text-main: #2b2927;
+      --text-sub: #6f6a63;
+      --accent: #ffa64d;
+      --accent-dark: #e68626;
+      --accent-soft: #fff0df;
+      --success: #2e8b67;
+      --danger: #d9534f;
+      --border: #e8e0d5;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(43, 41, 39, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 88px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-oat) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    /* 頂部列 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* 容器與分頁 */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* 卡片 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sub-muted {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    /* 淨資產主卡 */
+    .hero-card {
+      background: linear-gradient(135deg, #fffaf3 0%, #fff0df 100%);
+      border: 1px solid #f5d6b3;
+    }
+
+    .net-label {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .net-worth {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #eddcc6;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kpi-box .k-title {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .kpi-box .k-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .pos { color: var(--success); }
+    .neg { color: var(--danger); }
+    .warn { color: var(--accent-dark); }
+
+    /* 圖表 Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      background: var(--bg-oat);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 230px;
+      width: 100%;
+    }
+
+    /* 帳戶清單 */
+    .acc-group-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin: 12px 0 6px 0;
+    }
+
+    .acc-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .acc-item {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .acc-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .acc-bal {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* 快捷模板 */
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-chip {
+      border: 1px solid #f0c99e;
+      background: var(--accent-soft);
+      color: #6c3b07;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* 表單元素 */
+    .seg-type {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 9px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: var(--surface);
+      color: var(--text-main);
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 166, 77, 0.35);
+    }
+
+    .btn-primary:active {
+      background: var(--accent-dark);
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* 待入帳項目卡片 */
+    .pending-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pending-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent-dark);
+      flex-shrink: 0;
+    }
+
+    .pending-body {
+      flex: 1;
+    }
+
+    .pending-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .pending-meta {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    .settle-box {
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      margin-top: 10px;
+    }
+
+    /* 明細列表 */
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1ebe2;
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+    }
+
+    .tx-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .tx-sub {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+    }
+
+    .tx-amt {
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: right;
+    }
+
+    /* 底部導覽列 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+    }
+
+    /* 設定 Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.38);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 18px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2b2927;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>財脈｜WealthPulse</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btnSync" onclick="refreshData(true)">同步</button>
+      <button class="icon-btn" onclick="openSettings()">設定</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <main class="container">
+
+    <!-- ==================== 分頁 1：資產總覽 ==================== -->
+    <section id="page-dashboard" class="page active">
+      <div class="card hero-card">
+        <div class="net-label">總淨資產（現金活存 + 股票現值 − 信用卡未繳）</div>
+        <div class="net-worth" id="kpiNetWorth">$0</div>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="k-title">現金與活存總計</div>
+            <div class="k-val pos" id="kpiCashBank">$0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="k-title">股票現值（自動連動）</div>
+            <div class="k-val" id="kpiStock">$0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="k-title">信用卡未繳金額</div>
+            <div class="k-val neg" id="kpiCredit">$0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="k-title">待入帳鐘點／款項</div>
+            <div class="k-val warn" id="kpiPending">$0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>趨勢與結構圖表</span>
+          <span class="sub-muted" id="syncTime">尚未同步</span>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" id="tabCashflow" onclick="switchChartTab('cashflow')">每月收支</button>
+          <button class="tab-btn" id="tabNetworth" onclick="switchChartTab('networth')">資產走勢</button>
+          <button class="tab-btn" id="tabExpense" onclick="switchChartTab('expense')">支出佔比</button>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="mainChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>各帳戶餘額總覽</span>
+          <span class="sub-muted">股票以庫存表公式為準</span>
+        </div>
+        <div id="accountsContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>近期收支與轉帳明細</span>
+          <span class="sub-muted">最新 12 筆</span>
+        </div>
+        <div id="recentTxContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：快速記帳 ==================== -->
+    <section id="page-tx" class="page">
+      <div class="card">
+        <div class="card-title">常用快捷模板</div>
+        <div class="preset-grid" id="presetContainer"></div>
+
+        <div class="seg-type">
+          <button class="seg-btn active" id="type-支出" onclick="setTxType('支出')">支出</button>
+          <button class="seg-btn" id="type-收入" onclick="setTxType('收入')">收入</button>
+          <button class="seg-btn" id="type-轉帳" onclick="setTxType('轉帳')">轉帳</button>
+        </div>
+
+        <form id="txForm" onsubmit="submitTransaction(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>金額</label>
+              <input type="number" id="txAmount" step="any" min="0" required placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label>分類</label><input type="text" id="txCategory" list="categorySuggestions" required placeholder="選擇或輸入分類" />
+              <datalist id="categorySuggestions">
+                <option value="餐飲"></option>
+                <option value="交通"></option>
+                <option value="居住"></option>
+                <option value="家庭水電瓦斯"></option>
+                <option value="政府稅金"></option>
+                <option value="保險"></option>
+                <option value="醫療"></option>
+                <option value="娛樂"></option>
+                <option value="鐘點費"></option>
+                <option value="材料／講義費"></option>
+                <option value="股息收入"></option>
+                <option value="提款"></option>
+                <option value="繳卡費"></option>
+                <option value="投資交割"></option>
+                <option value="其他"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" id="groupFromAcc">
+              <label id="labelFromAcc">轉出／扣款帳戶</label>
+              <select id="txFromAccount"></select>
+            </div>
+            <div class="form-group" id="groupToAcc" style="display:none;">
+              <label id="labelToAcc">轉入帳戶</label>
+              <select id="txToAccount"></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>內容備註</label>
+            <input type="text" id="txNote" placeholder="例如：午餐、ATM 領現、玉山買統一超" />
+          </div>
+
+          <button type="submit" class="btn-primary" id="btnSubmitTx">送出記帳</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 3：鐘點與待入帳核銷 ==================== -->
+    <section id="page-pending" class="page">
+      <div class="card">
+        <div class="card-title">新增授課／材料／講義費紀錄</div>
+        <form id="pendingForm" onsubmit="submitPendingIncome(event)">
+          <div class="form-group">
+            <label>選擇學校／課程／收款項目（含自訂）</label>
+            <select id="schoolSelect" onchange="onSchoolChange()"></select>
+          </div>
+
+          <div id="customSchoolFields" style="display:none;">
+            <div class="form-row">
+              <div class="form-group">
+                <label>學校／對象名稱</label>
+                <input type="text" id="customSchoolName" placeholder="如：材料費、講義費、某校" />
+              </div>
+              <div class="form-group">
+                <label>課程／款項名稱</label>
+                <input type="text" id="customCourseName" placeholder="如：雷切材料費、12月講義" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>授課／請款月份</label>
+              <input type="month" id="incMonth" required />
+            </div>
+            <div class="form-group">
+              <label>入帳方式</label>
+              <select id="incEntryMethod">
+                <option value="待入帳">待入帳（轉帳撥款追蹤）</option>
+                <option value="直接入帳">直接入帳（立即加進帳戶）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>節數／份數</label>
+              <input type="number" id="incSessions" step="any" min="0" value="1" oninput="recalcExpected()" />
+            </div>
+            <div class="form-group">
+              <label>單節／單價 ($)</label>
+              <input type="number" id="incUnitRate" step="any" min="0" value="0" oninput="recalcExpected()" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>鐘點費小計 ($)</label>
+              <input type="number" id="incHourlySub" step="any" min="0" value="0" oninput="recalcExpected(true)" />
+            </div>
+            <div class="form-group">
+              <label>材料／講義費收入 ($)</label>
+              <input type="number" id="incMaterial" step="any" min="0" value="0" oninput="recalcExpected(true)" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>應領／應收總額 ($)</label>
+              <input type="number" id="incExpectedTotal" step="any" min="0" value="0" required />
+            </div>
+            <div class="form-group">
+              <label>預設／入帳帳戶</label>
+              <select id="incAccount"></select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">登錄紀錄</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>待入帳清單（可勾選多筆合併匯入）</span>
+          <span class="sub-muted" id="pendingCountBadge">0 筆</span>
+        </div>
+        <div id="pendingListContainer"></div>
+
+        <div class="settle-box" id="settlePanel" style="display:none;">
+          <div class="card-title" style="margin-bottom:8px;">
+            <span>批次／單筆確認入帳</span>
+            <span class="pos" id="selectedExpectedText">已選應領：$0</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>實際入帳帳戶</label>
+              <select id="settleAccount"></select>
+            </div>
+            <div class="form-group">
+              <label>實際入帳日期</label>
+              <input type="date" id="settleDate" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>扣除手續費 ($)</label>
+              <input type="number" id="settleFee" step="any" min="0" value="0" oninput="updateSettleNetPreview()" />
+            </div>
+            <div class="form-group">
+              <label>扣除勞保費 ($)</label>
+              <input type="number" id="settleLabor" step="any" min="0" value="0" oninput="updateSettleNetPreview()" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>其他扣款 ($)</label>
+            <input type="number" id="settleOther" step="any" min="0" value="0" oninput="updateSettleNetPreview()" />
+          </div>
+          <div style="margin-bottom:10px; font-weight:700;">
+            預估實領淨額：<span class="pos" id="settleNetPreview">$0</span>
+          </div>
+          <button type="button" class="btn-primary" onclick="confirmSettleSelected()">確認撥款入帳</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 底部導覽列 ==================== -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-dashboard" onclick="switchPage('dashboard')">
+      <span>總覽</span>
+    </button>
+    <button class="nav-btn" id="nav-tx" onclick="switchPage('tx')">
+      <span>記帳</span>
+    </button>
+    <button class="nav-btn" id="nav-pending" onclick="switchPage('pending')">
+      <span>待入帳</span>
+    </button>
+  </nav>
+
+  <!-- ==================== 連線設定 Modal ==================== -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">連線設定</h3>
+      <div class="form-group">
+        <label>GAS Web App 網址（.../exec）</label>
+        <input type="url" id="cfgApiUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div class="form-group">
+        <label>API 金鑰（需與 Code.gs 的 API_TOKEN 一致）</label>
+        <input type="password" id="cfgApiToken" placeholder="輸入你的金鑰" />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn-secondary" onclick="closeSettings()">取消</button>
+        <button type="button" class="btn-primary" style="width:auto; padding:9px 16px;" onclick="saveSettings()">儲存並同步</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_CFG = 'wealthpulse_cfg_v1';
+    const STORAGE_KEY_DATA = 'wealthpulse_cache_v1';
+
+    let appState = {
+      summary: { cashAndBank: 0, stockValue: 0, creditDebt: 0, netWorth: 0, pendingTotal: 0 },
+      accounts: [],
+      stocks: [],
+      schools: [],
+      pendingIncome: [],
+      transactions: [],
+      presets: [],
+      snapshots: [],
+      monthlyCashflow: []
+    };
+
+    let currentTxType = '支出';
+    let currentChartTab = 'cashflow';
+    let chartInstance = null;
+
+    function getConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_CFG) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function fmtMoney(num) {
+      const n = Number(num || 0);
+      const sign = n < 0 ? '-' : '';
+      return sign + '$' + Math.abs(Math.round(n)).toLocaleString('zh-TW');
+    }
+
+    function openSettings() {
+      const cfg = getConfig();
+      document.getElementById('cfgApiUrl').value = cfg.apiUrl || '';
+      document.getElementById('cfgApiToken').value = cfg.apiToken || '';
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.remove('open');
+    }
+
+    function saveSettings() {
+      const apiUrl = document.getElementById('cfgApiUrl').value.trim();
+      const apiToken = document.getElementById('cfgApiToken').value.trim();
+      if (!apiUrl || !apiToken) {
+        showToast('請同時填寫網址與金鑰');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify({ apiUrl, apiToken }));
+      closeSettings();
+      refreshData(true);
+    }
+
+    function switchPage(pageName) {
+      ['dashboard', 'tx', 'pending'].forEach(p => {
+        document.getElementById('page-' + p).classList.toggle('active', p === pageName);
+        document.getElementById('nav-' + p).classList.toggle('active', p === pageName);
+      });
+      if (pageName === 'dashboard') {
+        renderChart();
+      }
+    }
+
+    async function apiGetInit() {
+      const cfg = getConfig();
+      if (!cfg.apiUrl || !cfg.apiToken) {
+        throw new Error('請先點擊右上角「設定」填入 GAS 網址與金鑰');
+      }
+      const url = `${cfg.apiUrl}?action=init&token=${encodeURIComponent(cfg.apiToken)}&_t=${Date.now()}`;
+      const res = await fetch(url);
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || '讀取失敗');
+      return json.data;
+    }
+
+    async function apiPost(action, payload = {}) {
+      const cfg = getConfig();
+      if (!cfg.apiUrl || !cfg.apiToken) {
+        throw new Error('請先點擊右上角「設定」填入 GAS 網址與金鑰');
+      }
+      const res = await fetch(cfg.apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, token: cfg.apiToken, ...payload })
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || '操作失敗');
+      return json.data;
+    }
+
+    async function refreshData(showNotify = false) {
+      const btn = document.getElementById('btnSync');
+      if (btn) btn.textContent = '同步中...';
+      try {
+        const data = await apiGetInit();
+        appState = data;
+        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify({ savedAt: new Date().toISOString(), data }));
+        renderAll();
+        document.getElementById('syncTime').textContent = '已同步 ' + (data.serverTime || '').slice(11, 16);
+        if (showNotify) showToast('資料已更新');
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        if (btn) btn.textContent = '同步';
+      }
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderAccounts();
+      renderRecentTx();
+      renderAccountSelects();
+      renderPresets();
+      renderSchoolsSelect();
+      renderPendingList();
+      renderChart();
+    }
+
+    function renderSummary() {
+      const s = appState.summary || {};
+      document.getElementById('kpiNetWorth').textContent = fmtMoney(s.netWorth);
+      document.getElementById('kpiCashBank').textContent = fmtMoney(s.cashAndBank);
+      document.getElementById('kpiStock').textContent = fmtMoney(s.stockValue);
+      document.getElementById('kpiCredit').textContent = fmtMoney(s.creditDebt ? -Math.abs(s.creditDebt) : 0);
+      document.getElementById('kpiPending').textContent = fmtMoney(s.pendingTotal);
+    }
+
+    function renderAccounts() {
+      const wrap = document.getElementById('accountsContainer');
+      const groups = [
+        { title: '銀行活存與現金', match: t => t === '銀行活存' || t === '現金' },
+        { title: '投資部位', match: t => t === '投資資產' },
+        { title: '信用卡帳戶', match: t => t === '信用卡' }
+      ];
+
+      let html = '';
+      groups.forEach(g => {
+        const items = (appState.accounts || []).filter(a => g.match(a.type));
+        if (!items.length) return;
+        html += `<div class="acc-group-title">${g.title}</div><div class="acc-list">`;
+        items.forEach(acc => {
+          const cls = acc.balance < 0 ? 'neg' : (acc.balance > 0 && acc.type !== '信用卡' ? 'pos' : '');
+          html += `
+            <div class="acc-item">
+              <div class="acc-name">${acc.name}</div>
+              <div class="acc-bal ${cls}">${fmtMoney(acc.balance)}</div>
+            </div>`;
+        });
+        html += `</div>`;
+      });
+      wrap.innerHTML = html || '<div class="sub-muted">尚無帳戶資料</div>';
+    }
+
+    function renderRecentTx() {
+      const wrap = document.getElementById('recentTxContainer');
+      const list = (appState.transactions || []).slice(0, 12);
+      if (!list.length) {
+        wrap.innerHTML = '<div class="sub-muted">尚無收支明細</div>';
+        return;
+      }
+      wrap.innerHTML = list.map(tx => {
+        const flow = tx.type === '轉帳'
+          ? `${tx.fromAccount} → ${tx.toAccount}`
+          : (tx.type === '支出' ? tx.fromAccount : tx.toAccount);
+        const cls = tx.type === '收入' ? 'pos' : (tx.type === '支出' ? 'neg' : '');
+        const sign = tx.type === '收入' ? '+' : (tx.type === '支出' ? '-' : '');
+        return `
+          <div class="tx-item">
+            <div>
+              <div class="tx-title">[${tx.分類 || tx.category}] ${tx.note || '(無備註)'}</div>
+              <div class="tx-sub">${tx.time} · ${flow}</div>
+            </div>
+            <div class="tx-amt ${cls}">${sign}${fmtMoney(tx.amount)}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderAccountSelects() {
+      const names = (appState.accounts || []).map(a => a.name);
+      const opts = names.map(n => `<option value="${n}">${n}</option>`).join('');
+      ['txFromAccount', 'txToAccount', 'incAccount', 'settleAccount'].forEach(id => {
+        const sel = document.getElementById(id);
+        if (sel) {
+          const prev = sel.value;
+          sel.innerHTML = opts;
+          if (prev && names.includes(prev)) sel.value = prev;
+        }
+      });
+    }
+
+    function renderPresets() {
+      const wrap = document.getElementById('presetContainer');
+      const list = appState.presets || [];
+      wrap.innerHTML = list.map((p, i) =>
+        `<button type="button" class="preset-chip" onclick="applyPreset(${i})">${p.label}</button>`
+      ).join('');
+    }
+
+    function applyPreset(idx) {
+      const p = (appState.presets || [])[idx];
+      if (!p) return;
+      setTxType(p.type || '支出');
+      document.getElementById('txAmount').value = p.amount || '';
+      document.getElementById('txCategory').value = p.category || '';
+      document.getElementById('txNote').value = p.note || '';
+      if (p.fromAccount) document.getElementById('txFromAccount').value = p.fromAccount;
+      if (p.toAccount) document.getElementById('txToAccount').value = p.toAccount;
+      showToast(`已帶入「${p.label}」`);
+    }
+
+    function setTxType(type) {
+      currentTxType = type;
+      ['支出', '收入', '轉帳'].forEach(t => {
+        document.getElementById('type-' + t).classList.toggle('active', t === type);
+      });
+      const gFrom = document.getElementById('groupFromAcc');
+      const gTo = document.getElementById('groupToAcc');
+      const lFrom = document.getElementById('labelFromAcc');
+      const lTo = document.getElementById('labelToAcc');
+
+      if (type === '支出') {
+        gFrom.style.display = '';
+        gTo.style.display = 'none';
+        lFrom.textContent = '扣款／轉出帳戶';
+      } else if (type === '收入') {
+        gFrom.style.display = 'none';
+        gTo.style.display = '';
+        lTo.textContent = '入帳帳戶';
+      } else {
+        gFrom.style.display = '';
+        gTo.style.display = '';
+        lFrom.textContent = '轉出帳戶';
+        lTo.textContent = '轉入帳戶';
+      }
+    }
+
+    async function submitTransaction(e) {
+      e.preventDefault();
+      const payload = {
+        type: currentTxType,
+        amount: Number(document.getElementById('txAmount').value),
+        category: document.getElementById('txCategory').value.trim(),
+        fromAccount: document.getElementById('txFromAccount').value,
+        toAccount: document.getElementById('txToAccount').value,
+        note: document.getElementById('txNote').value.trim()
+      };
+
+      try {
+        showToast('寫入中...');
+        await apiPost('addTransaction', payload);
+        document.getElementById('txAmount').value = '';
+        document.getElementById('txNote').value = '';
+        showToast('記帳完成');
+        await refreshData(false);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function renderSchoolsSelect() {
+      const sel = document.getElementById('schoolSelect');
+      const list = appState.schools || [];
+      sel.innerHTML = list.map((s, idx) =>
+        `<option value="${idx}">${s.schoolName} - ${s.courseName} ($${s.unitRate}/節)</option>`
+      ).join('');
+      if (list.length > 0) onSchoolChange();
+    }
+
+    function onSchoolChange() {
+      const idx = Number(document.getElementById('schoolSelect').value || 0);
+      const s = (appState.schools || [])[idx];
+      if (!s) return;
+
+      const isCustom = s.id === 'SCH_CUSTOM' || s.schoolName.includes('自行輸入');
+      document.getElementById('customSchoolFields').style.display = isCustom ? '' : 'none';
+
+      document.getElementById('incUnitRate').value = s.unitRate || 0;
+      document.getElementById('incMaterial').value = s.defaultMaterial || 0;
+      document.getElementById('incEntryMethod').value = s.entryMethod || '待入帳';
+      if (s.defaultAccount) {
+        document.getElementById('incAccount').value = s.defaultAccount;
+      }
+      recalcExpected(false);
+    }
+
+    function recalcExpected(keepHourlyManual = false) {
+      const sessions = Number(document.getElementById('incSessions').value || 0);
+      const unitRate = Number(document.getElementById('incUnitRate').value || 0);
+      const hourlyEl = document.getElementById('incHourlySub');
+      if (!keepHourlyManual) {
+        hourlyEl.value = Math.round(sessions * unitRate);
+      }
+      const hourly = Number(hourlyEl.value || 0);
+      const mat = Number(document.getElementById('incMaterial').value || 0);
+      document.getElementById('incExpectedTotal').value = Math.round((hourly + mat) * 100) / 100;
+    }
+
+    async function submitPendingIncome(e) {
+      e.preventDefault();
+      const idx = Number(document.getElementById('schoolSelect').value || 0);
+      const s = (appState.schools || [])[idx] || {};
+      const isCustom = s.id === 'SCH_CUSTOM' || (s.schoolName || '').includes('自行輸入');
+
+      const schoolName = isCustom
+        ? document.getElementById('customSchoolName').value.trim()
+        : s.schoolName;
+      const courseName = isCustom
+        ? document.getElementById('customCourseName').value.trim()
+        : s.courseName;
+
+      const payload = {
+        planId: s.id || 'SCH_CUSTOM',
+        schoolName,
+        courseName,
+        month: document.getElementById('incMonth').value,
+        entryMethod: document.getElementById('incEntryMethod').value,
+        sessions: Number(document.getElementById('incSessions').value || 0),
+        unitRate: Number(document.getElementById('incUnitRate').value || 0),
+        hourlySubtotal: Number(document.getElementById('incHourlySub').value || 0),
+        materialIncome: Number(document.getElementById('incMaterial').value || 0),
+        expectedTotal: Number(document.getElementById('incExpectedTotal').value || 0),
+        defaultAccount: document.getElementById('incAccount').value
+      };
+
+      try {
+        showToast('登錄中...');
+        await apiPost('addPendingIncome', payload);
+        showToast('已新增紀錄');
+        await refreshData(false);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function renderPendingList() {
+      const wrap = document.getElementById('pendingListContainer');
+      const list = (appState.pendingIncome || []).filter(i => i.status === '待入帳');
+      document.getElementById('pendingCountBadge').textContent = `${list.length} 筆待入帳`;
+
+      if (!list.length) {
+        wrap.innerHTML = '<div class="sub-muted">目前沒有待入帳項目</div>';
+        document.getElementById('settlePanel').style.display = 'none';
+        return;
+      }
+
+      wrap.innerHTML = list.map(item => `
+        <label class="pending-item">
+          <input type="checkbox" class="pending-chk" value="${item.orderId}" data-amount="${item.expectedTotal}" data-acc="${item.actualAccount || ''}" onchange="onPendingSelectionChange()" />
+          <div class="pending-body">
+            <div class="pending-top">
+              <span>${item.schoolName} · ${item.courseName}</span>
+              <span class="warn">${fmtMoney(item.expectedTotal)}</span>
+            </div>
+            <div class="pending-meta">
+              月份：${item.month} ｜ 節數：${item.sessions} ｜ 鐘點：${fmtMoney(item.hourlySubtotal)} ｜ 材料/講義：${fmtMoney(item.materialIncome)}
+            </div>
+          </div>
+        </label>`).join('');
+
+      onPendingSelectionChange();
+    }
+
+    function onPendingSelectionChange() {
+      const checked = Array.from(document.querySelectorAll('.pending-chk:checked'));
+      const panel = document.getElementById('settlePanel');
+      if (!checked.length) {
+        panel.style.display = 'none';
+        return;
+      }
+      panel.style.display = '';
+      const totalExp = checked.reduce((sum, el) => sum + Number(el.dataset.amount || 0), 0);
+      document.getElementById('selectedExpectedText').textContent = `已選 ${checked.length} 筆，應領：${fmtMoney(totalExp)}`;
+
+      const suggestedAcc = checked[0].dataset.acc;
+      if (suggestedAcc) {
+        const sel = document.getElementById('settleAccount');
+        if (Array.from(sel.options).some(o => o.value === suggestedAcc)) {
+          sel.value = suggestedAcc;
+        }
+      }
+      updateSettleNetPreview();
+    }
+
+    function updateSettleNetPreview() {
+      const checked = Array.from(document.querySelectorAll('.pending-chk:checked'));
+      const totalExp = checked.reduce((sum, el) => sum + Number(el.dataset.amount || 0), 0);
+      const fee = Number(document.getElementById('settleFee').value || 0);
+      const labor = Number(document.getElementById('settleLabor').value || 0);
+      const other = Number(document.getElementById('settleOther').value || 0);
+      const net = totalExp - fee - labor - other;
+      document.getElementById('settleNetPreview').textContent = fmtMoney(net);
+    }
+
+    async function confirmSettleSelected() {
+      const checked = Array.from(document.querySelectorAll('.pending-chk:checked'));
+      const orderIds = checked.map(el => el.value);
+      if (!orderIds.length) return;
+
+      const payload = {
+        orderIds,
+        actualAccount: document.getElementById('settleAccount').value,
+        actualDate: document.getElementById('settleDate').value,
+        fee: Number(document.getElementById('settleFee').value || 0),
+        labor: Number(document.getElementById('settleLabor').value || 0),
+        otherDeduction: Number(document.getElementById('settleOther').value || 0)
+      };
+
+      try {
+        showToast('核銷入帳中...');
+        const res = await apiPost('settlePendingIncome', payload);
+        document.getElementById('settleFee').value = 0;
+        document.getElementById('settleLabor').value = 0;
+        document.getElementById('settleOther').value = 0;
+        showToast(`已核銷 ${res.settledCount} 筆，實領 ${fmtMoney(res.totalNetIncome)}`);
+        await refreshData(false);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function switchChartTab(tabName) {
+      currentChartTab = tabName;
+      ['cashflow', 'networth', 'expense'].forEach(t => {
+        document.getElementById('tab-' + t.replace('cashflow', 'Cashflow').replace('networth', 'Networth').replace('expense', 'Expense'))
+          ?.classList.toggle('active', t === tabName);
+      });
+      document.getElementById('tabCashflow').classList.toggle('active', tabName === 'cashflow');
+      document.getElementById('tabNetworth').classList.toggle('active', tabName === 'networth');
+      document.getElementById('tabExpense').classList.toggle('active', tabName === 'expense');
+      renderChart();
+    }
+
+    function renderChart() {
+      const canvas = document.getElementById('mainChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (chartInstance) chartInstance.destroy();
+
+      const ctx = canvas.getContext('2d');
+
+      if (currentChartTab === 'cashflow') {
+        const rows = appState.monthlyCashflow || [];
+        chartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: rows.map(r => r.month),
+            datasets: [
+              {
+                label: '每月收入',
+                data: rows.map(r => r.income),
+                borderColor: '#2e8b67',
+                backgroundColor: 'rgba(46, 139, 103, 0.12)',
+                tension: 0.3,
+                fill: true
+              },
+              {
+                label: '每月支出',
+                data: rows.map(r => r.expense),
+                borderColor: '#ffa64d',
+                backgroundColor: 'rgba(255, 166, 77, 0.12)',
+                tension: 0.3,
+                fill: true
+              }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
+      } else if (currentChartTab === 'networth') {
+        const snaps = appState.snapshots || [];
+        chartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: snaps.map(s => s.date),
+            datasets: [
+              {
+                label: '總淨資產',
+                data: snaps.map(s => s.netWorth),
+                borderColor: '#e68626',
+                backgroundColor: 'rgba(255, 166, 77, 0.22)',
+                tension: 0.3,
+                fill: true
+              }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
+      } else {
+        const catMap = {};
+        (appState.transactions || [])
+          .filter(tx => tx.type === '支出')
+          .forEach(tx => {
+            const k = tx.category || '其他';
+            catMap[k] = (catMap[k] || 0) + Number(tx.amount || 0);
+          });
+        const labels = Object.keys(catMap);
+        const palette = ['#ffa64d', '#7cc6fe', '#9be564', '#f4978e', '#c3b1e1', '#ffd166'];
+
+        chartInstance = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels,
+            datasets: [{
+              data: labels.map(l => catMap[l]),
+              backgroundColor: labels.map((_, i) => palette[i % palette.length])
+            }]
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
+      }
+    }
+
+    (function initApp() {
+      const now = new Date();
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const ymd = `${ym}-${String(now.getDate()).padStart(2, '0')}`;
+      document.getElementById('incMonth').value = ym;
+      document.getElementById('settleDate').value = ymd;
+
+      try {
+        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY_DATA) || 'null');
+        if (cached && cached.data) {
+          appState = cached.data;
+          renderAll();
+        }
+      } catch {}
+
+      const cfg = getConfig();
+      if (!cfg.apiUrl || !cfg.apiToken) {
+        openSettings();
+      } else {
+        refreshData(false);
+      }
+    })();
+  </script>
+</body>
+</html>
