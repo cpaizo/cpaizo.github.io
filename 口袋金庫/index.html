@@ -37,14 +37,13 @@
 
     body {
       margin: 0;
-      padding: 0 0 88px 0;
+      padding: 0 0 92px 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
       background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-oat) 100%);
       color: var(--text-main);
       min-height: 100vh;
     }
 
-    /* 頂部列 */
     .topbar {
       position: sticky;
       top: 0;
@@ -93,7 +92,6 @@
       transform: scale(0.97);
     }
 
-    /* 容器與分頁 */
     .container {
       max-width: 680px;
       margin: 0 auto;
@@ -108,7 +106,6 @@
       display: block;
     }
 
-    /* 卡片 */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -125,6 +122,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .sub-muted {
@@ -132,7 +130,6 @@
       color: var(--text-sub);
     }
 
-    /* 淨資產主卡 */
     .hero-card {
       background: linear-gradient(135deg, #fffaf3 0%, #fff0df 100%);
       border: 1px solid #f5d6b3;
@@ -179,7 +176,6 @@
     .neg { color: var(--danger); }
     .warn { color: var(--accent-dark); }
 
-    /* 圖表 Tabs */
     .tabs {
       display: flex;
       gap: 6px;
@@ -213,7 +209,45 @@
       width: 100%;
     }
 
-    /* 帳戶清單 */
+    /* 整月收支查詢 */
+    .month-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .month-toolbar input[type="month"] {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+
+    .month-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .m-stat {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+
+    .m-stat .m-lbl {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+    }
+
+    .m-stat .m-num {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
     .acc-group-title {
       font-size: 0.82rem;
       font-weight: 700;
@@ -247,7 +281,6 @@
       font-weight: 700;
     }
 
-    /* 快捷模板 */
     .preset-grid {
       display: flex;
       flex-wrap: wrap;
@@ -266,7 +299,6 @@
       cursor: pointer;
     }
 
-    /* 表單元素 */
     .seg-type {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -341,13 +373,29 @@
       background: var(--surface);
       color: var(--text-main);
       font-weight: 600;
-      font-size: 0.88rem;
-      padding: 9px 12px;
-      border-radius: 10px;
+      font-size: 0.84rem;
+      padding: 7px 11px;
+      border-radius: 9px;
       cursor: pointer;
     }
 
-    /* 待入帳項目卡片 */
+    .btn-mini {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-mini:active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
     .pending-item {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -369,11 +417,14 @@
 
     .pending-body {
       flex: 1;
+      min-width: 0;
     }
 
     .pending-top {
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
       font-weight: 700;
       font-size: 0.95rem;
     }
@@ -384,23 +435,34 @@
       margin-top: 3px;
     }
 
+    .pending-actions {
+      margin-top: 6px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
     .settle-box {
       border-top: 1px dashed var(--border);
       padding-top: 12px;
       margin-top: 10px;
     }
 
-    /* 明細列表 */
     .tx-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: 10px 0;
       border-bottom: 1px solid #f1ebe2;
     }
 
     .tx-item:last-child {
       border-bottom: none;
+    }
+
+    .tx-info {
+      flex: 1;
+      min-width: 0;
     }
 
     .tx-title {
@@ -413,13 +475,19 @@
       color: var(--text-sub);
     }
 
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .tx-amt {
       font-weight: 700;
       font-size: 0.95rem;
       text-align: right;
     }
 
-    /* 底部導覽列 */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -453,16 +521,16 @@
       background: var(--accent-soft);
     }
 
-    /* 設定 Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.38);
+      background: rgba(0, 0, 0, 0.42);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 50;
+      overflow-y: auto;
     }
 
     .modal-backdrop.open {
@@ -474,8 +542,10 @@
       border-radius: 18px;
       padding: 18px;
       width: 100%;
-      max-width: 440px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
     }
 
     .toast {
@@ -515,7 +585,7 @@
 
   <main class="container">
 
-    <!-- ==================== 分頁 1：資產總覽 ==================== -->
+    <!-- ==================== 分頁 1：資產總覽與整月收支 ==================== -->
     <section id="page-dashboard" class="page active">
       <div class="card hero-card">
         <div class="net-label">總淨資產（現金活存 + 股票現值 − 信用卡未繳）</div>
@@ -540,6 +610,36 @@
         </div>
       </div>
 
+      <!-- 整月收支查詢與明細編輯 -->
+      <div class="card">
+        <div class="card-title">
+          <span>整月收支查詢</span>
+          <span class="sub-muted" id="monthTxCount">0 筆</span>
+        </div>
+        <div class="month-toolbar">
+          <button type="button" class="btn-secondary" onclick="shiftQueryMonth(-1)">上月</button>
+          <input type="month" id="queryMonthInput" onchange="renderMonthReport()" />
+          <button type="button" class="btn-secondary" onclick="shiftQueryMonth(1)">下月</button>
+        </div>
+
+        <div class="month-summary-grid">
+          <div class="m-stat">
+            <div class="m-lbl">整月收入</div>
+            <div class="m-num pos" id="monthIncomeVal">$0</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-lbl">整月支出</div>
+            <div class="m-num neg" id="monthExpenseVal">$0</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-lbl">整月結餘</div>
+            <div class="m-num" id="monthNetVal">$0</div>
+          </div>
+        </div>
+
+        <div id="monthTxListContainer"></div>
+      </div>
+
       <div class="card">
         <div class="card-title">
           <span>趨勢與結構圖表</span>
@@ -562,14 +662,6 @@
         </div>
         <div id="accountsContainer"></div>
       </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>近期收支與轉帳明細</span>
-          <span class="sub-muted">最新 12 筆</span>
-        </div>
-        <div id="recentTxContainer"></div>
-      </div>
     </section>
 
     <!-- ==================== 分頁 2：快速記帳 ==================== -->
@@ -591,24 +683,8 @@
               <input type="number" id="txAmount" step="any" min="0" required placeholder="0" />
             </div>
             <div class="form-group">
-              <label>分類</label><input type="text" id="txCategory" list="categorySuggestions" required placeholder="選擇或輸入分類" />
-              <datalist id="categorySuggestions">
-                <option value="餐飲"></option>
-                <option value="交通"></option>
-                <option value="居住"></option>
-                <option value="家庭水電瓦斯"></option>
-                <option value="政府稅金"></option>
-                <option value="保險"></option>
-                <option value="醫療"></option>
-                <option value="娛樂"></option>
-                <option value="鐘點費"></option>
-                <option value="材料／講義費"></option>
-                <option value="股息收入"></option>
-                <option value="提款"></option>
-                <option value="繳卡費"></option>
-                <option value="投資交割"></option>
-                <option value="其他"></option>
-              </datalist>
+              <label>分類</label>
+              <select id="txCategory" required></select>
             </div>
           </div>
 
@@ -784,9 +860,120 @@
     </div>
   </div>
 
+  <!-- ==================== 編輯記帳 Modal ==================== -->
+  <div class="modal-backdrop" id="editTxModal">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">編輯記帳紀錄</h3>
+      <form id="editTxForm" onsubmit="submitEditTransaction(event)">
+        <input type="hidden" id="editTxId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>類型</label>
+            <select id="editTxType" onchange="toggleEditTxAccounts()">
+              <option value="支出">支出</option>
+              <option value="收入">收入</option>
+              <option value="轉帳">轉帳</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>金額</label>
+            <input type="number" id="editTxAmount" step="any" min="0" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>分類</label>
+            <select id="editTxCategory" required></select>
+          </div>
+          <div class="form-group">
+            <label>記錄時間</label>
+            <input type="text" id="editTxTime" placeholder="yyyy-MM-dd HH:mm" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" id="editGroupFromAcc">
+            <label>轉出／扣款帳戶</label>
+            <select id="editTxFromAccount"></select>
+          </div>
+          <div class="form-group" id="editGroupToAcc">
+            <label>轉入帳戶</label>
+            <select id="editTxToAccount"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>內容備註</label>
+          <input type="text" id="editTxNote" />
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" class="btn-secondary" onclick="closeEditTxModal()">取消</button>
+          <button type="submit" class="btn-primary" style="width:auto; padding:9px 16px;">儲存修改</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 編輯待入帳 Modal ==================== -->
+  <div class="modal-backdrop" id="editPendingModal">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">編輯待入帳紀錄</h3>
+      <form id="editPendingForm" onsubmit="submitEditPending(event)">
+        <input type="hidden" id="editPendingOrderId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>學校／對象名稱</label>
+            <input type="text" id="editPendingSchool" required />
+          </div>
+          <div class="form-group">
+            <label>課程／款項名稱</label>
+            <input type="text" id="editPendingCourse" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>授課／請款月份</label>
+            <input type="month" id="editPendingMonth" required />
+          </div>
+          <div class="form-group">
+            <label>節數／份數</label>
+            <input type="number" id="editPendingSessions" step="any" min="0" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>鐘點費小計 ($)</label>
+            <input type="number" id="editPendingHourly" step="any" min="0" oninput="recalcEditPendingTotal()" />
+          </div>
+          <div class="form-group">
+            <label>材料／講義費收入 ($)</label>
+            <input type="number" id="editPendingMaterial" step="any" min="0" oninput="recalcEditPendingTotal()" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>應領總額 ($)</label>
+            <input type="number" id="editPendingExpected" step="any" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>預設入帳帳戶</label>
+            <select id="editPendingAccount"></select>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" class="btn-secondary" onclick="closeEditPendingModal()">取消</button>
+          <button type="submit" class="btn-primary" style="width:auto; padding:9px 16px;">儲存修改</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY_CFG = 'wealthpulse_cfg_v1';
     const STORAGE_KEY_DATA = 'wealthpulse_cache_v1';
+
+    const CATEGORIES = [
+      '餐飲', '交通', '居住', '家庭水電瓦斯', '政府稅金', '保險', '醫療', '娛樂',
+      '鐘點費', '材料／講義費', '股息收入', '提款', '繳卡費', '投資交割', '其他'
+    ];
 
     let appState = {
       summary: { cashAndBank: 0, stockValue: 0, creditDebt: 0, netWorth: 0, pendingTotal: 0 },
@@ -826,6 +1013,20 @@
       return sign + '$' + Math.abs(Math.round(n)).toLocaleString('zh-TW');
     }
 
+    function renderCategorySelects() {
+      const opts = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+      const txCat = document.getElementById('txCategory');
+      const editCat = document.getElementById('editTxCategory');
+      if (txCat) {
+        const prev = txCat.value;
+        txCat.innerHTML = opts;
+        if (prev && CATEGORIES.includes(prev)) txCat.value = prev;
+      }
+      if (editCat) {
+        editCat.innerHTML = opts;
+      }
+    }
+
     function openSettings() {
       const cfg = getConfig();
       document.getElementById('cfgApiUrl').value = cfg.apiUrl || '';
@@ -855,6 +1056,7 @@
         document.getElementById('nav-' + p).classList.toggle('active', p === pageName);
       });
       if (pageName === 'dashboard') {
+        renderMonthReport();
         renderChart();
       }
     }
@@ -905,8 +1107,8 @@
 
     function renderAll() {
       renderSummary();
+      renderMonthReport();
       renderAccounts();
-      renderRecentTx();
       renderAccountSelects();
       renderPresets();
       renderSchoolsSelect();
@@ -923,6 +1125,128 @@
       document.getElementById('kpiPending').textContent = fmtMoney(s.pendingTotal);
     }
 
+    // ==================== 整月收支查詢 ====================
+    function shiftQueryMonth(delta) {
+      const input = document.getElementById('queryMonthInput');
+      const val = input.value;
+      if (!val) return;
+      const [y, m] = val.split('-').map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      input.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      renderMonthReport();
+    }
+
+    function renderMonthReport() {
+      const ym = document.getElementById('queryMonthInput').value;
+      const allTx = appState.transactions || [];
+      const monthTx = ym
+        ? allTx.filter(tx => String(tx.time || '').startsWith(ym))
+        : allTx;
+
+      let incomeSum = 0;
+      let expenseSum = 0;
+      monthTx.forEach(tx => {
+        if (tx.type === '收入') incomeSum += Number(tx.amount || 0);
+        else if (tx.type === '支出') expenseSum += Number(tx.amount || 0);
+      });
+      const netSum = incomeSum - expenseSum;
+
+      document.getElementById('monthTxCount').textContent = `${monthTx.length} 筆`;
+      document.getElementById('monthIncomeVal').textContent = fmtMoney(incomeSum);
+      document.getElementById('monthExpenseVal').textContent = fmtMoney(expenseSum);
+      const netEl = document.getElementById('monthNetVal');
+      netEl.textContent = fmtMoney(netSum);
+      netEl.className = 'm-num ' + (netSum > 0 ? 'pos' : (netSum < 0 ? 'neg' : ''));
+
+      const wrap = document.getElementById('monthTxListContainer');
+      if (!monthTx.length) {
+        wrap.innerHTML = '<div class="sub-muted">此月份尚無交易紀錄</div>';
+        return;
+      }
+
+      wrap.innerHTML = monthTx.map(tx => {
+        const flow = tx.type === '轉帳'
+          ? `${tx.fromAccount} → ${tx.toAccount}`
+          : (tx.type === '支出' ? tx.fromAccount : tx.toAccount);
+        const cls = tx.type === '收入' ? 'pos' : (tx.type === '支出' ? 'neg' : '');
+        const sign = tx.type === '收入' ? '+' : (tx.type === '支出' ? '-' : '');
+        return `
+          <div class="tx-item">
+            <div class="tx-info">
+              <div class="tx-title">[${tx.category || '其他'}] ${tx.note || '(無備註)'}</div>
+              <div class="tx-sub">${tx.time} · ${tx.type} · ${flow}</div>
+            </div>
+            <div class="tx-right">
+              <div class="tx-amt ${cls}">${sign}${fmtMoney(tx.amount)}</div>
+              <button type="button" class="btn-mini" onclick="openEditTxModal('${tx.txId}')">編輯</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // ==================== 編輯記帳 Modal ====================
+    function openEditTxModal(txId) {
+      const tx = (appState.transactions || []).find(t => t.txId === txId);
+      if (!tx) {
+        showToast('找不到該筆交易');
+        return;
+      }
+      document.getElementById('editTxId').value = tx.txId;
+      document.getElementById('editTxType').value = tx.type || '支出';
+      document.getElementById('editTxAmount').value = tx.amount || 0;
+      document.getElementById('editTxTime').value = tx.time || '';
+      document.getElementById('editTxNote').value = tx.note || '';
+
+      const catSel = document.getElementById('editTxCategory');
+      if (tx.category && !CATEGORIES.includes(tx.category)) {
+        catSel.innerHTML = `<option value="${tx.category}">${tx.category}</option>` + CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+      } else {
+        renderCategorySelects();
+      }
+      catSel.value = tx.category || '其他';
+
+      if (tx.fromAccount) document.getElementById('editTxFromAccount').value = tx.fromAccount;
+      if (tx.toAccount) document.getElementById('editTxToAccount').value = tx.toAccount;
+
+      toggleEditTxAccounts();
+      document.getElementById('editTxModal').classList.add('open');
+    }
+
+    function closeEditTxModal() {
+      document.getElementById('editTxModal').classList.remove('open');
+    }
+
+    function toggleEditTxAccounts() {
+      const t = document.getElementById('editTxType').value;
+      document.getElementById('editGroupFromAcc').style.display = t === '收入' ? 'none' : '';
+      document.getElementById('editGroupToAcc').style.display = t === '支出' ? 'none' : '';
+    }
+
+    async function submitEditTransaction(e) {
+      e.preventDefault();
+      const payload = {
+        txId: document.getElementById('editTxId').value,
+        type: document.getElementById('editTxType').value,
+        amount: Number(document.getElementById('editTxAmount').value),
+        category: document.getElementById('editTxCategory').value,
+        recordTime: document.getElementById('editTxTime').value.trim(),
+        fromAccount: document.getElementById('editTxFromAccount').value,
+        toAccount: document.getElementById('editTxToAccount').value,
+        note: document.getElementById('editTxNote').value.trim()
+      };
+
+      try {
+        showToast('更新記帳中...');
+        await apiPost('updateTransaction', payload);
+        closeEditTxModal();
+        showToast('已更新記帳與帳戶餘額');
+        await refreshData(false);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    // ==================== 帳戶與下拉選單 ====================
     function renderAccounts() {
       const wrap = document.getElementById('accountsContainer');
       const groups = [
@@ -949,34 +1273,10 @@
       wrap.innerHTML = html || '<div class="sub-muted">尚無帳戶資料</div>';
     }
 
-    function renderRecentTx() {
-      const wrap = document.getElementById('recentTxContainer');
-      const list = (appState.transactions || []).slice(0, 12);
-      if (!list.length) {
-        wrap.innerHTML = '<div class="sub-muted">尚無收支明細</div>';
-        return;
-      }
-      wrap.innerHTML = list.map(tx => {
-        const flow = tx.type === '轉帳'
-          ? `${tx.fromAccount} → ${tx.toAccount}`
-          : (tx.type === '支出' ? tx.fromAccount : tx.toAccount);
-        const cls = tx.type === '收入' ? 'pos' : (tx.type === '支出' ? 'neg' : '');
-        const sign = tx.type === '收入' ? '+' : (tx.type === '支出' ? '-' : '');
-        return `
-          <div class="tx-item">
-            <div>
-              <div class="tx-title">[${tx.分類 || tx.category}] ${tx.note || '(無備註)'}</div>
-              <div class="tx-sub">${tx.time} · ${flow}</div>
-            </div>
-            <div class="tx-amt ${cls}">${sign}${fmtMoney(tx.amount)}</div>
-          </div>`;
-      }).join('');
-    }
-
     function renderAccountSelects() {
       const names = (appState.accounts || []).map(a => a.name);
       const opts = names.map(n => `<option value="${n}">${n}</option>`).join('');
-      ['txFromAccount', 'txToAccount', 'incAccount', 'settleAccount'].forEach(id => {
+      ['txFromAccount', 'txToAccount', 'incAccount', 'settleAccount', 'editTxFromAccount', 'editTxToAccount', 'editPendingAccount'].forEach(id => {
         const sel = document.getElementById(id);
         if (sel) {
           const prev = sel.value;
@@ -999,7 +1299,13 @@
       if (!p) return;
       setTxType(p.type || '支出');
       document.getElementById('txAmount').value = p.amount || '';
-      document.getElementById('txCategory').value = p.category || '';
+      const catSel = document.getElementById('txCategory');
+      if (p.category) {
+        if (!CATEGORIES.includes(p.category)) {
+          catSel.innerHTML = `<option value="${p.category}">${p.category}</option>` + CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+        }
+        catSel.value = p.category;
+      }
       document.getElementById('txNote').value = p.note || '';
       if (p.fromAccount) document.getElementById('txFromAccount').value = p.fromAccount;
       if (p.toAccount) document.getElementById('txToAccount').value = p.toAccount;
@@ -1055,6 +1361,7 @@
       }
     }
 
+    // ==================== 待入帳新增、編輯與批次核銷 ====================
     function renderSchoolsSelect() {
       const sel = document.getElementById('schoolSelect');
       const list = appState.schools || [];
@@ -1142,7 +1449,7 @@
       }
 
       wrap.innerHTML = list.map(item => `
-        <label class="pending-item">
+        <div class="pending-item">
           <input type="checkbox" class="pending-chk" value="${item.orderId}" data-amount="${item.expectedTotal}" data-acc="${item.actualAccount || ''}" onchange="onPendingSelectionChange()" />
           <div class="pending-body">
             <div class="pending-top">
@@ -1152,10 +1459,68 @@
             <div class="pending-meta">
               月份：${item.month} ｜ 節數：${item.sessions} ｜ 鐘點：${fmtMoney(item.hourlySubtotal)} ｜ 材料/講義：${fmtMoney(item.materialIncome)}
             </div>
+            <div class="pending-actions">
+              <button type="button" class="btn-mini" onclick="openEditPendingModal('${item.orderId}')">編輯</button>
+            </div>
           </div>
-        </label>`).join('');
+        </div>`).join('');
 
       onPendingSelectionChange();
+    }
+
+    function openEditPendingModal(orderId) {
+      const item = (appState.pendingIncome || []).find(p => p.orderId === orderId);
+      if (!item) {
+        showToast('找不到該筆待入帳紀錄');
+        return;
+      }
+      document.getElementById('editPendingOrderId').value = item.orderId;
+      document.getElementById('editPendingSchool').value = item.schoolName || '';
+      document.getElementById('editPendingCourse').value = item.courseName || '';
+      document.getElementById('editPendingMonth').value = item.month || '';
+      document.getElementById('editPendingSessions').value = item.sessions || 0;
+      document.getElementById('editPendingHourly').value = item.hourlySubtotal || 0;
+      document.getElementById('editPendingMaterial').value = item.materialIncome || 0;
+      document.getElementById('editPendingExpected').value = item.expectedTotal || 0;
+      if (item.actualAccount) {
+        document.getElementById('editPendingAccount').value = item.actualAccount;
+      }
+      document.getElementById('editPendingModal').classList.add('open');
+    }
+
+    function closeEditPendingModal() {
+      document.getElementById('editPendingModal').classList.remove('open');
+    }
+
+    function recalcEditPendingTotal() {
+      const h = Number(document.getElementById('editPendingHourly').value || 0);
+      const m = Number(document.getElementById('editPendingMaterial').value || 0);
+      document.getElementById('editPendingExpected').value = Math.round((h + m) * 100) / 100;
+    }
+
+    async function submitEditPending(e) {
+      e.preventDefault();
+      const payload = {
+        orderId: document.getElementById('editPendingOrderId').value,
+        schoolName: document.getElementById('editPendingSchool').value.trim(),
+        courseName: document.getElementById('editPendingCourse').value.trim(),
+        month: document.getElementById('editPendingMonth').value,
+        sessions: Number(document.getElementById('editPendingSessions').value || 0),
+        hourlySubtotal: Number(document.getElementById('editPendingHourly').value || 0),
+        materialIncome: Number(document.getElementById('editPendingMaterial').value || 0),
+        expectedTotal: Number(document.getElementById('editPendingExpected').value || 0),
+        defaultAccount: document.getElementById('editPendingAccount').value
+      };
+
+      try {
+        showToast('更新待入帳中...');
+        await apiPost('updatePendingIncome', payload);
+        closeEditPendingModal();
+        showToast('已更新待入帳紀錄');
+        await refreshData(false);
+      } catch (err) {
+        showToast(err.message);
+      }
     }
 
     function onPendingSelectionChange() {
@@ -1216,12 +1581,9 @@
       }
     }
 
+    // ==================== Chart.js 圖表 ====================
     function switchChartTab(tabName) {
       currentChartTab = tabName;
-      ['cashflow', 'networth', 'expense'].forEach(t => {
-        document.getElementById('tab-' + t.replace('cashflow', 'Cashflow').replace('networth', 'Networth').replace('expense', 'Expense'))
-          ?.classList.toggle('active', t === tabName);
-      });
       document.getElementById('tabCashflow').classList.toggle('active', tabName === 'cashflow');
       document.getElementById('tabNetworth').classList.toggle('active', tabName === 'networth');
       document.getElementById('tabExpense').classList.toggle('active', tabName === 'expense');
@@ -1290,7 +1652,7 @@
             catMap[k] = (catMap[k] || 0) + Number(tx.amount || 0);
           });
         const labels = Object.keys(catMap);
-        const palette = ['#ffa64d', '#7cc6fe', '#9be564', '#f4978e', '#c3b1e1', '#ffd166'];
+        const palette = ['#ffa64d', '#7cc6fe', '#9be564', '#f4978e', '#c3b1e1', '#ffd166', '#a8dadc', '#f6bd60'];
 
         chartInstance = new Chart(ctx, {
           type: 'doughnut',
@@ -1307,11 +1669,14 @@
     }
 
     (function initApp() {
+      renderCategorySelects();
+
       const now = new Date();
       const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
       const ymd = `${ym}-${String(now.getDate()).padStart(2, '0')}`;
       document.getElementById('incMonth').value = ym;
       document.getElementById('settleDate').value = ymd;
+      document.getElementById('queryMonthInput').value = ym;
 
       try {
         const cached = JSON.parse(localStorage.getItem(STORAGE_KEY_DATA) || 'null');
