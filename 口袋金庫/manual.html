@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>理財小管家 Step by Step 教學手冊（國小版）</title>
+  <style>
+    :root {
+      --bg: #fff9f0;
+      --bg-soft: #ffefd9;
+      --card: #ffffff;
+      --ink: #2d2a26;
+      --muted: #6b655e;
+      --orange: #ffa64d;
+      --orange-deep: #e67e1c;
+      --green: #2b8a63;
+      --red: #d64545;
+      --blue: #2f7ac9;
+      --border: #ecdcc4;
+      --radius: 20px;
+      --shadow: 0 8px 24px rgba(80, 55, 20, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 60px 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+      color: var(--ink);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    /* 頁首 */
+    .hero {
+      background: linear-gradient(135deg, #ffb86c 0%, #ffa64d 100%);
+      color: #ffffff;
+      padding: 36px 20px 32px;
+      text-align: center;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 10px 28px rgba(230, 126, 28, 0.22);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 580px;
+      font-size: 1.05rem;
+      opacity: 0.96;
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 820px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    /* 快速目錄 */
+    .toc-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: var(--orange-deep);
+    }
+
+    .toc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .toc-link {
+      display: block;
+      text-decoration: none;
+      background: #fffaf2;
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: #fff0d9;
+      transform: translateY(-2px);
+    }
+
+    /* 關卡／步驟卡片 */
+    .step-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 20px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .step-tag {
+      background: var(--orange);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .step-card h2 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .sub-step {
+      background: #fffcf7;
+      border-left: 5px solid var(--orange);
+      padding: 12px 16px;
+      border-radius: 0 14px 14px 0;
+      margin: 12px 0;
+    }
+
+    .sub-step strong {
+      color: var(--orange-deep);
+    }
+
+    /* 提示框 */
+    .tip-box {
+      background: #eef8f3;
+      border: 1.5px solid #9fd8be;
+      color: #1b5e43;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.96rem;
+    }
+
+    .warn-box {
+      background: #fff3f2;
+      border: 1.5px solid #f5b7b1;
+      color: #962828;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.96rem;
+    }
+
+    /* 表格 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1.5px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #fff3e0;
+      font-weight: 800;
+    }
+
+    /* 互動小任務勾選 */
+    .mission-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #fffaf2;
+      border: 1.5px dashed var(--orange);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .mission-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .progress-banner {
+      text-align: center;
+      font-weight: 800;
+      color: var(--green);
+      margin-top: 12px;
+      font-size: 1.05rem;
+    }
+
+    .pill-pos { color: var(--green); font-weight: 800; }
+    .pill-neg { color: var(--red); font-weight: 800; }
+    .pill-blue { color: var(--blue); font-weight: 800; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 28px;
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-badge">國小生專屬理財大冒險</div>
+    <h1>我的理財小管家教學手冊</h1>
+    <p>跟著一步一步做，學會看懂零用錢、記下每一筆花費，變成聰明的小管家！</p>
+  </header>
+
+  <main class="container">
+
+    <!-- 快速傳送門 -->
+    <section class="toc-card">
+      <div class="toc-title">冒險地圖（點一下就能跳到該關卡）</div>
+      <div class="toc-list">
+        <a class="toc-link" href="#step1">第 1 步：認識三個小分頁</a>
+        <a class="toc-link" href="#step2">第 2 步：連線與按「同步」</a>
+        <a class="toc-link" href="#step3">第 3 步：怎麼記一筆帳？</a>
+        <a class="toc-link" href="#step4">第 4 步：打錯字或算錯怎麼改？</a>
+        <a class="toc-link" href="#step5">第 5 步：看整個月的收支與圖表</a>
+        <a class="toc-link" href="#step6">第 6 步：每天小任務挑戰</a>
+      </div>
+    </section>
+
+    <!-- 第 1 步 -->
+    <section id="step1" class="step-card">
+      <div class="step-header">
+        <span class="step-tag">STEP 1</span>
+        <h2>先認識畫面下方的三個按鈕</h2>
+      </div>
+      <p>打開網頁後，看螢幕最下面有三個按鈕，它們就像三個不同的小房間：</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>下方按鈕</th>
+            <th>這個房間做什麼？</th>
+            <th>生活小比喻</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>總覽</strong></td>
+            <td>看現在一共有多少錢、這個月賺了多少與花了多少，還有漂亮的圖表。</td>
+            <td>像成績單與存錢筒大盤點</td>
+          </tr>
+          <tr>
+            <td><strong>記帳</strong></td>
+            <td>花錢買東西、收到零用錢，或把錢從一個地方搬到另一個地方時，來這裡寫下來。</td>
+            <td>像隨身記帳小筆記本</td>
+          </tr>
+          <tr>
+            <td><strong>待入帳</strong></td>
+            <td>紀錄「還沒拿到手，但之後會收到的錢」（例如獎金、活動費用或幫忙做事的酬勞），收到後再打勾入帳。</td>
+            <td>像還沒領到的紅包或獎勵券</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 第 2 步 -->
+    <section id="step2" class="step-card">
+      <div class="step-header">
+        <span class="step-tag">STEP 2</span>
+        <h2>打開網頁，按右上角「同步」</h2>
+      </div>
+
+      <div class="sub-step">
+        <strong>2-1 檢查連線設定：</strong>如果是第一次用這台手機或電腦，請大人幫你填好連線網址與密碼金鑰並按「儲存並同步」。
+      </div>
+      <div class="sub-step">
+        <strong>2-2 養成「同步」好習慣：</strong>每次打開網頁或記完帳後，如果看到右上角有「<strong>同步</strong>」按鈕，點一下就能把最新的數字抓回來，確保畫面跟帳本一樣新！
+      </div>
+
+      <div class="tip-box">
+        <strong>小叮嚀：</strong>網路慢一點的時候，畫面會顯示「同步中…」，等一下下就會出現最新的金額囉！
+      </div>
+    </section>
+
+    <!-- 第 3 步 -->
+    <section id="step3" class="step-card">
+      <div class="step-header">
+        <span class="step-tag">STEP 3</span>
+        <h2>花錢、收錢、搬錢：三種記帳法</h2>
+      </div>
+      <p>點下方「<strong>記帳</strong>」分頁，上面有三個顏色按鈕可以選：</p>
+
+      <div class="sub-step">
+        <strong>情況 A：花錢買東西 → 選 <span class="pill-neg">支出</span></strong><br />
+        例如買飲料花了 35 元：<br />
+        1. 點「<strong>支出</strong>」。<br />
+        2. 「<strong>金額</strong>」輸入 <code>35</code>。<br />
+        3. 「<strong>分類</strong>」選「餐飲」（如果是搭車選「交通」、看書玩樂選「娛樂」）。<br />
+        4. 「<strong>扣款／轉出帳戶</strong>」選付錢的那個地方（例如「手頭現金」）。<br />
+        5. 「<strong>內容備註</strong>」寫「買奶茶」，最後按「<strong>送出記帳</strong>」。
+      </div>
+
+      <div class="sub-step">
+        <strong>情況 B：收到錢 → 選 <span class="pill-pos">收入</span></strong><br />
+        例如拿到零用錢或獎金 200 元：<br />
+        1. 點「<strong>收入</strong>」。<br />
+        2. 「<strong>金額</strong>」輸入 <code>200</code>。<br />
+        3. 「<strong>分類</strong>」選適合的分類。<br />
+        4. 「<strong>入帳帳戶</strong>」選錢放進哪裡，再按「<strong>送出記帳</strong>」。
+      </div>
+
+      <div class="sub-step">
+        <strong>情況 C：把錢從 A 搬到 B → 選 <span class="pill-blue">轉帳</span></strong><br />
+        例如從銀行領出 1,000 元放進錢包，或幫負數帳單補上金額：<br />
+        1. 點「<strong>轉帳</strong>」。<br />
+        2. 輸入「<strong>金額</strong>」，選好「<strong>轉出帳戶</strong>」與「<strong>轉入帳戶</strong>」。<br />
+        3. 按「<strong>送出記帳</strong>」，一個帳戶會減少、另一個帳戶會增加，總錢數不會憑空消失！
+      </div>
+
+      <div class="tip-box">
+        <strong>偷吃步秘訣：</strong>如果是最常做的事，可以直接點上面的「<strong>常用快捷模板</strong>」小按鈕，很多欄位會自動幫你填好一半！
+      </div>
+    </section>
+
+    <!-- 第 4 步 -->
+    <section id="step4" class="step-card">
+      <div class="step-header">
+        <span class="step-tag">STEP 4</span>
+        <h2>不小心打錯數字或寫錯備註怎麼辦？</h2>
+      </div>
+      <p>寫錯不用緊張，也不用去改後面的大表格，直接用「<strong>編輯</strong>」就能修好：</p>
+
+      <div class="sub-step">
+        <strong>4-1 修改記帳明細：</strong>在「<strong>總覽</strong>」的收支清單裡，找到寫錯的那一筆，按右邊的「<strong>編輯</strong>」按鈕，把金額、分類或備註改正確，再按「<strong>儲存修改</strong>」。
+      </div>
+      <div class="sub-step">
+        <strong>4-2 修改待入帳資料：</strong>在「<strong>待入帳</strong>」分頁裡，找到那筆資料按「<strong>編輯</strong>」，改好月份、數量或金額後按「<strong>儲存修改</strong>」。等真的拿到錢時，勾選起來按「<strong>確認撥款入帳</strong>」就完成囉！
+      </div>
+
+      <div class="warn-box">
+        <strong>安全小規則：</strong>修改或記帳時，金額要填正確的數字，不要亂按送出很多次，才不會記到重複的帳喔！
+      </div>
+    </section>
+
+    <!-- 第 5 步 -->
+    <section id="step5" class="step-card">
+      <div class="step-header">
+        <span class="step-tag">STEP 5</span>
+        <h2>看懂「整月收支」與「趨勢圖表」</h2>
+      </div>
+
+      <div class="sub-step">
+        <strong>5-1 查整個月的收支：</strong>回到「<strong>總覽</strong>」分頁，在「<strong>整月收支查詢</strong>」可以按「<strong>上月</strong>」、「<strong>下月</strong>」或直接選月份，馬上看到：
+        <ul>
+          <li><span class="pill-pos">整月收入</span>：這個月一共進帳多少錢。</li>
+          <li><span class="pill-neg">整月支出</span>：這個月一共花了多少錢。</li>
+          <li><strong>整月結餘</strong>：收入減去支出剩下的錢（如果是正數，代表這個月有存到錢！）。</li>
+        </ul>
+      </div>
+      <div class="sub-step">
+        <strong>5-2 切換圖表看變化：</strong>在「<strong>趨勢與結構圖表</strong>」可以點「<strong>每月收支</strong>」、「<strong>資產走勢</strong>」或「<strong>支出佔比</strong>」，看看自己是不是把太多錢花在某一種東西上了。
+      </div>
+    </section>
+
+    <!-- 第 6 步 -->
+    <section id="step6" class="step-card">
+      <div class="step-header">
+        <span class="step-tag">STEP 6</span>
+        <h2>國小生每日理財小任務（點選打勾！）</h2>
+      </div>
+      <p>今天試著完成下面四個小任務，看看自己能不能全部打勾：</p>
+
+      <label class="mission-item">
+        <input type="checkbox" class="mission-chk" onchange="updateMissionProgress()" />
+        <span>任務 1：打開網頁，成功按一次「同步」看到最新金額。</span>
+      </label>
+      <label class="mission-item">
+        <input type="checkbox" class="mission-chk" onchange="updateMissionProgress()" />
+        <span>任務 2：記下一筆今天的「支出」或「收入」，並寫清楚備註。</span>
+      </label>
+      <label class="mission-item">
+        <input type="checkbox" class="mission-chk" onchange="updateMissionProgress()" />
+        <span>任務 3：在「整月收支查詢」看一眼這個月的「整月結餘」。</span>
+      </label>
+      <label class="mission-item">
+        <input type="checkbox" class="mission-chk" onchange="updateMissionProgress()" />
+        <span>任務 4：切到「支出佔比」圖表，找出花最多錢的分類並想一想下次怎麼省一點。</span>
+      </label>
+
+      <div class="progress-banner" id="missionStatus">已完成 0 / 4 個任務，加油！</div>
+    </section>
+
+  </main>
+
+  <footer>
+    理財小管家教學手冊｜先記帳、再看圖、學會規劃每一塊錢！
+  </footer>
+
+  <script>
+    function updateMissionProgress() {
+      const all = document.querySelectorAll('.mission-chk');
+      const checked = document.querySelectorAll('.mission-chk:checked');
+      const status = document.getElementById('missionStatus');
+      if (checked.length === all.length) {
+        status.textContent = '太厲害了！4 / 4 任務全部完成，你是合格的理財小達人！';
+      } else {
+        status.textContent = `已完成 ${checked.length} / ${all.length} 個任務，繼續加油！`;
+      }
+    }
+  </script>
+</body>
+</html>
