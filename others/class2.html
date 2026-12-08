@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注音與滑鼠小達人 - 國小二年級資訊課</title>
+<style>
+  :root {
+    --bg-cream: #fcf8f2;
+    --card-white: #ffffff;
+    --primary-orange: #ffa64d;
+    --primary-hover: #ff922b;
+    --soft-peach: #fff0e0;
+    --text-brown: #4a3b32;
+    --text-muted: #8c7a6b;
+    --accent-green: #69db7c;
+    --accent-blue: #4dabf7;
+    --shadow-soft: 0 8px 20px rgba(74, 59, 50, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-cream);
+    color: var(--text-brown);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  /* 頂部導覽與計分板 */
+  header {
+    width: 100%;
+    max-width: 900px;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-white);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .title-area h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--text-brown);
+  }
+
+  .stats-area {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+  }
+
+  .badge {
+    background: var(--soft-peach);
+    padding: 6px 14px;
+    border-radius: 999px;
+    color: #d97706;
+  }
+
+  /* 主遊戲舞台 */
+  main {
+    width: 100%;
+    max-width: 900px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .stage-card {
+    width: 100%;
+    height: 520px;
+    background: var(--card-white);
+    border-radius: 24px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--soft-peach);
+  }
+
+  /* 選單畫面 */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 90%;
+    margin-top: 24px;
+  }
+
+  .level-btn {
+    background: var(--bg-cream);
+    border: 3px solid var(--primary-orange);
+    border-radius: 20px;
+    padding: 24px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+
+  .level-btn:hover {
+    background: var(--primary-orange);
+    color: white;
+    transform: translateY(-4px);
+  }
+
+  .level-btn:hover p {
+    color: #fff8f0;
+  }
+
+  .level-btn h2 {
+    margin: 0 0 8px 0;
+    font-size: 1.4rem;
+  }
+
+  .level-btn p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  /* 遊戲內提示區 */
+  .instruction-banner {
+    position: absolute;
+    top: 16px;
+    background: var(--soft-peach);
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--text-brown);
+    z-index: 10;
+  }
+
+  /* 初級：泡泡點擊 + 單一注音 */
+  .bubble {
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb870, #ff922b);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255, 146, 43, 0.35);
+    transition: transform 0.15s;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .bubble:hover {
+    transform: scale(1.08);
+  }
+
+  .bubble .zhuyin {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.1;
+  }
+
+  .bubble .key-hint {
+    font-size: 0.85rem;
+    background: rgba(255,255,255,0.25);
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 2px;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* 中級：滑鼠拖曳 + 聲韻拼讀 */
+  .drag-area {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 85%;
+    height: 100%;
+  }
+
+  .drop-zone {
+    width: 180px;
+    height: 180px;
+    border: 4px dashed var(--primary-orange);
+    border-radius: 24px;
+    background: var(--bg-cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .drop-zone.drag-over {
+    background: var(--soft-peach);
+    transform: scale(1.05);
+  }
+
+  .draggable-card {
+    width: 130px;
+    height: 130px;
+    background: var(--primary-orange);
+    color: white;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: grab;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .draggable-card:active {
+    cursor: grabbing;
+  }
+
+  /* 輸入框樣式 (中、高級共用) */
+  .typing-box {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .zhuyin-input {
+    font-size: 1.8rem;
+    padding: 10px 20px;
+    width: 240px;
+    text-align: center;
+    border: 3px solid var(--primary-orange);
+    border-radius: 16px;
+    outline: none;
+    color: var(--text-brown);
+    background: var(--bg-cream);
+  }
+
+  .zhuyin-input:focus {
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(255, 166, 77, 0.25);
+  }
+
+  /* 高級：雙字詞彙 + 目標框點擊 */
+  .adv-target {
+    background: var(--soft-peach);
+    border: 3px solid var(--primary-orange);
+    padding: 24px 40px;
+    border-radius: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .adv-target:hover {
+    transform: scale(1.03);
+  }
+
+  .word-display {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .char-block {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hanzi {
+    font-size: 3.2rem;
+    font-weight: bold;
+  }
+
+  .bopomofo-side {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.1rem;
+    line-height: 1.1;
+    color: #d97706;
+    font-weight: bold;
+  }
+
+  /* 控制按鈕 */
+  .btn-back {
+    position: absolute;
+    bottom: 16px;
+    right: 20px;
+    background: #e9ecef;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 12px;
+    color: var(--text-brown);
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .btn-back:hover {
+    background: #dee2e6;
+  }
+
+  /* 視覺回饋動畫 */
+  .feedback-toast {
+    position: absolute;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2b8a3e;
+    pointer-events: none;
+    animation: popUp 0.8s ease-out forwards;
+    z-index: 20;
+  }
+
+  @keyframes popUp {
+    0% { opacity: 1; transform: translateY(0) scale(0.8); }
+    100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-area">
+    <h1>🍊 注音與滑鼠小達人</h1>
+  </div>
+  <div class="stats-area">
+    <div class="badge" id="level-badge">選擇關卡</div>
+    <div class="badge">⭐ 分數：<span id="score">0</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="stage-card" id="stage">
+    <!-- 動態內容將由 JavaScript 渲染 -->
+  </div>
+</main>
+
+<script>
+  // 音效產生器 (Web Audio API，免外部音檔)
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playTone(freq, type = 'sine', duration = 0.15) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playSuccessSound() {
+    playTone(523.25, 'triangle', 0.1); // C5
+    setTimeout(() => playTone(659.25, 'triangle', 0.15), 100); // E5
+    setTimeout(() => playTone(783.99, 'triangle', 0.2), 200); // G5
+  }
+
+  // 題庫資料
+  const basicData = [
+    { z: 'ㄅ', key: '1' }, { z: 'ㄆ', key: 'q' }, { z: 'ㄇ', key: 'a' }, { z: 'ㄈ', key: 'z' },
+    { z: 'ㄉ', key: '2' }, { z: 'ㄊ', key: 'w' }, { z: 'ㄋ', key: 's' }, { z: 'ㄌ', key: 'x' },
+    { z: 'ㄍ', key: 'e' }, { z: 'ㄎ', key: 'd' }, { z: 'ㄏ', key: 'c' },
+    { z: 'ㄧ', key: 'u' }, { z: 'ㄨ', key: 'j' }, { z: 'ㄩ', key: 'm' },
+    { z: 'ㄚ', key: '8' }, { z: 'ㄛ', key: 'i' }, { z: 'ㄜ', key: 'k' }, { z: 'ㄠ', key: 'l' }
+  ];
+
+  const midData = [
+    { word: '爸', z: ['ㄅ', 'ㄚ', 'ˋ'], emoji: '👨' },
+    { word: '媽', z: ['ㄇ', 'ㄚ', ''], emoji: '👩' },
+    { word: '貓', z: ['ㄇ', 'ㄠ', ''], emoji: '🐱' },
+    { word: '狗', z: ['ㄍ', 'ㄡ', 'ˇ'], emoji: '🐶' },
+    { word: '魚', z: ['ㄩ', 'ˊ', ''], emoji: '🐟' },
+    { word: '花', z: ['ㄏ', 'ㄨ', 'ㄚ'], emoji: '🌸' },
+    { word: '書', z: ['ㄕ', 'ㄨ', ''], emoji: '📖' },
+    { word: '車', z: ['ㄔ', 'ㄜ', ''], emoji: '🚗' }
+  ];
+
+  const advData = [
+    { words: [{ c: '蘋果', z1: ['ㄆ','ㄧㄥ','ˊ'], z2: ['ㄍ','ㄨㄛ','ˇ'] }], emoji: '🍎' },
+    { words: [{ c: '香蕉', z1: ['ㄒ','ㄧㄤ',''], z2: ['ㄐ','ㄧㄠ',''] }], emoji: '🍌' },
+    { words: [{ c: '老師', z1: ['ㄌ','ㄠ','ˇ'], z2: ['ㄕ','',''] }], emoji: '👩‍🏫' },
+    { words: [{ c: '同學', z1: ['ㄊ','ㄨㄥ','ˊ'], z2: ['ㄒ','ㄩㄝ','ˊ'] }], emoji: '🎒' },
+    { words: [{ c: '電腦', z1: ['ㄉ','ㄧㄢ','ˋ'], z2: ['ㄋ','ㄠ','ˇ'] }], emoji: '💻' },
+    { words: [{ c: '快樂', z1: ['ㄎ','ㄨㄞ','ˋ'], z2: ['ㄌ','ㄜ','ˋ'] }], emoji: '😄' },
+    { words: [{ c: '太陽', z1: ['ㄊ','ㄞ','ˋ'], z2: ['ㄧㄤ','ˊ'] }], emoji: '☀️' },
+    { words: [{ c: '星星', z1: ['ㄒ','ㄧㄥ',''], z2: ['ㄒ','ㄧㄥ',''] }], emoji: '⭐' }
+  ];
+
+  let score = 0;
+  let currentLevel = null;
+  let activeBubble = null;
+  let keyListener = null;
+
+  const stage = document.getElementById('stage');
+  const scoreEl = document.getElementById('score');
+  const levelBadge = document.getElementById('level-badge');
+
+  function updateScore(pts) {
+    score += pts;
+    scoreEl.textContent = score;
+  }
+
+  function showToast(text, x = 400, y = 250) {
+    const toast = document.createElement('div');
+    toast.className = 'feedback-toast';
+    toast.textContent = text;
+    toast.style.left = x + 'px';
+    toast.style.top = y + 'px';
+    stage.appendChild(toast);
+    setTimeout(() => toast.remove(), 800);
+  }
+
+  function clearEvents() {
+    if (keyListener) {
+      document.removeEventListener('keydown', keyListener);
+      keyListener = null;
+    }
+  }
+
+  // 渲染主選單
+  function renderMenu() {
+    clearEvents();
+    currentLevel = null;
+    levelBadge.textContent = '選擇關卡';
+    stage.innerHTML = `
+      <h2 style="font-size: 1.8rem; margin-bottom: 8px;">請選擇挑戰等級</h2>
+      <p style="color: var(--text-muted); margin-top: 0;">結合滑鼠移動、點擊、拖曳與注音輸入法練習</p>
+      <div class="menu-grid">
+        <div class="level-btn" onclick="startBasic()">
+          <h2>🌱 初級練習</h2>
+          <p><strong>滑鼠移動與點擊</strong><br>點選泡泡後，按下對應的注音按鍵（含英文鍵位提示）</p>
+        </div>
+        <div class="level-btn" onclick="startMid()">
+          <h2>🌿 中級挑戰</h2>
+          <p><strong>滑鼠拖曳與單字</strong><br>將圖卡拖進框框，並打出正確的國字</p>
+        </div>
+        <div class="level-btn" onclick="startAdv()">
+          <h2>🌳 高級大師</h2>
+          <p><strong>精準點擊與語詞</strong><br>點擊移動中的語詞卡，輸入完整的二字語詞</p>
+        </div>
+      </div>
+    `;
+  }
+
+  // ==================== 初級關卡 ====================
+  function startBasic() {
+    clearEvents();
+    currentLevel = 'basic';
+    levelBadge.textContent = '🌱 初級：泡泡注音';
+    nextBasicQuestion();
+  }
+
+  function nextBasicQuestion() {
+    const item = basicData[Math.floor(Math.random() * basicData.length)];
+    const maxX = stage.clientWidth - 130;
+    const maxY = stage.clientHeight - 160;
+    const randX = Math.max(40, Math.floor(Math.random() * maxX));
+    const randY = Math.max(80, Math.floor(Math.random() * maxY));
+
+    stage.innerHTML = `
+      <div class="instruction-banner" id="basic-hint">步驟 1：用滑鼠「點一下」橘色泡泡！</div>
+      <div class="bubble" id="target-bubble" style="left: ${randX}px; top: ${randY}px;">
+        <span class="zhuyin">${item.z}</span>
+        <span class="key-hint">鍵盤 ${item.key.toUpperCase()}</span>
+      </div>
+      <button class="btn-back" onclick="renderMenu()">回主選單</button>
+    `;
+
+    const bubble = document.getElementById('target-bubble');
+    const hint = document.getElementById('basic-hint');
+    let isClicked = false;
+
+    bubble.onclick = () => {
+      if (isClicked) return;
+      isClicked = true;
+      playTone(440, 'sine', 0.1);
+      bubble.style.background = 'linear-gradient(135deg, #69db7c, #37b24d)';
+      bubble.style.transform = 'scale(1.15)';
+      hint.innerHTML = `步驟 2：請在鍵盤按下 <strong>「${item.z}」</strong> (英文鍵 <strong>${item.key.toUpperCase()}</strong>)`;
+    };
+
+    clearEvents();
+    keyListener = (e) => {
+      if (!isClicked) return;
+      // 支援直接按英文鍵位 (不限輸入法狀態) 或直接輸入注音符號
+      if (e.key.toLowerCase() === item.key || e.key === item.z) {
+        playSuccessSound();
+        updateScore(10);
+        showToast('太棒了！+10', randX, randY);
+        setTimeout(nextBasicQuestion, 500);
+      }
+    };
+    document.addEventListener('keydown', keyListener);
+  }
+
+  // ==================== 中級關卡 ====================
+  function startMid() {
+    clearEvents();
+    currentLevel = 'mid';
+    levelBadge.textContent = '🌿 中級：拖曳拼字';
+    nextMidQuestion();
+  }
+
+  function nextMidQuestion() {
+    const item = midData[Math.floor(Math.random() * midData.length)];
+    stage.innerHTML = `
+      <div class="instruction-banner" id="mid-hint">步驟 1：按住左鍵，把左邊的圖卡「拖曳」到右邊框框裡！</div>
+      <div class="drag-area">
+        <div class="draggable-card" id="drag-item" draggable="true">
+          <div style="font-size: 3.5rem;">${item.emoji}</div>
+        </div>
+        <div class="drop-zone" id="drop-target">
+          <span style="color: var(--text-muted); font-weight: bold;">請拖放到這裡</span>
+        </div>
+      </div>
+      <button class="btn-back" onclick="renderMenu()">回主選單</button>
+    `;
+
+    const dragItem = document.getElementById('drag-item');
+    const dropTarget = document.getElementById('drop-target');
+    const hint = document.getElementById('mid-hint');
+
+    dragItem.addEventListener('dragstart', (e) => {
+      e.dataTransfer.setData('text/plain', 'card');
+      playTone(330, 'sine', 0.08);
+    });
+
+    dropTarget.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropTarget.classList.add('drag-over');
+    });
+
+    dropTarget.addEventListener('dragleave', () => {
+      dropTarget.classList.remove('drag-over');
+    });
+
+    dropTarget.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropTarget.classList.remove('drag-over');
+      playTone(523.25, 'sine', 0.12);
+      
+      // 隱藏原卡片，在目標區顯示國字與注音提示
+      dragItem.style.visibility = 'hidden';
+      dropTarget.style.borderStyle = 'solid';
+      dropTarget.style.background = '#fff';
+      dropTarget.innerHTML = `
+        <div style="font-size: 2.5rem;">${item.emoji}</div>
+        <div class="char-block">
+          <span class="hanzi">${item.word}</span>
+          <div class="bopomofo-side">
+            <span>${item.z[0]}</span>
+            <span>${item.z[1]}</span>
+            <span>${item.z[2]}</span>
+          </div>
+        </div>
+      `;
+
+      hint.innerHTML = `步驟 2：請切換「注音輸入法」，打出 <strong>「${item.word}」</strong> 並按 Enter！`;
+
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'typing-box';
+      typingDiv.innerHTML = `<input type="text" class="zhuyin-input" id="mid-input" placeholder="請輸入國字" autocomplete="off">`;
+      stage.appendChild(typingDiv);
+
+      const input = document.getElementById('mid-input');
+      input.focus();
+
+      input.addEventListener('input', () => {
+        if (input.value.trim() === item.word) {
+          playSuccessSound();
+          updateScore(20);
+          showToast('答對了！+20', 380, 200);
+          input.disabled = true;
+          setTimeout(nextMidQuestion, 600);
+        }
+      });
+    });
+  }
+
+  // ==================== 高級關卡 ====================
+  function startAdv() {
+    clearEvents();
+    currentLevel = 'adv';
+    levelBadge.textContent = '🌳 高級：語詞大師';
+    nextAdvQuestion();
+  }
+
+  function nextAdvQuestion() {
+    const item = advData[Math.floor(Math.random() * advData.length)];
+    const wordObj = item.words[0];
+    const chars = wordObj.c.split('');
+
+    stage.innerHTML = `
+      <div class="instruction-banner" id="adv-hint">步驟 1：用滑鼠「點擊」下方的語詞卡片啟動輸入框！</div>
+      <div class="adv-target" id="adv-card">
+        <div style="font-size: 3.5rem; margin-bottom: 8px;">${item.emoji}</div>
+        <div class="word-display">
+          <div class="char-block">
+            <span class="hanzi">${chars[0]}</span>
+            <div class="bopomofo-side">
+              <span>${wordObj.z1[0]}</span><span>${wordObj.z1[1]}</span><span>${wordObj.z1[2]}</span>
+            </div>
+          </div>
+          <div class="char-block">
+            <span class="hanzi">${chars[1]}</span>
+            <div class="bopomofo-side">
+              <span>${wordObj.z2[0]}</span><span>${wordObj.z2[1]}</span><span>${wordObj.z2[2]}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="typing-box" id="adv-typing-area" style="display: none;">
+        <input type="text" class="zhuyin-input" id="adv-input" placeholder="輸入「${wordObj.c}」" autocomplete="off">
+      </div>
+      <button class="btn-back" onclick="renderMenu()">回主選單</button>
+    `;
+
+    const card = document.getElementById('adv-card');
+    const typingArea = document.getElementById('adv-typing-area');
+    const input = document.getElementById('adv-input');
+    const hint = document.getElementById('adv-hint');
+
+    card.onclick = () => {
+      playTone(440, 'sine', 0.1);
+      card.style.background = '#ffffff';
+      typingArea.style.display = 'flex';
+      hint.innerHTML = `步驟 2：請使用注音輸入法打出 <strong>「${wordObj.c}」</strong>！`;
+      input.focus();
+    };
+
+    input.addEventListener('input', () => {
+      if (input.value.trim() === wordObj.c) {
+        playSuccessSound();
+        updateScore(30);
+        showToast('太厲害了！+30', 380, 180);
+        input.disabled = true;
+        setTimeout(nextAdvQuestion, 700);
+      }
+    });
+  }
+
+  // 初始化
+  renderMenu();
+</script>
+</body>
+</html>
