@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>老祖師的故事｜國小品德教育互動簡報</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入圓潤清晰的繁體中文字體 Noto Sans TC 與 Zen Maru Gothic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oatmeal: '#FAF6EE',
+            oatmealDark: '#F0E8D8',
+            warmGold: '#FFA64D',
+            milkTea: '#D98A3C',
+            deepBrown: '#3E3328',
+            softBrown: '#6B5A49',
+            sageLeaf: '#7C9A6E',
+            lotusPink: '#E89B93',
+          },
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 和風宣紙紋理與基礎設定 */
+    body {
+      background-color: #FAF6EE;
+      color: #3E3328;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      background-image: 
+        radial-gradient(circle at 12% 18%, rgba(255, 166, 77, 0.09) 0%, transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(217, 138, 60, 0.09) 0%, transparent 40%);
+      overflow-x: hidden;
+    }
+
+    /* 投影片進場平滑動畫 */
+    .slide-enter {
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* 星星彈跳動畫 */
+    @keyframes starPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.45) rotate(12deg); }
+      70% { transform: scale(0.9) rotate(-6deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .star-pop {
+      animation: starPop 0.5s ease-out;
+    }
+
+    /* 自訂捲軸，保持版面乾淨 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F0E8D8;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D98A3C;
+      border-radius: 999px;
+    }
+
+    /* 3D 翻牌效果 */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+
+    /* 3D 萌系公仔漂浮與柔和光暈動畫 */
+    @keyframes float3D {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+    .doll-float {
+      animation: float3D 4.5s ease-in-out infinite;
+      filter: drop-shadow(0 16px 24px rgba(180, 110, 40, 0.22));
+    }
+    .doll-float-slow {
+      animation: float3D 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-warmGold/30 relative">
+
+  <!-- 全局和風祥雲與立體泡泡裝飾背景 -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <svg class="absolute -top-10 -left-10 w-64 h-64 text-warmGold/10 doll-float-slow" viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="bgOrb1" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#FFE4B5" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#FFA64D" stop-opacity="0.15"/>
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="90" fill="url(#bgOrb1)" />
+    </svg>
+    <svg class="absolute -bottom-16 -right-12 w-80 h-80 text-milkTea/10 doll-float-slow" viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="bgOrb2" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#FFD1DC" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#D98A3C" stop-opacity="0.12"/>
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="95" fill="url(#bgOrb2)" />
+    </svg>
+  </div>
+
+  <!-- 頂部導覽與章節快速切換列 -->
+  <header class="sticky top-0 z-40 bg-oatmeal/95 backdrop-blur-md border-b-2 border-oatmealDark shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- 標題與回首頁 -->
+      <button onclick="goToSlide(0)" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-warmGold to-milkTea text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+          <!-- 微笑彌勒/蓮花極簡 SVG -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8 10.5c.5-.8 1.5-.8 2 0" />
+            <path d="M14 10.5c.5-.8 1.5-.8 2 0" />
+            <path d="M8.5 14.5c1 1.5 6 1.5 7 0" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black text-deepBrown tracking-wide leading-tight">老祖師的故事</h1>
+          <p class="text-xs text-softBrown hidden sm:block">大肚能容・慈悲喜捨的品德智慧</p>
+        </div>
+      </button>
+
+      <!-- 章節快速跳轉膠囊選單 -->
+      <nav id="chapter-nav" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1 px-1" aria-label="簡報章節">
+        <!-- 由 JS 動態生成章節按鈕 -->
+      </nav>
+
+      <!-- 右側課堂星星計分板與音效開關 -->
+      <div class="flex items-center gap-2">
+        <button id="sound-toggle" onclick="toggleSound()" title="切換音效" class="p-2 rounded-xl bg-oatmealDark/70 hover:bg-oatmealDark text-deepBrown transition-colors" aria-label="切換提示音效">
+          <svg id="sound-icon-on" class="w-5 h-5 text-milkTea" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="sound-icon-off" class="w-5 h-5 text-softBrown hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <div id="star-badge" class="flex items-center gap-1.5 bg-white border-2 border-warmGold/60 px-3.5 py-1.5 rounded-2xl shadow-sm">
+          <svg class="w-5 h-5 text-warmGold fill-warmGold" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <span class="text-sm font-bold text-softBrown hidden md:inline">課堂星星：</span>
+          <span id="star-count" class="text-lg font-black text-milkTea">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 頂部閱讀進度條 -->
+    <div class="w-full h-1.5 bg-oatmealDark">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-warmGold to-milkTea transition-all duration-300 rounded-r-full" style="width: 10%;"></div>
+    </div>
+  </header>
+
+  <!-- 主要投影片展示區域 -->
+  <main id="slide-container" class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 flex flex-col justify-center">
+    <!-- 內容由 JavaScript 動態渲染 -->
+  </main>
+
+  <!-- 底部翻頁控制列 -->
+  <footer class="sticky bottom-0 z-30 bg-oatmeal/95 backdrop-blur-md border-t-2 border-oatmealDark py-3 px-4 sm:px-8">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <button id="btn-prev" onclick="prevSlide()" class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-white border-2 border-oatmealDark hover:border-milkTea text-deepBrown font-bold text-base sm:text-lg shadow-sm active:scale-95 transition-all disabled:opacity-40 disabled:pointer-events-none">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>上一頁</span>
+      </button>
+
+      <div class="flex flex-col items-center">
+        <span id="slide-indicator" class="text-base sm:text-lg font-black text-deepBrown tracking-wider">1 / 15</span>
+        <span class="text-xs text-softBrown hidden sm:inline">可使用鍵盤 ← → 方向鍵或空白鍵翻頁</span>
+      </div>
+
+      <button id="btn-next" onclick="nextSlide()" class="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-warmGold to-milkTea hover:brightness-105 text-white font-bold text-base sm:text-lg shadow-md active:scale-95 transition-all disabled:opacity-40 disabled:pointer-events-none">
+        <span>下一頁</span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- 影片連結設定彈出視窗 (Modal) -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-deepBrown/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-oatmeal border-4 border-warmGold rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl slide-enter">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-2xl bg-warmGold/20 text-milkTea flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+          </span>
+          <h3 id="modal-title" class="text-xl font-black text-deepBrown">設定故事影片連結</h3>
+        </div>
+        <button onclick="closeVideoModal()" class="p-2 rounded-xl hover:bg-oatmealDark text-softBrown transition-colors" aria-label="關閉視窗">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-sm sm:text-base text-softBrown mb-4 leading-relaxed">
+        將抽出的故事影片上傳到 <strong>YouTube（可設為不公開）</strong> 或 <strong>Google 雲端硬碟</strong> 後，貼上網址即可在課堂中一鍵播放，網頁檔案依然保持超輕量！
+      </p>
+
+      <label for="video-url-input" class="block text-sm font-bold text-deepBrown mb-1.5">影片網址（YouTube 或雲端硬碟分享連結）：</label>
+      <input id="video-url-input" type="url" placeholder="例如：https://www.youtube.com/watch?v=..." class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-oatmealDark focus:border-milkTea focus:outline-none text-deepBrown text-base mb-4" />
+
+      <div id="modal-feedback" class="hidden text-sm font-bold text-sageLeaf mb-3"></div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2.5">
+        <button onclick="clearVideoUrl()" class="px-4 py-2.5 rounded-2xl bg-white border-2 border-oatmealDark hover:border-lotusPink text-softBrown font-bold text-sm transition-colors">
+          清除連結
+        </button>
+        <button onclick="closeVideoModal()" class="px-4 py-2.5 rounded-2xl bg-oatmealDark hover:bg-oatmealDark/80 text-deepBrown font-bold text-sm transition-colors">
+          取消
+        </button>
+        <button onclick="saveVideoUrl()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-warmGold to-milkTea text-white font-bold text-sm shadow-md hover:brightness-105 transition-all">
+          儲存並套用
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示訊息框 (取代 alert) -->
+  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toast-text" class="bg-deepBrown text-oatmeal px-6 py-3 rounded-2xl shadow-xl font-bold text-base flex items-center gap-2">
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 狀態管理與溫和音效系統 (Web Audio API 輕柔風鈴聲，無外部音檔依賴)
+    // =========================================================================
+    let currentSlideIndex = 0;
+    let totalStars = 0;
+    let soundEnabled = true;
+    const flippedCards = {};      // 記錄已翻開的測驗卡片
+    const scoredCards = {};       // 記錄已加分的測驗題目，避免重複加分
+    const expandedPractice = {};  // 記錄展開的生活實踐提示
+    const activeEraIndex = { 2: 0 }; // 時代軸線目前選中的卡片
+
+    let audioCtx = null;
+    function playChime(type = 'flip') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'star') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(587.33, now + 0.12);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        }
+      } catch (e) {
+        // 忽略部分瀏覽器自動播放限制
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon-on').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('sound-icon-off').classList.toggle('hidden', soundEnabled);
+      showToast(soundEnabled ? '已開啟課堂提示音效 🔔' : '已關閉提示音效 🔇');
+    }
+
+    // =========================================================================
+    // 2. 3D 萌系公仔立體向量插畫產生器 (高質感 3D 漸層光影 + 黏土公仔質感)
+    // =========================================================================
+    function get3DDollSVG(characterKey, sizeClass = 'w-44 h-44 sm:w-52 sm:h-52') {
+      const uid = characterKey + '_' + Math.floor(Math.random() * 10000);
+
+      // 共用 3D 黏土光影濾鏡與漸層定義
+      const sharedDefs = `
+        <defs>
+          <radialGradient id="skin3d_${uid}" cx="38%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#FFF2E2"/>
+            <stop offset="55%" stop-color="#FAD3AC"/>
+            <stop offset="100%" stop-color="#E5A672"/>
+          </radialGradient>
+          <radialGradient id="gold3d_${uid}" cx="32%" cy="28%" r="70%">
+            <stop offset="0%" stop-color="#FFF5B8"/>
+            <stop offset="45%" stop-color="#FFBE4D"/>
+            <stop offset="85%" stop-color="#D9822B"/>
+            <stop offset="100%" stop-color="#A65A14"/>
+          </radialGradient>
+          <radialGradient id="halo3d_${uid}" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF8DC" stop-opacity="0.95"/>
+            <stop offset="60%" stop-color="#FFD27D" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#FFA64D" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="lotus3d_${uid}" cx="50%" cy="25%" r="75%">
+            <stop offset="0%" stop-color="#FFE3E8"/>
+            <stop offset="55%" stop-color="#F6A5B0"/>
+            <stop offset="100%" stop-color="#D46A7A"/>
+          </radialGradient>
+          <radialGradient id="robeOrange_${uid}" cx="35%" cy="25%" r="75%">
+            <stop offset="0%" stop-color="#FFD08A"/>
+            <stop offset="55%" stop-color="#F08A38"/>
+            <stop offset="100%" stop-color="#B85614"/>
+          </radialGradient>
+          <radialGradient id="robeBlue_${uid}" cx="35%" cy="25%" r="75%">
+            <stop offset="0%" stop-color="#9BD4F5"/>
+            <stop offset="55%" stop-color="#4B89B8"/>
+            <stop offset="100%" stop-color="#275073"/>
+          </radialGradient>
+          <radialGradient id="bunnyWhite_${uid}" cx="35%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="65%" stop-color="#F7EFE6"/>
+            <stop offset="100%" stop-color="#DECBB8"/>
+          </radialGradient>
+        </defs>
+      `;
+
+      // 1. 封面 / 彌勒佛大肚笑臉 3D 公仔
+      if (characterKey === 'maitreya_cover' || characterKey === 'unit4') {
+        return `
+          <svg class="${sizeClass} doll-float mx-auto select-none" viewBox="0 0 220 220" fill="none">
+            ${sharedDefs}
+            <!-- 背光佛光 -->
+            <circle cx="110" cy="105" r="95" fill="url(#halo3d_${uid})" />
+            <!-- 3D 蓮花底座 -->
+            <ellipse cx="110" cy="186" rx="74" ry="18" fill="url(#lotus3d_${uid})" />
+            <path d="M52 182 Q75 156 110 182 Q145 156 168 182 Q110 198 52 182 Z" fill="url(#lotus3d_${uid})" />
+            <path d="M72 184 Q110 154 148 184 Q110 196 72 184 Z" fill="#FFE6EB" opacity="0.85" />
+            <!-- 圓滾滾 3D 身體與大肚子 -->
+            <ellipse cx="110" cy="142" rx="54" ry="42" fill="url(#robeOrange_${uid})" />
+            <ellipse cx="110" cy="145" rx="34" ry="27" fill="url(#skin3d_${uid})" />
+            <!-- 肚臍 -->
+            <circle cx="110" cy="153" r="2.5" fill="#C9834E" />
+            <!-- 3D 布袋 (單元四布袋和尚特色) -->
+            ${characterKey === 'unit4' ? `
+              <ellipse cx="164" cy="146" rx="24" ry="28" transform="rotate(15 164 146)" fill="url(#gold3d_${uid})" />
+              <path d="M150 124 Q162 116 170 126" stroke="#8C4A12" stroke-width="3" stroke-linecap="round"/>
+            ` : ''}
+            <!-- 圓潤雙手與念珠 -->
+            <circle cx="66" cy="146" r="13" fill="url(#skin3d_${uid})" />
+            <circle cx="154" cy="146" r="13" fill="url(#skin3d_${uid})" />
+            <circle cx="62" cy="156" r="3.5" fill="#8B4513"/><circle cx="68" cy="161" r="3.5" fill="#8B4513"/><circle cx="75" cy="162" r="3.5" fill="#8B4513"/>
+            <!-- 3D Q版大頭 -->
+            <circle cx="110" cy="82" r="42" fill="url(#skin3d_${uid})" />
+            <!-- 頭頂高光 -->
+            <ellipse cx="97" cy="56" rx="14" ry="7" transform="rotate(-20 97 56)" fill="#FFFFFF" opacity="0.55" />
+            <!-- 長長福氣耳垂 -->
+            <path d="M68 76 C56 76, 54 106, 65 110 C71 112, 73 100, 71 92" fill="url(#skin3d_${uid})" />
+            <path d="M152 76 C164 76, 166 106, 155 110 C149 112, 147 100, 149 92" fill="url(#skin3d_${uid})" />
+            <!-- 眉心白毫 -->
+            <circle cx="110" cy="64" r="3" fill="#FF9F1C" />
+            <!-- 彎彎笑眼 -->
+            <path d="M88 78 Q95 70 102 78" stroke="#4A321F" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M118 78 Q125 70 132 78" stroke="#4A321F" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <!-- 紅潤腮紅 -->
+            <ellipse cx="84" cy="89" rx="7" ry="4.5" fill="#FF8FA3" opacity="0.6" />
+            <ellipse cx="136" cy="89" rx="7" ry="4.5" fill="#FF8FA3" opacity="0.6" />
+            <!-- 開心大笑嘴巴 -->
+            <path d="M92 92 Q110 114 128 92 Z" fill="#E86F7C" stroke="#4A321F" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M99 100 Q110 107 121 100" fill="#FF9AA2" />
+          </svg>
+        `;
+      }
+
+      // 2. 單元一：一切智光明仙人與可愛 3D 小白兔公仔
+      if (characterKey === 'unit1') {
+        return `
+          <svg class="${sizeClass} doll-float mx-auto select-none" viewBox="0 0 220 220" fill="none">
+            ${sharedDefs}
+            <circle cx="105" cy="105" r="92" fill="url(#halo3d_${uid})" />
+            <!-- 仙人 3D 身體 -->
+            <path d="M56 184 C56 142, 144 142, 144 184 Z" fill="url(#robeOrange_${uid})" />
+            <!-- 仙人 3D 大頭與肉髻 -->
+            <circle cx="100" cy="44" r="14" fill="#3E2C22" />
+            <circle cx="100" cy="86" r="38" fill="url(#skin3d_${uid})" />
+            <path d="M62 84 C62 56, 138 56, 138 84 C132 68, 68 68, 62 84 Z" fill="#3E2C22" />
+            <ellipse cx="88" cy="66" rx="11" ry="5" transform="rotate(-18 88 66)" fill="#FFFFFF" opacity="0.45" />
+            <!-- 溫柔眉眼 -->
+            <path d="M81 84 Q87 79 93 84" stroke="#3E2C22" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M107 84 Q113 79 119 84" stroke="#3E2C22" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="100" cy="72" r="2.8" fill="#E07A5F" />
+            <ellipse cx="78" cy="93" rx="6" ry="3.8" fill="#FF8FA3" opacity="0.55" />
+            <ellipse cx="122" cy="93" rx="6" ry="3.8" fill="#FF8FA3" opacity="0.55" />
+            <path d="M92 98 Q100 105 108 98" stroke="#3E2C22" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- 可愛 3D 小白兔公仔依偎在旁 -->
+            <g transform="translate(122, 114)">
+              <ellipse cx="22" cy="16" rx="7" ry="18" transform="rotate(-12 22 16)" fill="url(#bunnyWhite_${uid})" />
+              <ellipse cx="42" cy="16" rx="7" ry="18" transform="rotate(12 42 16)" fill="url(#bunnyWhite_${uid})" />
+              <ellipse cx="22" cy="17" rx="3.5" ry="12" transform="rotate(-12 22 17)" fill="#FFB5C2" />
+              <ellipse cx="42" cy="17" rx="3.5" ry="12" transform="rotate(12 42 17)" fill="#FFB5C2" />
+              <ellipse cx="32" cy="56" rx="22" ry="20" fill="url(#bunnyWhite_${uid})" />
+              <circle cx="32" cy="34" r="20" fill="url(#bunnyWhite_${uid})" />
+              <circle cx="25" cy="32" r="2.8" fill="#3E2C22" />
+              <circle cx="39" cy="32" r="2.8" fill="#3E2C22" />
+              <circle cx="26" cy="31" r="1" fill="#FFFFFF" />
+              <circle cx="40" cy="31" r="1" fill="#FFFFFF" />
+              <ellipse cx="32" cy="37" rx="3" ry="2" fill="#FF8FA3" />
+              <ellipse cx="21" cy="38" rx="4" ry="2.5" fill="#FFB5C2" opacity="0.7" />
+              <ellipse cx="43" cy="38" rx="4" ry="2.5" fill="#FFB5C2" opacity="0.7" />
+            </g>
+          </svg>
+        `;
+      }
+
+      // 3. 單元二：天冠彌勒菩薩 3D 公仔
+      if (characterKey === 'unit2') {
+        return `
+          <svg class="${sizeClass} doll-float mx-auto select-none" viewBox="0 0 220 220" fill="none">
+            ${sharedDefs}
+            <circle cx="110" cy="105" r="95" fill="url(#halo3d_${uid})" />
+            <!-- 3D 蓮花座 -->
+            <ellipse cx="110" cy="188" rx="72" ry="16" fill="url(#lotus3d_${uid})" />
+            <path d="M58 184 Q110 156 162 184 Q110 198 58 184 Z" fill="#FFD1DC" />
+            <!-- 華麗天衣與璎珞 -->
+            <path d="M62 182 C62 136, 158 136, 158 182 Z" fill="url(#robeOrange_${uid})" />
+            <path d="M84 142 Q110 166 136 142" stroke="url(#gold3d_${uid})" stroke-width="6" stroke-linecap="round"/>
+            <!-- 雙手結印 -->
+            <circle cx="102" cy="154" r="10" fill="url(#skin3d_${uid})" />
+            <circle cx="118" cy="154" r="10" fill="url(#skin3d_${uid})" />
+            <!-- 3D 圓潤臉龐 -->
+            <circle cx="110" cy="92" r="38" fill="url(#skin3d_${uid})" />
+            <!-- 華麗 3D 金色天冠 -->
+            <path d="M74 68 L84 40 L98 56 L110 32 L122 56 L136 40 L146 68 Z" fill="url(#gold3d_${uid})" />
+            <circle cx="110" cy="48" r="5" fill="#FF6B6B" />
+            <circle cx="88" cy="56" r="3.5" fill="#4ECDC4" />
+            <circle cx="132" cy="56" r="3.5" fill="#4ECDC4" />
+            <!-- 慈祥五官 -->
+            <path d="M90 90 Q96 84 102 90" stroke="#3E2C22" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M118 90 Q124 84 130 90" stroke="#3E2C22" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="110" cy="78" r="2.8" fill="#D9822B" />
+            <ellipse cx="86" cy="99" rx="6" ry="3.8" fill="#FF8FA3" opacity="0.6" />
+            <ellipse cx="134" cy="99" rx="6" ry="3.8" fill="#FF8FA3" opacity="0.6" />
+            <path d="M101 106 Q110 113 119 106" stroke="#3E2C22" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      // 4. 單元三：魏晉南北朝 傅大士（善慧大師）3D 公仔
+      if (characterKey === 'unit3') {
+        return `
+          <svg class="${sizeClass} doll-float mx-auto select-none" viewBox="0 0 220 220" fill="none">
+            ${sharedDefs}
+            <circle cx="110" cy="105" r="92" fill="url(#halo3d_${uid})" />
+            <!-- 3D 僧袍 -->
+            <path d="M58 188 C58 138, 162 138, 162 188 Z" fill="url(#gold3d_${uid})" />
+            <path d="M88 140 L110 174 L132 140" fill="#FFF3D6" />
+            <!-- 3D 圓潤臉龐 -->
+            <circle cx="110" cy="90" r="39" fill="url(#skin3d_${uid})" />
+            <!-- 梁武帝所賜 3D 道冠/蓮花冠 -->
+            <rect x="86" y="42" width="48" height="22" rx="10" fill="url(#gold3d_${uid})" />
+            <ellipse cx="110" cy="42" rx="16" ry="6" fill="#FFE082" />
+            <ellipse cx="96" cy="70" rx="11" ry="5" transform="rotate(-18 96 70)" fill="#FFFFFF" opacity="0.45" />
+            <!-- 慈祥笑容 -->
+            <path d="M90 88 Q96 82 102 88" stroke="#3E2C22" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M118 88 Q124 82 130 88" stroke="#3E2C22" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="86" cy="98" rx="6" ry="3.8" fill="#FF8FA3" opacity="0.6" />
+            <ellipse cx="134" cy="98" rx="6" ry="3.8" fill="#FF8FA3" opacity="0.6" />
+            <path d="M99 104 Q110 114 121 104" stroke="#3E2C22" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- 手捧甜美瓜果小籃子 -->
+            <ellipse cx="156" cy="166" rx="22" ry="14" fill="#C68B59" />
+            <circle cx="148" cy="156" r="8" fill="#7CB342" />
+            <circle cx="162" cy="156" r="8" fill="#FFA726" />
+          </svg>
+        `;
+      }
+
+      // 5. 單元五：清朝 金公祖師（路中一祖師）3D 公仔
+      return `
+        <svg class="${sizeClass} doll-float mx-auto select-none" viewBox="0 0 220 220" fill="none">
+          ${sharedDefs}
+          <circle cx="110" cy="105" r="92" fill="url(#halo3d_${uid})" />
+          <!-- 3D 傳統長袍 -->
+          <path d="M56 188 C56 138, 164 138, 164 188 Z" fill="url(#robeBlue_${uid})" />
+          <path d="M94 138 L110 164 L126 138" stroke="#E0F2FE" stroke-width="4" stroke-linecap="round"/>
+          <!-- 3D 慈祥臉龐 -->
+          <circle cx="110" cy="88" r="39" fill="url(#skin3d_${uid})" />
+          <!-- 銀白慈祥頭髮 -->
+          <path d="M71 84 C71 46, 149 46, 149 84 C143 62, 77 62, 71 84 Z" fill="#F8FAFC" />
+          <ellipse cx="98" cy="58" rx="13" ry="6" fill="#FFFFFF" opacity="0.75" />
+          <!-- 慈祥眉眼 -->
+          <path d="M88 78 Q95 74 102 78" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M118 78 Q125 74 132 78" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M90 87 Q96 82 102 87" stroke="#3E2C22" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M118 87 Q124 82 130 87" stroke="#3E2C22" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- 紅潤臉頰 -->
+          <ellipse cx="86" cy="96" rx="6" ry="3.8" fill="#FF8FA3" opacity="0.6" />
+          <ellipse cx="134" cy="96" rx="6" ry="3.8" fill="#FF8FA3" opacity="0.6" />
+          <!-- 可愛 3D 銀白山羊鬍與微笑 -->
+          <path d="M98 102 Q110 109 122 102" stroke="#3E2C22" stroke-width="3" stroke-linecap="round"/>
+          <path d="M100 112 Q110 138 120 112 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. 簡報完整資料結構 (忠實涵蓋 69 頁簡報內容與測驗)
+    // =========================================================================
+    const slidesData = [
+      // Page 0: 封面頁
+      {
+        id: 'cover',
+        chapter: '封面',
+        type: 'cover',
+        title: '老祖師的故事',
+        subtitle: '認識彌勒祖師累世因緣・學習大肚能容與慈悲喜捨的處事智慧',
+        tags: ['國小品德教育', '故事互動學習', '有獎徵答挑戰'],
+      },
+      // Page 1: 學習目標
+      {
+        id: 'objectives',
+        chapter: '學習目標',
+        type: 'objectives',
+        title: '今天的學習目標',
+        subtitle: '讓我們一起跟著老祖師的腳步，學會三個超棒的魔法超能力！',
+        items: [
+          {
+            num: '一',
+            title: '認識累世因緣',
+            desc: '認識彌勒祖師累世因緣，倒裝降世，經常示現人間教化引導眾生。',
+            color: 'from-amber-400 to-orange-400',
+          },
+          {
+            num: '二',
+            title: '學會大肚能容',
+            desc: '學習彌勒祖師的大肚能容及歡喜隨緣的處事能力。',
+            color: 'from-orange-400 to-amber-500',
+          },
+          {
+            num: '三',
+            title: '共造彌勒家園',
+            desc: '學習彌勒祖師的慈心三昧，共造彌勒家園。',
+            color: 'from-yellow-500 to-orange-400',
+          },
+        ],
+      },
+      // Page 2: 動機與時代軸線
+      {
+        id: 'timeline',
+        chapter: '時代軸線',
+        type: 'timeline',
+        title: '彌勒祖師 ～ 倒裝下凡（乘願而來）',
+        subtitle: '點擊下方五個時代卡片，看看老祖師在不同朝代如何化身幫助大家！',
+        eras: [
+          {
+            era: '無量劫以前',
+            name: '一切智光明仙人',
+            role: '守住不食肉戒的慈悲仙人',
+            detail: '在深山修行時遇到暴雨洪水，感動於兔王媽媽與小兔子捨身供養，發誓永遠不再吃肉。',
+            targetSlide: 3,
+            badgeBg: 'bg-amber-200 text-amber-900',
+          },
+          {
+            era: '春秋戰國',
+            name: '彌勒菩薩',
+            role: '慈氏・無能勝・慈愛的人',
+            detail: '出生在古印度波羅奈國，從小聰明有愛心，跟隨釋迦牟尼佛修行，發願未來舉辦三次龍華大會救渡眾生。',
+            targetSlide: 5,
+            badgeBg: 'bg-rose-200 text-rose-900',
+          },
+          {
+            era: '魏晉南北朝',
+            name: '傅大士',
+            role: '彌勒應身／善慧大師',
+            detail: '捕魚不強求、幫小偷採瓜果、當幫傭把賺來的財物全送給其他修道人，展現寬宏大量。',
+            targetSlide: 7,
+            badgeBg: 'bg-orange-200 text-orange-900',
+          },
+          {
+            era: '唐朝',
+            name: '布袋和尚',
+            role: '法號契此・長汀子',
+            detail: '總是笑容滿面、長耳垂、圓肚子，寫下「退步原來是向前」插秧詩，臨終揭示自己為彌勒佛化身。',
+            targetSlide: 9,
+            badgeBg: 'bg-sky-200 text-sky-900',
+          },
+          {
+            era: '清朝',
+            name: '金公祖師',
+            role: '姓路名中一・白陽初祖',
+            detail: '自幼貧苦照顧妹妹，當兵積蓄全數求道，在廚房挑水煮飯、上山砍柴苦修三年，成就經典傳世。',
+            targetSlide: 11,
+            badgeBg: 'bg-emerald-200 text-emerald-900',
+          },
+        ],
+      },
+      // Page 3: 單元一 故事
+      {
+        id: 'unit1-story',
+        chapter: '① 光明仙人',
+        type: 'story',
+        dollKey: 'unit1',
+        unitTag: '單元一・無量劫以前',
+        title: '一切智光明仙人的故事',
+        videoKey: 'video_unit1',
+        videoLabel: '單元一：一切智光明仙人與兔子',
+        storyPoints: [
+          {
+            heading: '深山修行遇暴雨',
+            text: '很久很久以前，有一位「一切智光明仙人」在深山裡專心修行。突然山中下了連續七天的大暴雨並發生洪水，仙人整整七天沒有東西吃，生命非常危險。',
+          },
+          {
+            heading: '兔王媽媽與小兔子捨身供養',
+            text: '山裡的兔王媽媽和小兔子看到仙人快要餓死了，牠們心想：「仙人護持佛法、教導大家慈悲喜捨，一定要讓仙人活下去！」於是小兔子與兔王媽媽毅然決然跳進山神與樹神準備的火灶中，捨身供養仙人。',
+          },
+          {
+            heading: '發誓永遠不吃肉',
+            text: '仙人看見兔子為了救自己而犧牲生命，非常感動與不捨，當下發下大願：「從今以後，我永遠不再吃任何眾生的肉！」守住了慈悲的不食肉戒。',
+          },
+        ],
+        quizSlideIndex: 4,
+      },
+      // Page 4: 單元一 測驗
+      {
+        id: 'unit1-quiz',
+        chapter: '① 測驗題',
+        type: 'quiz',
+        unitTag: '單元一・小小測驗題',
+        title: '一切智光明仙人｜挑戰 4 題',
+        subtitle: '請小朋友舉手搶答！點擊卡片可以翻開答案，答對記得按「答對加分」喔！',
+        questions: [
+          {
+            qNum: '題目 1',
+            question: '彌勒佛教導大家要有一顆什麼樣的心，去愛護所有生命？',
+            answer: '要有一顆「慈悲喜捨」的心。',
+          },
+          {
+            qNum: '題目 2',
+            question: '為什麼在深山修行的一切智光明仙人會陷入危險？',
+            answer: '因為山中下了大暴雨發生洪水，仙人整整七天沒有東西吃，命危在旦夕。',
+          },
+          {
+            qNum: '題目 3',
+            question: '兔王媽媽和小兔子看到一切智光明仙人快餓死了，牠們做了何種決定？',
+            answer: '牠們想要犧牲自己（捨身供養）讓仙人活下去，好讓佛法能繼續留傳下來。',
+          },
+          {
+            qNum: '題目 4',
+            question: '仙人看到兔子跳入火中後，發誓以後永遠不再吃什麼？',
+            answer: '他發誓永遠不再吃肉（守住不食肉戒）。',
+          },
+        ],
+      },
+      // Page 5: 單元二 故事
+      {
+        id: 'unit2-story',
+        chapter: '② 彌勒菩薩',
+        type: 'story',
+        dollKey: 'unit2',
+        unitTag: '單元二・春秋戰國時期',
+        title: '彌勒菩薩的故事',
+        videoKey: 'video_unit2',
+        videoLabel: '單元二：彌勒菩薩發願救渡眾生',
+        storyPoints: [
+          {
+            heading: '名字代表「慈愛的人」',
+            text: '彌勒出生在古代印度的「波羅奈國」，出生後取名為「彌勒」（古印度音譯），中文的意思是「慈氏」、「無能勝」，也就是一位「慈愛的人」。',
+          },
+          {
+            heading: '跟隨釋迦牟尼佛出家修行',
+            text: '彌勒從小就非常聰明，又很有愛心，大家都非常喜歡他。長大後他聽了國師的建議，決定去跟隨「釋迦牟尼佛」出家修行。',
+          },
+          {
+            heading: '發願舉辦三次「龍華大會」',
+            text: '佛陀預言未來會有一位「彌勒世尊」成佛，並舉辦「三次龍華大會」來救渡大家。彌勒聽了立刻跪在佛前發願，希望未來自己能成為那位彌勒世尊，照顧和幫助所有眾生！',
+          },
+        ],
+        quizSlideIndex: 6,
+      },
+      // Page 6: 單元二 測驗
+      {
+        id: 'unit2-quiz',
+        chapter: '② 測驗題',
+        type: 'quiz',
+        unitTag: '單元二・小小測驗題',
+        title: '彌勒菩薩｜挑戰 6 題',
+        subtitle: '點擊題目卡片揭曉答案，看看誰記得最清楚！',
+        questions: [
+          {
+            qNum: '題目 1',
+            question: '「彌勒」這個名字，在中文裡是什麼意思？',
+            answer: '「彌勒」的意思是「慈氏」或「無能勝」，也就是一位「慈愛的人」的意思。',
+          },
+          {
+            qNum: '題目 2',
+            question: '彌勒出生在古代印度的哪一個國家？',
+            answer: '他出生在「波羅奈國」。',
+          },
+          {
+            qNum: '題目 3',
+            question: '彌勒從小就表現出什麼樣的優點，讓大家很喜歡他？',
+            answer: '彌勒從小就聰明，又有愛心。',
+          },
+          {
+            qNum: '題目 4',
+            question: '彌勒聽了國師的建議後，決定去跟隨哪一位佛陀出家修行？',
+            answer: '他跟隨「釋迦牟尼佛」出家。',
+          },
+          {
+            qNum: '題目 5',
+            question: '佛陀說，未來的彌勒世尊成佛後，會舉辦幾次「龍華大會」來救渡大家？',
+            answer: '佛陀說一共會舉辦「三次」龍華大會。',
+          },
+          {
+            qNum: '題目 6',
+            question: '當彌勒聽說未來會有一位救人的佛後，他對佛陀發下了什麼願望？',
+            answer: '他跪在佛前發願，希望未來自己能成為那位彌勒世尊，來照顧和幫助所有的眾生。',
+          },
+        ],
+      },
+      // Page 7: 單元三 故事
+      {
+        id: 'unit3-story',
+        chapter: '③ 傅大士',
+        type: 'story',
+        dollKey: 'unit3',
+        unitTag: '單元三・魏晉南北朝',
+        title: '傅大士（善慧大師）的故事',
+        videoKey: 'video_unit3',
+        videoLabel: '單元三：寬宏大量的傅大士',
+        storyPoints: [
+          {
+            heading: '捕魚不強求的不執著精神',
+            text: '魏晉南北朝時期的「傅大士」，又被稱為「善慧大師」。有一次他去捕魚時，竟然對著魚籠說：「想離開的就離開，想留下來的就留下。」別人都笑他愚癡很笨，其實是他愛護生命、不強求執著。',
+          },
+          {
+            heading: '幫小偷採滿一籃瓜果',
+            text: '有小偷半夜來偷採他家的瓜果，傅大士發現後不但沒有生氣罵人，還溫柔地叫小偷把籃子拿來，親自幫小偷採滿一整籃讓他帶回家！',
+          },
+          {
+            heading: '辛勤工作布施幫助修道人',
+            text: '傅大士平時辛苦當幫傭工作，把賺來的財物全都送給其他修道的人，展現了慈悲心、平等心與有容乃大的好品德。',
+          },
+        ],
+        quizSlideIndex: 8,
+      },
+      // Page 8: 單元三 測驗
+      {
+        id: 'unit3-quiz',
+        chapter: '③ 測驗題',
+        type: 'quiz',
+        unitTag: '單元三・小小測驗題',
+        title: '傅大士｜挑戰 5 題',
+        subtitle: '點擊卡片看看傅大士做了哪些暖心的事！',
+        questions: [
+          {
+            qNum: '題目 1',
+            question: '這則故事的主角是誰？他還有哪一個稱呼？',
+            answer: '主角是傅大士，他又被稱為善慧大師。',
+          },
+          {
+            qNum: '題目 2',
+            question: '傅大士捕魚時，對著魚籠說了什麼話，讓別人都覺得他很笨？',
+            answer: '他說：「想離開的就離開，想留下來的就留下。」他不強求抓魚，表現出不執著的精神。',
+          },
+          {
+            qNum: '題目 3',
+            question: '當傅大士看到小偷偷偷採自家的瓜果時，他做了什麼暖心的舉動？',
+            answer: '他不但沒有生氣，還叫小偷把籃子拿來，親自幫小偷採滿一籃讓他帶回家。',
+          },
+          {
+            qNum: '題目 4',
+            question: '傅大士辛苦當幫傭工作換來的財物，最後都給了誰？',
+            answer: '他將所得的東西都送給其他修道的人，幫助大家修行。',
+          },
+          {
+            qNum: '題目 5',
+            question: '傅大士對待小偷和身邊的人，展現出什麼樣的好品德？',
+            answer: '他展現了慈悲心、平等心，以及寬宏大量（有容乃大）、不與人計較的好品德。',
+          },
+        ],
+      },
+      // Page 9: 單元四 故事
+      {
+        id: 'unit4-story',
+        chapter: '④ 布袋和尚',
+        type: 'story',
+        dollKey: 'unit4',
+        unitTag: '單元四・唐朝末年至五代',
+        title: '布袋和尚的故事',
+        videoKey: 'video_unit4',
+        videoLabel: '單元四：笑口常開的布袋和尚',
+        storyPoints: [
+          {
+            heading: '大肚能容・開口常笑',
+            text: '唐朝末年到五代時期，有位法號「契此」（又號「長汀子」）的和尚，常背著一個大布袋，人稱「布袋和尚」。他總是笑容滿面，有著圓圓的大肚子，以及代表「善聽善解一切言語」的長長耳垂。',
+          },
+          {
+            heading: '插秧詩偈：「退步原來是向前」',
+            text: '農夫供養他時，他說法開示：「手把青秧插滿田，低頭便見水中天，六根清淨方為道，退步原來是向前。」教導大家做人要懂得謙讓包容。',
+          },
+          {
+            heading: '臨終留詩揭示彌勒化身',
+            text: '布袋和尚臨終前留下一首偈語，告訴世人他其實就是「彌勒佛（彌勒菩薩）」的化身！',
+          },
+        ],
+        quizSlideIndex: 10,
+      },
+      // Page 10: 單元四 測驗
+      {
+        id: 'unit4-quiz',
+        chapter: '④ 測驗題',
+        type: 'quiz',
+        unitTag: '單元四・小小測驗題',
+        title: '布袋和尚｜挑戰 4 題',
+        subtitle: '猜猜看布袋和尚長長的耳垂代表什麼秘密呢？',
+        questions: [
+          {
+            qNum: '題目 1',
+            question: '布袋和尚生活在什麼時代？他的法號是什麼？',
+            answer: '他生活在唐朝末年到五代時期，法號叫作契此，也號長汀子。',
+          },
+          {
+            qNum: '題目 2',
+            question: '布袋和尚外表看起來是什麼樣子？',
+            answer: '他總是笑容滿面，有著長長的耳垂和圓圓的大肚子。',
+          },
+          {
+            qNum: '題目 3',
+            question: '布袋和尚長長的耳垂代表什麼意思？',
+            answer: '代表他很會傾聽，能夠聽懂並理解大家所說的一切話語（善聽善解一切言語）。',
+          },
+          {
+            qNum: '題目 4',
+            question: '布袋和尚臨終前留下一首詩，告訴大家他其實是誰的化身？',
+            answer: '他其實是彌勒佛（彌勒菩薩）的化身。',
+          },
+        ],
+      },
+      // Page 11: 單元五 故事
+      {
+        id: 'unit5-story',
+        chapter: '⑤ 金公祖師',
+        type: 'story',
+        dollKey: 'unit5',
+        unitTag: '單元五・清朝時期',
+        title: '金公祖師的故事',
+        videoKey: 'video_unit5',
+        videoLabel: '單元五：勤勞篤實的金公祖師',
+        storyPoints: [
+          {
+            heading: '家境貧苦・照顧妹妹',
+            text: '清朝時期的「金公祖師」，姓路、名中一。小時候父母雙亡，家境非常貧苦，他和妹妹兩個人一起住在城外的破屋子裡。年輕時為了養家照顧妹妹，他決定去當兵，並把安家費全部留給妹妹。',
+          },
+          {
+            heading: '夜間夢中神仙指引求道',
+            text: '一路上夜間夢中均有神仙指引，他終於找到劉祖師求道。當時被要求交出一百兩銀子，那是祖師當兵多年辛苦存下來的所有積蓄，他也毫不猶豫全心奉獻。',
+          },
+          {
+            heading: '勤勞苦修三年・經典傳世',
+            text: '修行期間，祖師每天在廚房挑水、煮飯，還要上山砍柴、劈柴，勤勞地做了三年的苦工。後來顯化成就了《金公妙典》與《彌勒真經》二部經典傳世！',
+          },
+        ],
+        quizSlideIndex: 12,
+      },
+      // Page 12: 單元五 測驗
+      {
+        id: 'unit5-quiz',
+        chapter: '⑤ 測驗題',
+        type: 'quiz',
+        unitTag: '單元五・小小測驗題',
+        title: '金公祖師｜挑戰 6 題',
+        subtitle: '最後一關測驗題！一起來挑戰全對吧！',
+        questions: [
+          {
+            qNum: '題目 1',
+            question: '請問金公祖師姓什麼？名什麼？',
+            answer: '姓路，名中一。',
+          },
+          {
+            qNum: '題目 2',
+            question: '金公祖師小時候的家境如何？他和誰住在一起？',
+            answer: '他小時候家裡非常貧苦，父母在他很小的時候就去世了，他和妹妹兩個人一起住在城外的破屋子裡。',
+          },
+          {
+            qNum: '題目 3',
+            question: '年輕的祖師為了養家和照顧妹妹，決定去做什麼工作？',
+            answer: '他決定去當兵，並把領到的安家費全部留給了妹妹。',
+          },
+          {
+            qNum: '題目 4',
+            question: '當祖師找到劉祖師求道時，被要求交出多少銀子？',
+            answer: '他被要求交出一百兩銀子，那是祖師當兵多年辛苦存下來的所有積蓄。',
+          },
+          {
+            qNum: '題目 5',
+            question: '祖師在修行期間，每天在廚房和山上做哪些辛苦的工作？',
+            answer: '他每天在廚房挑水、煮飯，還要上山砍柴、劈柴，勤勞地做了三年的苦工。',
+          },
+          {
+            qNum: '題目 6',
+            question: '請問金公祖師顯化成就哪二部經典？',
+            answer: '口吐金公妙典，又說彌勒真經傳世。',
+          },
+        ],
+      },
+      // Page 13: 生活實踐「我可以」
+      {
+        id: 'practice',
+        chapter: '生活實踐',
+        type: 'practice',
+        title: '我在日常生活中，要如何學習老祖師的精神？',
+        subtitle: '點擊每一張行動卡，看看我們在學校和家裡可以怎麼做！',
+        actions: [
+          {
+            num: '1',
+            title: '慈悲為懷',
+            short: '培養愛心，愛護動物與生命',
+            detail: '在日常生活中培養愛心，如戒殺、放生、茹素，對待眾生懷有憐憫與關懷。',
+            kidTip: '💡 小朋友行動：不欺負小昆蟲和小動物，多吃健康蔬菜水果！',
+          },
+          {
+            num: '2',
+            title: '「肚大能容」',
+            short: '容天下難容之事，包容他人過錯',
+            detail: '學習彌勒菩薩「容天下難容之事」的胸懷。遇到挫折、批評或無理的對待時，學習不斤斤計較，包容他人的過錯，轉化心中的瞋恨。',
+            kidTip: '💡 小朋友行動：同學不小心撞到我或說錯話時，笑一笑原諒他！',
+          },
+          {
+            num: '3',
+            title: '隨緣了舊業',
+            short: '不強求、不苛求，保持平常心',
+            detail: '萬事隨緣，不強求，不苛求，「老拙穿衲襖，淡飯腹中飽」。在困境中保持平常心。',
+            kidTip: '💡 小朋友行動：珍惜爸媽準備的餐點與文具，不挑食也不隨便發脾氣！',
+          },
+          {
+            num: '4',
+            title: '實踐「退步原來是向前」',
+            short: '學會謙讓，不爭名逐利',
+            detail: '在人際關係中學會謙讓，不爭名逐利，主動吃虧包容，這才是心靈層次的進步。',
+            kidTip: '💡 小朋友行動：排隊或玩遊戲時禮讓同學，先讓別人開心自己也快樂！',
+          },
+          {
+            num: '5',
+            title: '堅持與篤實',
+            short: '如火中栽蓮，不變初衷',
+            detail: '對道要有堅定的信念，即使在艱難困苦中也能堅持理想，如火中栽蓮，不變初衷。',
+            kidTip: '💡 小朋友行動：遇到不會寫的功課或困難時，勇敢堅持到底不放棄！',
+          },
+        ],
+      },
+      // Page 14: 結語與課堂星星總結
+      {
+        id: 'conclusion',
+        chapter: '結語總結',
+        type: 'conclusion',
+        title: '結語：一起打造和諧圓滿的彌勒家園',
+        points: [
+          {
+            num: '1',
+            text: '彌勒祖師累世以來不斷倒裝降世，以不同化身示現人間，用慈悲與智慧引導眾生。透過學習祖師的故事，我們應體會其「大肚能容」的寬宏氣度與「笑口常開」的處事智慧，在日常生活中保持愉悅、包容他人，並效法祖師的慈心三昧，共同為實現和諧圓滿的彌勒家園而努力。',
+          },
+          {
+            num: '2',
+            text: '學習彌勒祖師的慈悲心，不食眾生肉。我們應由少吃肉著手，不吃肉者更要持續永恆。',
+          },
+        ],
+      },
+    ];
+    // 預設或從 localStorage 讀取影片連結（已內建老師提供的五支教學影片）
+    const defaultVideos = {
+      video_unit1: 'https://youtu.be/3ar81EjA1nQ',
+      video_unit2: 'https://youtu.be/yHMwXl-oQ5A',
+      video_unit3: 'https://youtu.be/MsB4mWFlPTY',
+      video_unit4: 'https://youtu.be/_YiC06IvYdw',
+      video_unit5: 'https://youtu.be/0WNA-EoEytA',
+    };
+
+    let savedVideos = { ...defaultVideos };
+    try {
+      const raw = localStorage.getItem('laozushi_story_videos_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        savedVideos = { ...defaultVideos, ...parsed };
+      }
+    } catch (e) {
+      savedVideos = { ...defaultVideos };
+    }
+
+    let currentEditingVideoKey = null;
+
+    // =========================================================================
+    // 4. 影片連結解析與工具 (支援 YouTube 轉 Embed 與雲端連結)
+    // =========================================================================
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    function openVideoModal(videoKey, label) {
+      currentEditingVideoKey = videoKey;
+      document.getElementById('modal-title').textContent = `設定影片連結｜${label}`;
+      document.getElementById('video-url-input').value = savedVideos[videoKey] || '';
+      document.getElementById('modal-feedback').classList.add('hidden');
+      const modal = document.getElementById('video-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('video-url-input').focus(), 80);
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('video-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      currentEditingVideoKey = null;
+    }
+
+    function saveVideoUrl() {
+      if (!currentEditingVideoKey) return;
+      const url = document.getElementById('video-url-input').value.trim();
+      if (url) {
+        savedVideos[currentEditingVideoKey] = url;
+      } else {
+        delete savedVideos[currentEditingVideoKey];
+      }
+      try {
+        localStorage.setItem('laozushi_story_videos_v1', JSON.stringify(savedVideos));
+      } catch (e) {}
+      closeVideoModal();
+      renderSlide();
+      showToast(url ? '已成功儲存影片連結！🎬' : '已清除影片連結');
+    }
+
+    function clearVideoUrl() {
+      document.getElementById('video-url-input').value = '';
+      saveVideoUrl();
+    }
+
+    // =========================================================================
+    // 5. 互動事件處理 (翻牌、加分、星星、提示框)
+    // =========================================================================
+    function toggleQuizCard(qIdx) {
+      const key = `${currentSlideIndex}-${qIdx}`;
+      flippedCards[key] = !flippedCards[key];
+      playChime('flip');
+      renderSlide();
+    }
+
+    function awardStar(event, qIdx) {
+      event.stopPropagation();
+      const key = `${currentSlideIndex}-${qIdx}`;
+      if (scoredCards[key]) return;
+      scoredCards[key] = true;
+      totalStars += 1;
+      playChime('star');
+
+      const countEl = document.getElementById('star-count');
+      const badgeEl = document.getElementById('star-badge');
+      countEl.textContent = totalStars;
+      badgeEl.classList.remove('star-pop');
+      void badgeEl.offsetWidth;
+      badgeEl.classList.add('star-pop');
+
+      showToast('太棒了！答對獲得 1 顆課堂星星 ⭐');
+      renderSlide();
+    }
+
+    function addBonusStar() {
+      totalStars += 1;
+      playChime('star');
+      const countEl = document.getElementById('star-count');
+      const badgeEl = document.getElementById('star-badge');
+      countEl.textContent = totalStars;
+      badgeEl.classList.remove('star-pop');
+      void badgeEl.offsetWidth;
+      badgeEl.classList.add('star-pop');
+      showToast('全班表現超棒！獲得鼓勵星星 ⭐');
+      renderSlide();
+    }
+
+    function togglePracticeCard(idx) {
+      expandedPractice[idx] = !expandedPractice[idx];
+      playChime('flip');
+      renderSlide();
+    }
+
+    function selectEra(idx) {
+      activeEraIndex[currentSlideIndex] = idx;
+      playChime('flip');
+      renderSlide();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 6. 投影片導覽與渲染邏輯
+    // =========================================================================
+    function goToSlide(index) {
+      if (index < 0 || index >= slidesData.length) return;
+      currentSlideIndex = index;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderNav();
+      renderSlide();
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) goToSlide(currentSlideIndex - 1);
+    }
+
+    function nextSlide() {
+      if (currentSlideIndex < slidesData.length - 1) goToSlide(currentSlideIndex + 1);
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('chapter-nav');
+      nav.innerHTML = slidesData
+        .map((s, idx) => {
+          const isActive = idx === currentSlideIndex;
+          return `
+            <button
+              onclick="goToSlide(${idx})"
+              class="whitespace-nowrap px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                isActive
+                  ? 'bg-gradient-to-r from-warmGold to-milkTea text-white shadow-sm scale-105'
+                  : 'bg-white/80 hover:bg-white text-softBrown border border-oatmealDark'
+              }"
+            >
+              ${s.chapter}
+            </button>
+          `;
+        })
+        .join('');
+
+      // 更新底部頁碼與按鈕狀態
+      document.getElementById('slide-indicator').textContent = `${currentSlideIndex + 1} / ${slidesData.length}`;
+      document.getElementById('btn-prev').disabled = currentSlideIndex === 0;
+      document.getElementById('btn-next').disabled = currentSlideIndex === slidesData.length - 1;
+
+      // 更新進度條
+      const pct = ((currentSlideIndex + 1) / slidesData.length) * 100;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    // 渲染故事影片輕量區塊
+    // 渲染故事影片輕量區塊（改為提供前往 YouTube 觀看按鈕，避免內嵌播放器受限無法播放）
+    function renderVideoBox(slide) {
+      const url = savedVideos[slide.videoKey] || '';
+      const ytId = extractYouTubeId(url);
+      const watchUrl = ytId ? `https://www.youtube.com/watch?v=${ytId}` : url;
+
+      if (watchUrl) {
+        return `
+          <div class="mt-6 bg-gradient-to-r from-white via-amber-50/70 to-orange-50/80 border-2 border-warmGold/60 rounded-3xl p-4 sm:p-5 shadow-md flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-warmGold to-milkTea text-white flex items-center justify-center shrink-0 shadow">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-0.5 rounded-full bg-warmGold/25 text-milkTea font-black text-xs sm:text-sm">🎬 故事影片</span>
+                  <p class="font-black text-deepBrown text-base sm:text-lg">${slide.videoLabel}</p>
+                </div>
+                <p class="text-xs sm:text-sm text-softBrown mt-0.5 truncate max-w-xs sm:max-w-md">${watchUrl}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-warmGold to-milkTea text-white font-black text-sm sm:text-base shadow-md hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5">
+                <span>前往 YouTube 觀看</span>
+                <span>↗</span>
+              </a>
+              <button onclick="openVideoModal('${slide.videoKey}', '${slide.videoLabel}')" class="px-3.5 py-3 rounded-2xl bg-oatmealDark hover:bg-warmGold/30 text-deepBrown font-bold text-sm transition-colors">
+                修改連結
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 尚未設定影片連結時的輕量提示卡
+      return `
+        <div class="mt-6 bg-white/80 border-2 border-dashed border-milkTea/50 rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-oatmealDark text-milkTea flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+              </svg>
+            </div>
+            <div>
+              <p class="font-bold text-deepBrown text-sm sm:text-base">故事影片連結（尚未綁定網址）</p>
+              <p class="text-xs sm:text-sm text-softBrown">貼上 YouTube 影片網址後，即可一鍵開啟前往 YouTube 觀看</p>
+            </div>
+          </div>
+          <button onclick="openVideoModal('${slide.videoKey}', '${slide.videoLabel}')" class="px-4 py-2.5 rounded-2xl bg-warmGold/20 hover:bg-warmGold/35 text-deepBrown border border-warmGold font-bold text-sm transition-colors">
+            ＋ 設定影片連結
+          </button>
+        </div>
+      `;
+    }
+
+    function renderSlide() {
+      const container = document.getElementById('slide-container');
+      const slide = slidesData[currentSlideIndex];
+
+      // 1. 封面頁
+      if (slide.type === 'cover') {
+        container.innerHTML = `
+          <div class="slide-enter bg-gradient-to-b from-white/95 via-amber-50/70 to-orange-50/80 border-4 border-warmGold/60 rounded-[2rem] p-6 sm:p-10 shadow-xl text-center relative overflow-hidden">
+            <!-- 3D 萌系彌勒老祖師公仔主視覺 -->
+            <div class="mb-2">
+              ${get3DDollSVG('maitreya_cover', 'w-44 h-44 sm:w-56 sm:h-56')}
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 mb-4">
+              ${slide.tags
+                .map(
+                  (t) =>
+                    `<span class="px-4 py-1 rounded-full bg-warmGold/20 text-milkTea font-bold text-sm sm:text-base">${t}</span>`
+                )
+                .join('')}
+            </div>
+
+            <h2 class="text-4xl sm:text-6xl font-black text-deepBrown tracking-wider mb-4 leading-tight">
+              ${slide.title}
+            </h2>
+            <p class="text-lg sm:text-2xl text-softBrown font-bold max-w-2xl mx-auto mb-8 leading-relaxed">
+              ${slide.subtitle}
+            </p>
+
+            <button onclick="nextSlide()" class="inline-flex items-center gap-3 px-8 py-4 rounded-3xl bg-gradient-to-r from-warmGold to-milkTea text-white font-black text-xl sm:text-2xl shadow-lg hover:scale-105 active:scale-95 transition-all">
+              <span>開始聽故事</span>
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // 2. 學習目標頁
+      if (slide.type === 'objectives') {
+        container.innerHTML = `
+          <div class="slide-enter">
+            <div class="text-center mb-6 sm:mb-8">
+              <span class="inline-block px-4 py-1 rounded-full bg-warmGold/25 text-milkTea font-black text-sm sm:text-base mb-2">課程導讀</span>
+              <h2 class="text-3xl sm:text-5xl font-black text-deepBrown mb-2">${slide.title}</h2>
+              <p class="text-base sm:text-xl text-softBrown font-medium">${slide.subtitle}</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+              ${slide.items
+                .map(
+                  (item) => `
+                  <div class="bg-white border-2 border-oatmealDark rounded-3xl p-6 sm:p-7 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${item.color} text-white font-black text-2xl flex items-center justify-center shadow mb-4">
+                      ${item.num}
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-deepBrown mb-3">${item.title}</h3>
+                    <p class="text-lg sm:text-xl text-softBrown font-medium leading-relaxed flex-1">
+                      ${item.desc}
+                    </p>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 3. 動機與時代軸線
+      if (slide.type === 'timeline') {
+        const selectedIdx = activeEraIndex[currentSlideIndex] ?? 0;
+        const activeEra = slide.eras[selectedIdx];
+
+        container.innerHTML = `
+          <div class="slide-enter">
+            <div class="text-center mb-6">
+              <span class="inline-block px-4 py-1 rounded-full bg-warmGold/25 text-milkTea font-black text-sm sm:text-base mb-2">時光旅行軸線</span>
+              <h2 class="text-2xl sm:text-4xl font-black text-deepBrown mb-2">${slide.title}</h2>
+              <p class="text-base sm:text-lg text-softBrown font-medium">${slide.subtitle}</p>
+            </div>
+
+            <!-- 五個時代卡片列 -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
+              ${slide.eras
+                .map((item, idx) => {
+                  const isSelected = idx === selectedIdx;
+                  return `
+                    <button
+                      onclick="selectEra(${idx})"
+                      class="text-left p-4 rounded-3xl border-3 transition-all flex flex-col justify-between ${
+                        isSelected
+                          ? 'bg-white border-warmGold ring-4 ring-warmGold/25 shadow-lg scale-[1.03]'
+                          : 'bg-white/80 border-oatmealDark hover:bg-white hover:border-milkTea/60 shadow-sm'
+                      }"
+                    >
+                      <div>
+                        <span class="inline-block px-2.5 py-1 rounded-xl text-xs font-black ${item.badgeBg} mb-2">
+                          ${item.era}
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-black text-deepBrown leading-snug mb-1">${item.name}</h3>
+                      </div>
+                      <p class="text-xs sm:text-sm text-softBrown font-medium mt-2">${item.role}</p>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+
+            <!-- 選中時代詳細介紹框 -->
+            <div class="bg-white border-2 border-warmGold/60 rounded-3xl p-6 sm:p-8 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+              <div class="space-y-2 flex-1">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3.5 py-1 rounded-full bg-warmGold text-white font-black text-sm">${activeEra.era}</span>
+                  <h3 class="text-2xl sm:text-3xl font-black text-deepBrown">${activeEra.name}</h3>
+                  <span class="text-sm sm:text-base font-bold text-milkTea">（${activeEra.role}）</span>
+                </div>
+                <p class="text-lg sm:text-xl text-deepBrown/90 leading-relaxed pt-1">
+                  ${activeEra.detail}
+                </p>
+              </div>
+              <button onclick="goToSlide(${activeEra.targetSlide})" class="shrink-0 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-warmGold to-milkTea text-white font-black text-base sm:text-lg shadow hover:brightness-105 active:scale-95 transition-all">
+                進入本單元故事 →
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 4. 故事講解頁
+      if (slide.type === 'story') {
+        container.innerHTML = `
+          <div class="slide-enter">
+            <!-- 故事單元上方橫幅：融入對應的 3D 萌系祖師公仔背景卡片 -->
+            <div class="bg-gradient-to-r from-white via-amber-50/80 to-orange-100/60 border-2 border-warmGold/40 rounded-3xl p-4 sm:p-6 mb-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 relative overflow-hidden">
+              <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left z-10">
+                <div class="shrink-0 bg-white/80 rounded-3xl p-1.5 border border-warmGold/30 shadow-inner">
+                  ${get3DDollSVG(slide.dollKey, 'w-28 h-28 sm:w-32 sm:h-32')}
+                </div>
+                <div>
+                  <span class="inline-block px-4 py-1 rounded-full bg-warmGold/25 text-milkTea font-black text-sm sm:text-base mb-1.5">${slide.unitTag}</span>
+                  <h2 class="text-2xl sm:text-4xl font-black text-deepBrown">${slide.title}</h2>
+                </div>
+              </div>
+              <button onclick="goToSlide(${slide.quizSlideIndex})" class="z-10 shrink-0 px-5 py-3.5 rounded-2xl bg-sageLeaf hover:brightness-105 text-white font-black text-base sm:text-lg shadow-md flex items-center gap-2 transition-all">
+                <span>前往小小測驗題</span>
+                <span>🎯</span>
+              </button>
+            </div>
+
+            <!-- 三段故事重點卡片 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+              ${slide.storyPoints
+                .map(
+                  (pt, i) => `
+                  <div class="bg-white border-2 border-oatmealDark rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col">
+                    <div class="flex items-center gap-2.5 mb-3">
+                      <span class="w-9 h-9 rounded-xl bg-warmGold/20 text-milkTea font-black text-lg flex items-center justify-center shrink-0">
+                        ${i + 1}
+                      </span>
+                      <h3 class="text-lg sm:text-xl font-black text-deepBrown">${pt.heading}</h3>
+                    </div>
+                    <p class="text-base sm:text-lg text-deepBrown/90 leading-relaxed font-medium">
+                      ${pt.text}
+                    </p>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+
+            <!-- 輕量故事影片連結/嵌入區塊 -->
+            ${renderVideoBox(slide)}
+          </div>
+        `;
+        return;
+      }
+
+      // 5. 小小測驗題互動翻牌頁
+      if (slide.type === 'quiz') {
+        const gridCols = slide.questions.length <= 4 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3';
+
+        container.innerHTML = `
+          <div class="slide-enter">
+            <div class="mb-5">
+              <span class="inline-block px-4 py-1 rounded-full bg-sageLeaf/20 text-sageLeaf font-black text-sm sm:text-base mb-1.5">${slide.unitTag}</span>
+              <h2 class="text-2xl sm:text-4xl font-black text-deepBrown mb-1">${slide.title}</h2>
+              <p class="text-base sm:text-lg text-softBrown font-medium">${slide.subtitle}</p>
+            </div>
+
+            <div class="grid grid-cols-1 ${gridCols} gap-4 sm:gap-5">
+              ${slide.questions
+                .map((q, idx) => {
+                  const cardKey = `${currentSlideIndex}-${idx}`;
+                  const isFlipped = !!flippedCards[cardKey];
+                  const isScored = !!scoredCards[cardKey];
+
+                  if (!isFlipped) {
+                    // 題目面（正面）
+                    return `
+                      <div
+                        onclick="toggleQuizCard(${idx})"
+                        role="button"
+                        tabindex="0"
+                        onkeydown="if(event.key==='Enter') toggleQuizCard(${idx})"
+                        class="cursor-pointer bg-white border-2 border-oatmealDark hover:border-warmGold rounded-3xl p-5 sm:p-6 shadow-md hover:shadow-lg transition-all flex flex-col justify-between min-h-[210px] group"
+                      >
+                        <div>
+                          <div class="flex items-center justify-between mb-3">
+                            <span class="px-3.5 py-1 rounded-xl bg-warmGold/20 text-milkTea font-black text-sm">${q.qNum}</span>
+                            <span class="text-xs font-bold text-softBrown group-hover:text-milkTea transition-colors">點擊看答案 ↻</span>
+                          </div>
+                          <p class="text-lg sm:text-xl font-bold text-deepBrown leading-relaxed">
+                            ${q.question}
+                          </p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-oatmealDark flex items-center justify-center">
+                          <span class="px-4 py-2 rounded-2xl bg-oatmeal group-hover:bg-warmGold group-hover:text-white text-deepBrown font-bold text-sm transition-colors">
+                            揭曉答案
+                          </span>
+                        </div>
+                      </div>
+                    `;
+                  } else {
+                    // 答案面（背面）
+                    return `
+                      <div
+                        onclick="toggleQuizCard(${idx})"
+                        role="button"
+                        tabindex="0"
+                        class="cursor-pointer bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-warmGold rounded-3xl p-5 sm:p-6 shadow-md flex flex-col justify-between min-h-[210px]"
+                      >
+                        <div>
+                          <div class="flex items-center justify-between mb-2.5">
+                            <span class="px-3.5 py-1 rounded-xl bg-sageLeaf text-white font-black text-sm">${q.qNum}・答案</span>
+                            <span class="text-xs font-bold text-softBrown">點擊翻回題目 ↺</span>
+                          </div>
+                          <p class="text-lg sm:text-xl font-black text-deepBrown leading-relaxed">
+                            ${q.answer}
+                          </p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-warmGold/30 flex items-center justify-between gap-2">
+                          <button
+                            onclick="awardStar(event, ${idx})"
+                            ${isScored ? 'disabled' : ''}
+                            class="w-full py-2.5 px-4 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-1.5 transition-all ${
+                              isScored
+                                ? 'bg-sageLeaf/20 text-sageLeaf cursor-default'
+                                : 'bg-gradient-to-r from-warmGold to-milkTea text-white shadow hover:brightness-105 active:scale-95'
+                            }"
+                          >
+                            <span>${isScored ? '已獲得星星 ⭐' : '答對加 1 顆星 ⭐'}</span>
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 6. 生活實踐「我可以」
+      if (slide.type === 'practice') {
+        container.innerHTML = `
+          <div class="slide-enter">
+            <div class="text-center mb-6">
+              <span class="inline-block px-4 py-1 rounded-full bg-sageLeaf/20 text-sageLeaf font-black text-sm sm:text-base mb-2">品德行動力</span>
+              <h2 class="text-2xl sm:text-4xl font-black text-deepBrown mb-2">${slide.title}</h2>
+              <p class="text-base sm:text-lg text-softBrown font-medium">${slide.subtitle}</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              ${slide.actions
+                .map((act, idx) => {
+                  const isOpen = !!expandedPractice[idx];
+                  return `
+                    <div
+                      onclick="togglePracticeCard(${idx})"
+                      role="button"
+                      tabindex="0"
+                      class="cursor-pointer bg-white border-2 ${
+                        isOpen ? 'border-warmGold ring-4 ring-warmGold/20' : 'border-oatmealDark hover:border-milkTea/70'
+                      } rounded-3xl p-5 sm:p-6 shadow-md transition-all flex flex-col justify-between"
+                    >
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                          <span class="px-3.5 py-1 rounded-xl bg-warmGold text-white font-black text-sm">我可以 ${act.num}</span>
+                          <span class="text-xs font-bold text-milkTea">${isOpen ? '收合提示 ▲' : '點我看怎麼做 ▼'}</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-black text-deepBrown mb-2">${act.title}</h3>
+                        <p class="text-base sm:text-lg text-deepBrown/90 font-medium leading-relaxed">
+                          ${act.detail}
+                        </p>
+                      </div>
+
+                      ${
+                        isOpen
+                          ? `<div class="mt-4 p-3.5 rounded-2xl bg-oatmeal border border-warmGold/50 text-deepBrown font-bold text-sm sm:text-base slide-enter">
+                              ${act.kidTip}
+                            </div>`
+                          : `<div class="mt-4 pt-2 border-t border-oatmealDark text-xs sm:text-sm font-bold text-softBrown">
+                              ${act.short}
+                            </div>`
+                      }
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 7. 結語與課堂星星總結
+      if (slide.type === 'conclusion') {
+        let praiseMsg = '我們一起完成了今天的老祖師故事之旅！';
+        if (totalStars >= 15) {
+          praiseMsg = '太厲害了！全班都是超級品德小達人，大肚能容又充滿愛心！';
+        } else if (totalStars >= 8) {
+          praiseMsg = '表現非常棒！大家都很認真聽故事並踴躍回答問題喔！';
+        } else if (totalStars > 0) {
+          praiseMsg = '很棒的開始！記得把老祖師的慈悲與笑容帶回日常生活中喔！';
+        }
+
+        container.innerHTML = `
+          <div class="slide-enter space-y-6">
+            <div class="text-center">
+              <span class="inline-block px-4 py-1 rounded-full bg-warmGold/25 text-milkTea font-black text-sm sm:text-base mb-2">課程總結</span>
+              <h2 class="text-2xl sm:text-4xl font-black text-deepBrown">${slide.title}</h2>
+            </div>
+
+            <!-- 兩大結語重點 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${slide.points
+                .map(
+                  (pt) => `
+                  <div class="bg-white border-2 border-oatmealDark rounded-3xl p-6 sm:p-7 shadow-md flex items-start gap-4">
+                    <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-warmGold to-milkTea text-white font-black text-xl flex items-center justify-center shrink-0 shadow">
+                      ${pt.num}
+                    </span>
+                    <p class="text-lg sm:text-xl text-deepBrown font-bold leading-relaxed">
+                      ${pt.text}
+                    </p>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+
+            <!-- 課堂星星成果頒獎台 -->
+            <div class="bg-gradient-to-r from-amber-100/90 via-orange-50 to-amber-100/90 border-3 border-warmGold rounded-3xl p-6 sm:p-8 shadow-lg text-center">
+              <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border-2 border-warmGold shadow-sm mb-3">
+                <svg class="w-7 h-7 text-warmGold fill-warmGold" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+                <span class="text-xl sm:text-2xl font-black text-deepBrown">今日累積課堂星星：</span>
+                <span class="text-3xl sm:text-4xl font-black text-milkTea">${totalStars} 顆</span>
+              </div>
+              <p class="text-lg sm:text-xl font-bold text-deepBrown max-w-2xl mx-auto mb-5">
+                ${praiseMsg}
+              </p>
+              <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="addBonusStar()" class="px-5 py-3 rounded-2xl bg-white border-2 border-warmGold hover:bg-warmGold/10 text-deepBrown font-black text-base shadow-sm transition-all">
+                  ＋ 頒發全班鼓勵星星 ⭐
+                </button>
+                <button onclick="goToSlide(0)" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-warmGold to-milkTea text-white font-black text-base shadow hover:brightness-105 transition-all">
+                  回到簡報第一頁 ↺
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 7. 鍵盤與觸控滑動支援
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      // 若正在輸入網址或開啟視窗則不觸發翻頁
+      const modalOpen = !document.getElementById('video-modal').classList.contains('hidden');
+      if (modalOpen) {
+        if (e.key === 'Escape') closeVideoModal();
+        if (e.key === 'Enter') saveVideoUrl();
+        return;
+      }
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    // 平板左右滑動手勢
+    let touchStartX = 0;
+    let touchEndX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 65) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // 初始化渲染
+    window.addEventListener('DOMContentLoaded', () => {
+      renderNav();
+      renderSlide();
+    });
+  </script>
+</body>
+</html>
