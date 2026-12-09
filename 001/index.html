@@ -166,6 +166,18 @@
 
       <!-- 右側課堂星星計分板與音效開關 -->
       <div class="flex items-center gap-2">
+        <a
+          href="https://cpaizo.github.io/001/老祖師的奇妙大冒險.pptx"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="下載或開啟原始 PPT 簡報（老祖師的奇妙大冒險.pptx）"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-warmGold/20 border-2 border-warmGold/70 text-deepBrown font-bold text-xs md:text-sm shadow-sm transition-all"
+        >
+          <span>📊</span>
+          <span>原始 PPT</span>
+          <span>↓</span>
+        </a>
+
         <button id="sound-toggle" onclick="toggleSound()" title="切換音效" class="p-2 rounded-xl bg-oatmealDark/70 hover:bg-oatmealDark text-deepBrown transition-colors" aria-label="切換提示音效">
           <svg id="sound-icon-on" class="w-5 h-5 text-milkTea" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -271,6 +283,40 @@
   <!-- 輕量提示訊息框 (取代 alert) -->
   <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
     <div id="toast-text" class="bg-deepBrown text-oatmeal px-6 py-3 rounded-2xl shadow-xl font-bold text-base flex items-center gap-2">
+    </div>
+  </div>
+
+  <!-- 結尾祝福圖卡放大檢視燈箱 (Lightbox) -->
+  <div id="card-lightbox" onclick="closeCardLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-deepBrown/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="結尾祝福圖卡放大檢視">
+    <div onclick="event.stopPropagation()" class="bg-oatmeal border-4 border-warmGold rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl slide-enter relative">
+      <div class="flex items-center justify-between mb-3">
+        <span class="px-3.5 py-1 rounded-full bg-warmGold/25 text-milkTea font-black text-sm">🎁 結尾祝福圖卡</span>
+        <button onclick="closeCardLightbox()" class="p-2 rounded-xl hover:bg-oatmealDark text-softBrown transition-colors" aria-label="關閉放大檢視">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="rounded-2xl overflow-hidden bg-white border-2 border-oatmealDark shadow-inner flex items-center justify-center">
+        <img
+          src="https://cpaizo.github.io/001/card001.png"
+          alt="老祖師的故事結尾祝福圖卡"
+          class="w-full max-h-[70vh] object-contain mx-auto"
+          onerror="this.onerror=null; this.src='https://placehold.co/800x500/FAF6EE/3E3328?text=%E7%B5%90%E5%B0%BE%E7%A5%9D%E7%A6%8F%E5%9C%96%E5%8D%A1%E8%BC%89%E5%85%A5%E4%B8%AD';"
+        />
+      </div>
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm sm:text-base font-bold text-softBrown">願小朋友天天笑口常開、大肚能容！</p>
+        <div class="flex items-center gap-2">
+          <a href="https://cpaizo.github.io/001/card001.png" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white border-2 border-oatmealDark hover:border-milkTea text-deepBrown font-bold text-sm transition-colors">
+            另開新視窗 ↗
+          </a>
+          <button onclick="closeCardLightbox()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-warmGold to-milkTea text-white font-bold text-sm shadow">
+            關閉
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1009,6 +1055,7 @@
         chapter: '結語總結',
         type: 'conclusion',
         title: '結語：一起打造和諧圓滿的彌勒家園',
+        cardUrl: 'https://cpaizo.github.io/001/card001.png',
         points: [
           {
             num: '1',
@@ -1043,6 +1090,22 @@
 
     let currentEditingVideoKey = null;
 
+    const ORIGINAL_PPT_URL = 'https://cpaizo.github.io/001/老祖師的奇妙大冒險.pptx';
+
+    function copyPptLink() {
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = ORIGINAL_PPT_URL;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('已複製原始 PPT 簡報連結 📋');
+      } catch (e) {
+        showToast('複製連結時發生問題，可直接點選下載按鈕');
+      }
+    }
+
     // =========================================================================
     // 4. 影片連結解析與工具 (支援 YouTube 轉 Embed 與雲端連結)
     // =========================================================================
@@ -1071,14 +1134,23 @@
       currentEditingVideoKey = null;
     }
 
+    function openCardLightbox() {
+      playChime('flip');
+      const box = document.getElementById('card-lightbox');
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+    }
+
+    function closeCardLightbox() {
+      const box = document.getElementById('card-lightbox');
+      box.classList.add('hidden');
+      box.classList.remove('flex');
+    }
+
     function saveVideoUrl() {
       if (!currentEditingVideoKey) return;
       const url = document.getElementById('video-url-input').value.trim();
-      if (url) {
-        savedVideos[currentEditingVideoKey] = url;
-      } else {
-        delete savedVideos[currentEditingVideoKey];
-      }
+      savedVideos[currentEditingVideoKey] = url;
       try {
         localStorage.setItem('laozushi_story_videos_v1', JSON.stringify(savedVideos));
       } catch (e) {}
@@ -1303,97 +1375,22 @@
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
             </button>
-          </div>
-        `;
-        return;
-      }
 
-      // 2. 學習目標頁
-      if (slide.type === 'objectives') {
-        container.innerHTML = `
-          <div class="slide-enter">
-            <div class="text-center mb-6 sm:mb-8">
-              <span class="inline-block px-4 py-1 rounded-full bg-warmGold/25 text-milkTea font-black text-sm sm:text-base mb-2">課程導讀</span>
-              <h2 class="text-3xl sm:text-5xl font-black text-deepBrown mb-2">${slide.title}</h2>
-              <p class="text-base sm:text-xl text-softBrown font-medium">${slide.subtitle}</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-              ${slide.items
-                .map(
-                  (item) => `
-                  <div class="bg-white border-2 border-oatmealDark rounded-3xl p-6 sm:p-7 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${item.color} text-white font-black text-2xl flex items-center justify-center shadow mb-4">
-                      ${item.num}
-                    </div>
-                    <h3 class="text-xl sm:text-2xl font-black text-deepBrown mb-3">${item.title}</h3>
-                    <p class="text-lg sm:text-xl text-softBrown font-medium leading-relaxed flex-1">
-                      ${item.desc}
-                    </p>
-                  </div>
-                `
-                )
-                .join('')}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // 3. 動機與時代軸線
-      if (slide.type === 'timeline') {
-        const selectedIdx = activeEraIndex[currentSlideIndex] ?? 0;
-        const activeEra = slide.eras[selectedIdx];
-
-        container.innerHTML = `
-          <div class="slide-enter">
-            <div class="text-center mb-6">
-              <span class="inline-block px-4 py-1 rounded-full bg-warmGold/25 text-milkTea font-black text-sm sm:text-base mb-2">時光旅行軸線</span>
-              <h2 class="text-2xl sm:text-4xl font-black text-deepBrown mb-2">${slide.title}</h2>
-              <p class="text-base sm:text-lg text-softBrown font-medium">${slide.subtitle}</p>
-            </div>
-
-            <!-- 五個時代卡片列 -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
-              ${slide.eras
-                .map((item, idx) => {
-                  const isSelected = idx === selectedIdx;
-                  return `
-                    <button
-                      onclick="selectEra(${idx})"
-                      class="text-left p-4 rounded-3xl border-3 transition-all flex flex-col justify-between ${
-                        isSelected
-                          ? 'bg-white border-warmGold ring-4 ring-warmGold/25 shadow-lg scale-[1.03]'
-                          : 'bg-white/80 border-oatmealDark hover:bg-white hover:border-milkTea/60 shadow-sm'
-                      }"
-                    >
-                      <div>
-                        <span class="inline-block px-2.5 py-1 rounded-xl text-xs font-black ${item.badgeBg} mb-2">
-                          ${item.era}
-                        </span>
-                        <h3 class="text-lg sm:text-xl font-black text-deepBrown leading-snug mb-1">${item.name}</h3>
-                      </div>
-                      <p class="text-xs sm:text-sm text-softBrown font-medium mt-2">${item.role}</p>
-                    </button>
-                  `;
-                })
-                .join('')}
-            </div>
-
-            <!-- 選中時代詳細介紹框 -->
-            <div class="bg-white border-2 border-warmGold/60 rounded-3xl p-6 sm:p-8 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-              <div class="space-y-2 flex-1">
-                <div class="flex flex-wrap items-center gap-2.5">
-                  <span class="px-3.5 py-1 rounded-full bg-warmGold text-white font-black text-sm">${activeEra.era}</span>
-                  <h3 class="text-2xl sm:text-3xl font-black text-deepBrown">${activeEra.name}</h3>
-                  <span class="text-sm sm:text-base font-bold text-milkTea">（${activeEra.role}）</span>
-                </div>
-                <p class="text-lg sm:text-xl text-deepBrown/90 leading-relaxed pt-1">
-                  ${activeEra.detail}
-                </p>
-              </div>
-              <button onclick="goToSlide(${activeEra.targetSlide})" class="shrink-0 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-warmGold to-milkTea text-white font-black text-base sm:text-lg shadow hover:brightness-105 active:scale-95 transition-all">
-                進入本單元故事 →
+            <div class="mt-6 pt-5 border-t border-warmGold/30 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="${ORIGINAL_PPT_URL}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white hover:bg-amber-50 border-2 border-warmGold text-deepBrown font-bold text-sm sm:text-base shadow-sm transition-all"
+              >
+                <span>📊 下載 / 開啟原始 PPT 簡報（老祖師的奇妙大冒險.pptx）</span>
+                <span>↗</span>
+              </a>
+              <button
+                onclick="copyPptLink()"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-oatmealDark hover:bg-warmGold/25 text-deepBrown font-bold text-sm sm:text-base transition-colors"
+              >
+                <span>📋 複製 PPT 連結</span>
               </button>
             </div>
           </div>
@@ -1628,6 +1625,43 @@
                 .join('')}
             </div>
 
+            <!-- 結尾祝福圖卡 -->
+            <div class="bg-white border-2 border-warmGold/60 rounded-3xl p-5 sm:p-7 shadow-md">
+              <div class="flex flex-col lg:flex-row items-center gap-6">
+                <div onclick="openCardLightbox()" role="button" tabindex="0" onkeydown="if(event.key==='Enter') openCardLightbox()" class="cursor-pointer group relative w-full lg:w-1/2 rounded-2xl overflow-hidden border-2 border-oatmealDark bg-oatmeal/60 shadow-sm">
+                  <img
+                    src="${slide.cardUrl}"
+                    alt="老祖師的故事結尾祝福圖卡"
+                    class="w-full max-h-80 object-contain mx-auto group-hover:scale-[1.02] transition-transform duration-300"
+                    onerror="this.onerror=null; this.src='https://placehold.co/800x500/FAF6EE/3E3328?text=%E7%B5%90%E5%B0%BE%E7%A5%9D%E7%A6%8F%E5%9C%96%E5%8D%A1';"
+                  />
+                  <span class="absolute bottom-3 right-3 px-3 py-1 rounded-xl bg-deepBrown/80 text-oatmeal text-xs font-bold shadow">
+                    🔍 點擊放大
+                  </span>
+                </div>
+
+                <div class="w-full lg:w-1/2 space-y-3 text-center lg:text-left">
+                  <span class="inline-block px-3.5 py-1 rounded-full bg-warmGold/20 text-milkTea font-black text-sm">
+                    🌸 結尾祝福卡
+                  </span>
+                  <h3 class="text-2xl sm:text-3xl font-black text-deepBrown">
+                    把溫暖與歡喜帶回家！
+                  </h3>
+                  <p class="text-base sm:text-lg text-softBrown font-medium leading-relaxed">
+                    謝謝小朋友今天的專心聆聽與熱情分享。願大家每天都能像老祖師一樣，擁有寬大的心胸、善良的行動與開心的笑容！
+                  </p>
+                  <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-2.5">
+                    <button onclick="openCardLightbox()" class="px-4 py-2.5 rounded-2xl bg-warmGold/20 hover:bg-warmGold/35 text-deepBrown border border-warmGold font-bold text-sm transition-colors">
+                      🔍 放大檢視圖卡
+                    </button>
+                    <a href="${slide.cardUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-2xl bg-white border-2 border-oatmealDark hover:border-milkTea text-deepBrown font-bold text-sm transition-colors">
+                      另開新視窗 ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- 課堂星星成果頒獎台 -->
             <div class="bg-gradient-to-r from-amber-100/90 via-orange-50 to-amber-100/90 border-3 border-warmGold rounded-3xl p-6 sm:p-8 shadow-lg text-center">
               <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border-2 border-warmGold shadow-sm mb-3">
@@ -1658,6 +1692,12 @@
     // 7. 鍵盤與觸控滑動支援
     // =========================================================================
     document.addEventListener('keydown', (e) => {
+      const lightboxOpen = !document.getElementById('card-lightbox').classList.contains('hidden');
+      if (lightboxOpen) {
+        if (e.key === 'Escape') closeCardLightbox();
+        return;
+      }
+
       // 若正在輸入網址或開啟視窗則不觸發翻頁
       const modalOpen = !document.getElementById('video-modal').classList.contains('hidden');
       if (modalOpen) {
