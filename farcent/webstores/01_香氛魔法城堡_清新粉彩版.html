@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 花仙子：香氛魔法城堡｜香氛生活特刊</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #F08BB4;
+            --primary-dark: #C94F7C;
+            --secondary: #5FB8A0;
+            --accent-yellow: #FFD98E;
+            --cream-soft: #FFF3F8;
+            --light: #FFF9FB;
+            --border: #F6D7E4;
+            --bg: #F2FAF5;
+            --ink: #44546A;
+            --ink-sub: #7C8DA6;
+            --header-bg: linear-gradient(120deg, #FFE3EE 0%, #FFF3D6 38%, #DFF5E9 72%, #DDEFFB 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        /* 清新粉彩 + 柔和圓點 */
+        body {
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(255, 183, 213, 0.55) 0%, transparent 34%),
+                radial-gradient(circle at 88% 14%, rgba(168, 230, 207, 0.65) 0%, transparent 36%),
+                radial-gradient(circle at 50% 96%, rgba(255, 224, 178, 0.55) 0%, transparent 40%),
+                radial-gradient(rgba(240, 139, 180, 0.30) 1.4px, transparent 1.4px),
+                radial-gradient(rgba(95, 184, 160, 0.30) 1.2px, transparent 1.2px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 46px 46px, 64px 64px;
+            background-position: 0 0, 0 0, 0 0, 0 0, 22px 30px;
+            background-attachment: fixed;
+            color: var(--ink);
+            padding-bottom: 28px;
+            min-height: 100vh;
+        }
+
+        /* 粉彩刊頭 */
+        header {
+            background: var(--header-bg);
+            padding: 44px 20px 40px;
+            text-align: center;
+            color: #fff;
+            border-bottom: 4px solid #fff;
+            border-radius: 0 0 36px 36px;
+            box-shadow: 0 14px 36px rgba(150, 190, 175, 0.35);
+        }
+
+        .issue-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.22em;
+            color: var(--primary-dark);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px 18px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 14px rgba(240, 139, 180, 0.35);
+        }
+
+        .doodle-banner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            font-size: clamp(1.9rem, 5vw, 2.9rem);
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            color: var(--ink);
+            text-shadow: 0 3px 0 rgba(255, 255, 255, 0.9), 0 10px 28px rgba(240, 139, 180, 0.35);
+        }
+
+        header p {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(6px);
+            color: var(--ink);
+            padding: 9px 24px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            border: 1.5px solid var(--border);
+            margin-top: 8px;
+        }
+
+        .app-container {
+            max-width: 1140px;
+            margin: 30px auto 0;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        /* 策展導讀：粉彩玻璃卡 */
+        .editorial-feature {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 26px;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(240,250,245,0.95));
+            border: 2px solid #DDEEE6;
+            border-radius: 28px;
+            padding: 30px 32px;
+            box-shadow: 0 18px 40px rgba(140, 185, 170, 0.28);
+        }
+        @media (max-width: 760px) {
+            .editorial-feature { grid-template-columns: 1fr; padding: 24px 20px; }
+        }
+
+        .feature-kicker {
+            font-size: 0.76rem;
+            font-weight: 900;
+            letter-spacing: 0.2em;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .feature-heading {
+            font-size: clamp(1.35rem, 3vw, 1.8rem);
+            font-weight: 900;
+            line-height: 1.35;
+            color: var(--ink);
+            margin-bottom: 12px;
+        }
+
+        .feature-copy {
+            color: var(--ink-sub);
+            line-height: 1.85;
+            font-size: 0.98rem;
+        }
+
+        .feature-aside {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .aside-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-left: 6px solid var(--primary);
+            border-radius: 16px;
+            padding: 13px 16px;
+            font-weight: 700;
+            font-size: 0.93rem;
+            box-shadow: 0 6px 16px rgba(240, 139, 180, 0.16);
+        }
+        .aside-item i { font-size: 1.15rem; }
+
+        /* 工作桌雙欄 */
+        .workbench-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+            align-items: start;
+        }
+        @media (max-width: 820px) {
+            .workbench-grid { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: linear-gradient(180deg, #FFFFFF, #FFFDFB);
+            border: 2px solid #E3F0E9;
+            border-radius: 28px;
+            padding: 26px;
+            box-shadow: 0 18px 40px rgba(140, 185, 170, 0.28);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 24px 48px rgba(140, 185, 170, 0.36);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.22rem;
+            font-weight: 900;
+            color: var(--ink);
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 2px dashed var(--border);
+        }
+
+        .doodle-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #FFE9F3, #E2F6EC);
+            border: 1.5px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(240, 139, 180, 0.45);
+            transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+        }
+        .btn:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 14px 30px rgba(240, 139, 180, 0.55); }
+        .btn:active { transform: scale(0.98); }
+
+        #webcam-container {
+            margin-top: 18px;
+            text-align: center;
+        }
+        #webcam-container canvas {
+            border-radius: 22px;
+            border: 4px solid #BFE6D2;
+            box-shadow: 0 12px 30px rgba(140, 185, 170, 0.4);
+            max-width: 100%;
+            height: auto;
+        }
+
+        .prediction-row { margin-top: 12px; }
+        .prediction-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 5px;
+        }
+        .progress-bar-bg {
+            height: 12px;
+            background: #EAF3EE;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent-yellow), var(--primary), var(--secondary));
+            transition: width 0.18s ease;
+        }
+
+        .cart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--light);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.93rem;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: #fff;
+            color: var(--primary-dark);
+            font-size: 1.05rem;
+            font-weight: 900;
+            cursor: pointer;
+            line-height: 1;
+            transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+        }
+        .qty-btn:hover { background: var(--primary); color: #fff; transform: scale(1.1); }
+
+        .catalog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .catalog-sub {
+            font-size: 0.76rem;
+            font-weight: 900;
+            letter-spacing: 0.2em;
+            color: #fff;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            padding: 6px 16px;
+            border-radius: 999px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+        @media (max-width: 900px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 460px) { .product-grid { grid-template-columns: 1fr; } }
+
+        .product-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(180deg, #fff, #FFF6FA);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 26px 16px 20px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-6px) rotate(-0.6deg);
+            border-color: var(--primary);
+            box-shadow: 0 18px 34px rgba(240, 139, 180, 0.35);
+        }
+        .product-card:active { transform: scale(0.97); }
+
+        .editorial-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 0.7rem;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            color: var(--primary-dark);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .product-icon {
+            width: 128px;
+            height: 128px;
+            object-fit: contain;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 10px 16px rgba(150, 180, 170, 0.35));
+        }
+
+        .blessing-box {
+            margin-top: 18px;
+            background: #EFF8F3;
+            border: 2px dashed #A9DCC4;
+            border-radius: 18px;
+            padding: 16px 18px;
+            text-align: center;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .blessing-box.unlocked {
+            background: linear-gradient(135deg, #FFF7DE, #FFEAF3);
+            border: 2px solid var(--accent-yellow);
+            box-shadow: 0 10px 26px rgba(255, 217, 142, 0.55);
+        }
+
+        .petal {
+            position: fixed;
+            top: -40px;
+            font-size: 26px;
+            pointer-events: none;
+            z-index: 999;
+            animation: petal-fall linear forwards;
+        }
+        @keyframes petal-fall {
+            to { transform: translateY(110vh) rotate(340deg); opacity: 0.85; }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(90, 110, 130, 0.45);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+        .modal-overlay.show { display: flex; }
+
+        .modal-window {
+            background: linear-gradient(180deg, #fff, #FFF6FA);
+            border: 3px solid var(--accent-yellow);
+            border-radius: 30px;
+            padding: 38px 34px 32px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(120, 160, 150, 0.45);
+            animation: modal-pop 0.32s ease;
+        }
+        @keyframes modal-pop {
+            from { transform: scale(0.85) translateY(16px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        footer {
+            max-width: 1140px;
+            margin: 30px auto 0;
+            padding: 18px 24px;
+            text-align: center;
+            color: var(--ink-sub);
+            font-size: 0.86rem;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="issue-tag">FRAGRANCE EDITION · 01</div>
+        <div class="doodle-banner">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="16" cy="8" r="5" fill="#FFFDF5" stroke="#4A3F35" stroke-width="2"/>
+                <circle cx="24" cy="14" r="5" fill="#FFFDF5" stroke="#4A3F35" stroke-width="2"/>
+                <circle cx="21" cy="23" r="5" fill="#FFFDF5" stroke="#4A3F35" stroke-width="2"/>
+                <circle cx="11" cy="23" r="5" fill="#FFFDF5" stroke="#4A3F35" stroke-width="2"/>
+                <circle cx="8" cy="14" r="5" fill="#FFFDF5" stroke="#4A3F35" stroke-width="2"/>
+                <circle cx="16" cy="16" r="4.5" fill="#E07A5F" stroke="#4A3F35" stroke-width="2"/>
+            </svg>
+            <h1>花仙子：香氛魔法城堡</h1>
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 4L19.2 11.4L27.2 12.2L21.1 17.5L22.9 25.3L16 21.2L9.1 25.3L10.9 17.5L4.8 12.2L12.8 11.4L16 4Z" fill="#E07A5F" stroke="#4A3F35" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <p>揮動花香魔法棒！召喚花草精靈，把家裡的異味怪獸通通變不見！</p>
+    </header>
+
+    <div class="app-container">
+        <!-- 雜誌策展導讀專欄 -->
+        <section class="editorial-feature">
+            <div>
+                <div class="feature-kicker">CURATOR'S NOTE · 策展導讀</div>
+                <h2 class="feature-heading">把日常角落變成會呼吸的花香小宇宙</h2>
+                <p class="feature-copy">
+                    本期香氛特輯精選四款居家氣味好物，從清新檸檬香膏、日月潭紅玉礦晶香包，到小蒼蘭與蒼木杜松擴香。你可以直接點選商品卡，或開啟 AI 魔法鏡頭辨識商品，輕鬆收集你的香氛百寶袋！
+                </p>
+            </div>
+            <div class="feature-aside">
+                <div class="aside-item">
+                    <i class="fa-solid fa-wand-sparkles" style="color: var(--primary-dark);"></i>
+                    <span>支援 AI 鏡頭辨識與點選召喚</span>
+                </div>
+                <div class="aside-item">
+                    <i class="fa-solid fa-coins" style="color: var(--primary-dark);"></i>
+                    <span>每款商品依金幣計價，自由調整數量</span>
+                </div>
+                <div class="aside-item">
+                    <i class="fa-solid fa-crown" style="color: var(--secondary);"></i>
+                    <span>累積滿 20 金幣解鎖專屬精靈評語</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 互動工作桌雙欄 -->
+        <div class="workbench-grid">
+            <!-- AI 鏡頭區塊 -->
+            <div class="card area-ai">
+                <div class="card-title">
+                    <span class="doodle-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 2L14 8L20 10L14 12L12 18L10 12L4 10L10 8L12 2Z" fill="#F7D988" stroke="#4A3F35" stroke-width="2" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span>召喚魔法陣 (AI 鏡頭)</span>
+                </div>
+                <button class="btn" onclick="startWebcam()">
+                    <i class="fa-solid fa-camera"></i> 啟動魔法水晶球
+                </button>
+                <div id="webcam-container" style="display: none;"></div>
+                <div id="result-container"></div>
+            </div>
+
+            <!-- 購物車與結帳區塊 -->
+            <div class="card area-cart">
+                <div class="card-title">
+                    <span class="doodle-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M6 8H18L17 20H7L6 8Z" fill="#FFF6E9" stroke="#4A3F35" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M9 8V6C9 4.34 10.34 3 12 3C13.66 3 15 4.34 15 6V8" stroke="#4A3F35" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span>我的香氛百寶袋</span>
+                </div>
+                <div class="cart-list" id="cart-items-wrapper"></div>
+                <div style="font-size: 1.15rem; font-weight: 900; margin-bottom: 12px; text-align: right;">
+                    總計：<span id="magic-total" style="color: var(--primary-dark);">0 金幣</span>
+                </div>
+
+                <button class="btn" onclick="triggerCheckout()">
+                    <i class="fa-solid fa-sparkles"></i> 詠唱結帳咒語
+                </button>
+
+                <div class="blessing-box" id="blessing-section">
+                    <h5 id="blessing-title" style="font-size: 0.92rem; color: var(--ink);">🔒 滿 20 金幣解鎖精靈評語</h5>
+                    <div id="blessing-display" style="font-weight: 700; margin-top: 6px; color: var(--primary-dark); font-size: 0.9rem;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 特刊商品櫥窗 -->
+        <section class="card area-products">
+            <div class="catalog-header">
+                <div class="card-title" style="margin-bottom: 0; padding-bottom: 0; border-bottom: none;">
+                    <span class="doodle-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="8" y="8" width="8" height="12" rx="3" fill="#7EB59B" stroke="#4A3F35" stroke-width="2"/>
+                            <path d="M10 8V5H14V8" stroke="#4A3F35" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="12" cy="14" r="1.5" fill="#FFF6E9"/>
+                        </svg>
+                    </span>
+                    <span>精靈展示櫃 (點選召喚)</span>
+                </div>
+                <span class="catalog-sub">FEATURED SCENTS · 4 ITEMS</span>
+            </div>
+            <div class="product-grid" id="dynamic-product-grid"></div>
+        </section>
+    </div>
+
+    <!-- 結帳彈窗 -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-window">
+            <i class="fa-solid fa-crown" style="font-size: 3.2rem; color: #E9B44C; margin-bottom: 10px;"></i>
+            <h2 style="color: var(--ink); font-size: 1.4rem;">香氛任務達成！</h2>
+            <p style="margin: 12px 0 18px 0; color: #6B5E53; font-size: 0.95rem;">
+                恭喜你成功召喚花仙子香氛神器，讓每個角落都充滿迷人好氣味！
+            </p>
+            <button class="btn" onclick="closeModalWindow()">太棒了！</button>
+        </div>
+    </div>
+
+    <!-- 頁尾教學宣告 -->
+    <footer>
+        【教學示範聲明】
+本網站僅供資訊教學與功能模擬測試使用，非真實營運之網路商店。
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script>
+        const CONFIG_MODEL_URL = "https://teachablemachine.withgoogle.com/models/DcJr26jzY/";
+        const configProducts = [
+            {"name":"花仙子花語香膏-檸檬","price":1,"imgUrl":"https://cpaizo.github.io/farcent/photos/01%E9%A6%99%E6%B0%9B%E5%8E%BB%E5%91%B3/01%E8%8A%B1%E4%BB%99%E5%AD%90%E8%8A%B1%E8%AA%9E%E9%A6%99%E8%86%8F-%E6%AA%B8%E6%AA%AC.png"},
+            {"name":"去味大師科技礦晶香包-日月潭紅玉","price":1,"imgUrl":"https://cpaizo.github.io/farcent/photos/01%E9%A6%99%E6%B0%9B%E5%8E%BB%E5%91%B3/02%E5%8E%BB%E5%91%B3%E5%A4%A7%E5%B8%AB%E7%A7%91%E6%8A%80%E7%A4%A6%E6%99%B6%E9%A6%99%E5%8C%85-%E6%97%A5%E6%9C%88%E6%BD%AD%E7%B4%85%E7%8E%89.png"},
+            {"name":"Farcent香水室內擴香-小蒼蘭&英國梨","price":3,"imgUrl":"https://cpaizo.github.io/farcent/photos/01%E9%A6%99%E6%B0%9B%E5%8E%BB%E5%91%B3/03Farcent%E9%A6%99%E6%B0%B4%E5%AE%A4%E5%85%A7%E6%93%B4%E9%A6%99-%E5%B0%8F%E8%92%BC%E8%98%AD&%E8%8B%B1%E5%9C%8B%E6%A2%A8.png"},
+            {"name":"Farcent香水法頌精油擴香-蒼木杜松","price":2,"imgUrl":"https://cpaizo.github.io/farcent/photos/01%E9%A6%99%E6%B0%9B%E5%8E%BB%E5%91%B3/04Farcent%E9%A6%99%E6%B0%B4%E6%B3%95%E9%A0%8C%E7%B2%BE%E6%B2%B9%E6%93%B4%E9%A6%99-%E8%92%BC%E6%9C%A8%E6%9D%9C%E6%9D%BE.png"}
+        ];
+        const blessingWords = [
+            "🌸 哇！空氣中散發著迷人花香，房間變得好療癒！",
+            "✨ 異味怪獸被香氛魔法嚇得落荒而逃！",
+            "🌷 滿屋芬芳，連花草精靈都忍不住駐足跳舞了！"
+        ];
+        const CONFIG_CART_EMPTY_MSG = "百寶袋空空如也，快來挑選香氛寶物吧...";
+        const CONFIG_EFFECT_ICON = "🌸";
+        const CONFIG_CHECKOUT_TITLE = "香氛任務達成！";
+
+        const itemDatabase = {};
+        const myCart = {};
+        const gridWrapper = document.getElementById('dynamic-product-grid');
+
+        configProducts.forEach((prod, index) => {
+            itemDatabase[prod.name] = { price: prod.price, imgUrl: prod.imgUrl };
+            myCart[prod.name] = 0;
+            const num = String(index + 1).padStart(2, '0');
+            const div = document.createElement('div');
+            div.className = 'product-card';
+            div.onclick = () => addProductLogic(prod.name);
+            div.innerHTML = `
+                <span class="editorial-badge">NO. ${num}</span>
+                <img src="${prod.imgUrl}" alt="${prod.name}" class="product-icon">
+                <div style="font-weight: 800; font-size: 0.95rem; color: var(--ink);">${prod.name}</div>
+                <div style="color: var(--primary-dark); font-weight: 900; margin-top: 8px; background: var(--light); border: 1.5px solid var(--border); padding: 3px 12px; border-radius: 999px; font-size: 0.88rem;">${prod.price} 金幣</div>
+            `;
+            gridWrapper.appendChild(div);
+        });
+
+        let model, webcam, labelContainer, maxPredictions;
+        let isCamStarted = false;
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        function makeBeepSound() {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.frequency.value = 1000;
+            gain.gain.value = 0.1;
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            osc.start();
+            osc.stop(audioContext.currentTime + 0.1);
+        }
+
+        function speakMagicWord(msg) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const speech = new SpeechSynthesisUtterance(msg);
+                speech.lang = 'zh-TW';
+                window.speechSynthesis.speak(speech);
+            }
+        }
+
+        let lastItem = "", lastTime = 0;
+        function addProductLogic(name) {
+            if (myCart[name] === undefined) return;
+            if (myCart[name] === 0) speakMagicWord("放入" + name);
+            else makeBeepSound();
+            myCart[name]++;
+            renderCart();
+        }
+
+        async function startWebcam() {
+            if (isCamStarted) return;
+            document.getElementById('webcam-container').style.display = 'block';
+            model = await tmImage.load(CONFIG_MODEL_URL + "model.json", CONFIG_MODEL_URL + "metadata.json");
+            maxPredictions = model.getTotalClasses();
+            webcam = new tmImage.Webcam(180, 180, true);
+            await webcam.setup();
+            await webcam.play();
+            window.requestAnimationFrame(webcamLoop);
+            document.getElementById("webcam-container").appendChild(webcam.canvas);
+            labelContainer = document.getElementById("result-container");
+            labelContainer.innerHTML = "";
+            for (let i = 0; i < maxPredictions; i++) {
+                const row = document.createElement("div");
+                row.className = "prediction-row";
+                row.innerHTML = `<div class="prediction-label"><span class="item-name">..</span><span class="item-score">0%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill"></div></div>`;
+                labelContainer.appendChild(row);
+            }
+            isCamStarted = true;
+        }
+
+        async function webcamLoop() {
+            webcam.update();
+            const predictions = await model.predict(webcam.canvas);
+            const now = Date.now();
+            for (let i = 0; i < maxPredictions; i++) {
+                const name = predictions[i].className.trim();
+                const score = predictions[i].probability;
+                if (labelContainer.childNodes[i]) {
+                    labelContainer.childNodes[i].querySelector('.item-name').innerText = name;
+                    labelContainer.childNodes[i].querySelector('.item-score').innerText = (score * 100).toFixed(0) + "%";
+                    labelContainer.childNodes[i].querySelector('.progress-bar-fill').style.width = (score * 100) + "%";
+                }
+                if (score > 0.90 && itemDatabase[name] && (name !== lastItem || now - lastTime > 4000)) {
+                    lastItem = name;
+                    lastTime = now;
+                    addProductLogic(name);
+                }
+            }
+            window.requestAnimationFrame(webcamLoop);
+        }
+
+        function renderCart() {
+            const wrapper = document.getElementById('cart-items-wrapper');
+            wrapper.innerHTML = "";
+            let sum = 0, count = 0;
+
+            for (let name in myCart) {
+                let qty = myCart[name];
+                if (qty > 0) {
+                    count++;
+                    let price = itemDatabase[name].price;
+                    sum += price * qty;
+                    const item = document.createElement('div');
+                    item.className = 'cart-item';
+                    item.innerHTML = `
+                        <div><strong>${name}</strong> <span style="font-size:0.82rem; opacity:0.8;">(${price}金幣)</span></div>
+                        <div style="display:flex; align-items:center; gap:4px;">
+                            <button class="qty-btn" onclick="modQty('${name}', -1)">-</button>
+                            <span style="margin: 0 4px; font-weight:bold;">${qty}</span>
+                            <button class="qty-btn" onclick="modQty('${name}', 1)">+</button>
+                        </div>
+                    `;
+                    wrapper.appendChild(item);
+                }
+            }
+            if (count === 0) {
+                wrapper.innerHTML = `<p style="text-align:center; color:#9A8C7E; padding:18px; font-size:0.88rem;">${CONFIG_CART_EMPTY_MSG}</p>`;
+            }
+            document.getElementById('magic-total').innerText = sum + " 金幣";
+
+            const bBox = document.getElementById('blessing-section');
+            if (bBox) {
+                if (sum >= 20) {
+                    bBox.classList.add('unlocked');
+                    document.getElementById('blessing-title').innerText = "✨ 已獲得精靈評語";
+                    document.getElementById('blessing-display').innerText = blessingWords[Math.floor(Math.random() * blessingWords.length)];
+                } else {
+                    bBox.classList.remove('unlocked');
+                    document.getElementById('blessing-title').innerText = "🔒 滿 20 金幣解鎖精靈評語";
+                    document.getElementById('blessing-display').innerText = "";
+                }
+            }
+        }
+
+        function modQty(name, amt) {
+            myCart[name] += amt;
+            if (myCart[name] < 0) myCart[name] = 0;
+            renderCart();
+        }
+
+        function createEffectRain() {
+            for (let i = 0; i < 35; i++) {
+                const item = document.createElement('div');
+                item.className = 'petal';
+                item.innerText = CONFIG_EFFECT_ICON;
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(item);
+                setTimeout(() => item.remove(), 4000);
+            }
+        }
+
+        function triggerCheckout() {
+            let total = parseInt(document.getElementById('magic-total').innerText);
+            if (total === 0) return alert("百寶袋還是空的喔！");
+            speakMagicWord(CONFIG_CHECKOUT_TITLE);
+            document.getElementById('success-modal').classList.add('show');
+            createEffectRain();
+        }
+
+        function closeModalWindow() {
+            document.getElementById('success-modal').classList.remove('show');
+            for (let k in myCart) myCart[k] = 0;
+            renderCart();
+        }
+        renderCart();
+    </script>
+</body>
+</html>

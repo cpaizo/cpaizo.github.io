@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💧 克潮靈：乾爽防霉魔法城堡｜空氣感市集</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ocean-deep: #4DE3FF;
+            --ocean-mid: #22C3E6;
+            --aqua-light: #173A5E;
+            --aqua-card: #10253F;
+            --breeze-mint: #3DFFC2;
+            --coin-amber: #FFD23F;
+            --bg-ocean: #071426;
+            --ink-ocean: #EAF6FF;
+            --ink-muted: #A9C4DE;
+            --border-ocean: #1E5F86;
+            --header-ocean: linear-gradient(120deg, #071426 0%, #0B2A4A 55%, #123E63 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        /* 深海霓虹電玩底 */
+        body {
+            background-color: var(--bg-ocean);
+            background-image:
+                radial-gradient(circle at 15% 6%, rgba(34, 195, 230, 0.28) 0%, transparent 32%),
+                radial-gradient(circle at 88% 18%, rgba(255, 77, 184, 0.20) 0%, transparent 34%),
+                radial-gradient(circle at 50% 98%, rgba(61, 255, 194, 0.14) 0%, transparent 38%),
+                linear-gradient(rgba(77, 227, 255, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(77, 227, 255, 0.07) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+            background-attachment: fixed;
+            color: var(--ink-ocean);
+            padding-bottom: 30px;
+            min-height: 100vh;
+        }
+
+        /* 左對齊霓虹招牌刊頭 */
+        header {
+            background: var(--header-ocean);
+            padding: 42px 6vw 36px;
+            text-align: left;
+            color: #fff;
+            border-bottom: 3px solid var(--ocean-mid);
+            box-shadow: 0 0 34px rgba(34, 195, 230, 0.45), 0 16px 36px rgba(0,0,0,0.45);
+        }
+
+        .ocean-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.3em;
+            color: #071426;
+            background: linear-gradient(90deg, var(--breeze-mint), var(--ocean-deep));
+            padding: 7px 18px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            box-shadow: 0 0 20px rgba(61, 255, 194, 0.65);
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 5.4vw, 3.2rem);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            color: #fff;
+            text-shadow: 0 0 8px rgba(77,227,255,0.9), 0 0 28px rgba(34,195,230,0.75), 3px 3px 0 rgba(255,77,184,0.55);
+            margin-bottom: 14px;
+        }
+
+        header p {
+            display: inline-block;
+            color: #D8F3FF;
+            font-weight: 700;
+            font-size: 1.02rem;
+            line-height: 1.8;
+            border-left: 5px solid var(--coin-amber);
+            padding: 4px 0 4px 16px;
+        }
+
+        .market-board {
+            max-width: 1180px;
+            margin: 30px auto 0;
+            padding: 0 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        /* 任務跑馬燈橫條 */
+        .rule-banner {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: rgba(16, 37, 63, 0.92);
+            border: 2px solid var(--coin-amber);
+            border-radius: 14px;
+            padding: 16px 22px;
+            box-shadow: 0 0 22px rgba(255, 210, 63, 0.35);
+        }
+        .rule-tag {
+            font-weight: 900;
+            color: #071426;
+            background: var(--coin-amber);
+            padding: 7px 16px;
+            border-radius: 8px;
+            box-shadow: 0 0 16px rgba(255,210,63,0.7);
+            white-space: nowrap;
+        }
+        .rule-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 26px;
+            font-weight: 800;
+            color: #D8F3FF;
+            font-size: 0.95rem;
+        }
+
+        /* 排版：商品整排在上，鏡頭與收集袋並排在下 */
+        .stall-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+        .right-stalls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+            align-items: start;
+        }
+        @media (max-width: 900px) {
+            .right-stalls { grid-template-columns: 1fr; }
+        }
+
+        .stall-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(18, 44, 74, 0.97), rgba(13, 32, 56, 0.97));
+            border: 2px solid var(--border-ocean);
+            border-radius: 20px;
+            padding: 30px 26px 26px;
+            box-shadow: 0 0 0 1px rgba(77,227,255,0.15), 0 20px 44px rgba(0,0,0,0.5);
+        }
+
+        .awning {
+            position: absolute;
+            top: -15px;
+            left: 24px;
+            font-size: 0.74rem;
+            font-weight: 900;
+            letter-spacing: 0.18em;
+            color: #071426;
+            background: linear-gradient(90deg, #FF4DB8, #FF8AC2);
+            padding: 6px 16px;
+            border-radius: 999px;
+            box-shadow: 0 0 18px rgba(255, 77, 184, 0.65);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.28rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 14px rgba(77,227,255,0.65);
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed rgba(77, 227, 255, 0.4);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px 22px;
+            border: 2px solid var(--breeze-mint);
+            border-radius: 14px;
+            background: linear-gradient(90deg, #0E7C86, #1299B8);
+            color: #fff;
+            font-size: 1.08rem;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(61, 255, 194, 0.45), inset 0 0 18px rgba(61,255,194,0.25);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+        }
+        .btn:hover { transform: translateY(-2px); filter: brightness(1.15); box-shadow: 0 0 30px rgba(61,255,194,0.75), inset 0 0 22px rgba(61,255,194,0.35); }
+        .btn:active { transform: scale(0.98); }
+
+        #webcam-container { margin-top: 20px; text-align: center; }
+        #webcam-container canvas {
+            border-radius: 16px;
+            border: 3px solid var(--ocean-deep);
+            box-shadow: 0 0 28px rgba(77, 227, 255, 0.7);
+            max-width: 100%;
+            height: auto;
+        }
+
+        .prediction-row { margin-top: 12px; }
+        .prediction-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #D8F3FF;
+            margin-bottom: 5px;
+        }
+        .progress-bar-bg {
+            height: 13px;
+            background: #0A1E36;
+            border: 1.5px solid var(--border-ocean);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--breeze-mint), var(--ocean-deep), #FF4DB8);
+            box-shadow: 0 0 14px rgba(77,227,255,0.8);
+            transition: width 0.18s ease;
+        }
+
+        /* 商品四欄霓虹櫥窗 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+        @media (max-width: 900px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 540px) { .product-grid { grid-template-columns: 1fr; } }
+
+        .product-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(180deg, #173A5E, #10253F);
+            border: 2px solid var(--border-ocean);
+            border-radius: 18px;
+            padding: 28px 16px 20px;
+            cursor: pointer;
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--ocean-deep);
+            box-shadow: 0 0 26px rgba(77, 227, 255, 0.55);
+        }
+        .product-card:active { transform: scale(0.97); }
+
+        .stall-slot-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            color: #071426;
+            background: var(--coin-amber);
+            padding: 3px 11px;
+            border-radius: 999px;
+            box-shadow: 0 0 14px rgba(255,210,63,0.65);
+        }
+
+        .product-icon {
+            width: 132px;
+            height: 132px;
+            object-fit: contain;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 0 16px rgba(77, 227, 255, 0.45));
+        }
+
+        .cart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: rgba(23, 58, 94, 0.85);
+            border: 1.5px solid var(--border-ocean);
+            border-left: 6px solid var(--breeze-mint);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.93rem;
+            color: var(--ink-ocean);
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: 2px solid var(--ocean-deep);
+            background: #0A1E36;
+            color: var(--ocean-deep);
+            font-size: 1.05rem;
+            font-weight: 900;
+            cursor: pointer;
+            line-height: 1;
+            box-shadow: 0 0 12px rgba(77,227,255,0.4);
+            transition: background 0.14s ease, color 0.14s ease, transform 0.14s ease;
+        }
+        .qty-btn:hover { background: var(--ocean-deep); color: #071426; transform: scale(1.1); }
+
+        .blessing-box {
+            margin-top: 20px;
+            background: rgba(10, 30, 54, 0.9);
+            border: 2px dashed var(--border-ocean);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .blessing-box.unlocked {
+            border: 2px solid var(--coin-amber);
+            box-shadow: 0 0 26px rgba(255, 210, 63, 0.55);
+        }
+
+        .petal {
+            position: fixed;
+            top: -40px;
+            font-size: 26px;
+            pointer-events: none;
+            z-index: 999;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(340deg); opacity: 0.9; }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 12, 24, 0.82);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+        .modal-overlay.show { display: flex; }
+
+        .modal-window {
+            background: linear-gradient(180deg, #173A5E, #10253F);
+            border: 3px solid var(--coin-amber);
+            border-radius: 24px;
+            padding: 40px 34px 32px;
+            max-width: 430px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 44px rgba(255, 210, 63, 0.55), 0 30px 70px rgba(0,0,0,0.6);
+            animation: modal-neon 0.32s ease;
+        }
+        @keyframes modal-neon {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        footer {
+            max-width: 1180px;
+            margin: 32px auto 0;
+            padding: 18px 24px;
+            text-align: center;
+            color: var(--ink-muted);
+            font-size: 0.86rem;
+            line-height: 1.8;
+            white-space: pre-line;
+            border-top: 1.5px dashed rgba(77, 227, 255, 0.35);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="ocean-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.5 8 5 11.5 5 15C5 18.87 8.13 22 12 22C15.87 22 19 18.87 19 15C19 11.5 16.5 8 12 3Z" fill="#5FA8B8" stroke="#173E54" stroke-width="2"/>
+                <path d="M8.5 15.5C9.5 17 11 17.5 12.5 17.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>DRY BREEZE MARKET</span>
+        </div>
+        <h1>克潮靈：乾爽防霉魔法城堡</h1>
+        <p>啟動吸水防霉魔法陣！召喚乾爽精靈，把家裡的溼氣怪獸通通吸光光！</p>
+    </header>
+
+    <main class="market-board">
+        <!-- 市集任務規則橫條 -->
+        <section class="rule-banner" aria-label="市集任務規則">
+            <span class="rule-tag">🎲 乾爽市集任務板</span>
+            <div class="rule-steps">
+                <span>① 逛左側除濕攤位點選召喚</span>
+                <span>② 或開啟 AI 魔法鏡頭辨識</span>
+                <span>③ 滿 20 金幣解鎖精靈評語</span>
+            </div>
+        </section>
+
+        <!-- 桌遊／市集攤位雙區 -->
+        <div class="stall-grid">
+            <!-- 左側攤位：精靈展示櫃 -->
+            <section class="stall-card area-products">
+                <span class="stall- awning">STALL A · 除濕防霉攤位</span>
+                <div class="card-title">
+                    <i class="fa-solid fa-store" style="color: var(--ocean-mid);"></i>
+                    <span>精靈展示櫃 (點選召喚)</span>
+                </div>
+                <div class="product-grid" id="dynamic-product-grid"></div>
+            </section>
+
+            <!-- 右側攤位群：AI 魔法鏡頭＋乾爽收集袋 -->
+            <div class="right-stalls">
+                <section class="stall-card area-ai">
+                    <span class="stall- awning">STALL B · 魔法感應台</span>
+                    <div class="card-title">
+                        <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--ocean-mid);"></i>
+                        <span>召喚魔法陣 (AI 鏡頭)</span>
+                    </div>
+                    <button class="btn" onclick="startWebcam()">
+                        <i class="fa-solid fa-camera"></i> 啟動魔法水晶球
+                    </button>
+                    <div id="webcam-container" style="display: none;"></div>
+                    <div id="result-container"></div>
+                </section>
+
+                <section class="stall-card area-cart">
+                    <span class="stall- awning">STALL C · 金幣收集袋</span>
+                    <div class="card-title">
+                        <i class="fa-solid fa-cart-shopping" style="color: var(--ocean-mid);"></i>
+                        <span>我的乾爽收集袋</span>
+                    </div>
+                    <div class="cart-list" id="cart-items-wrapper"></div>
+                    <div style="font-size: 1.18rem; font-weight: 900; margin-bottom: 12px; text-align: right;">
+                        總計：<span id="magic-total" style="color: var(--coin-amber);">0 金幣</span>
+                    </div>
+
+                    <button class="btn" onclick="triggerCheckout()">
+                        <i class="fa-solid fa-sparkles"></i> 詠唱結帳咒語
+                    </button>
+
+                    <div class="blessing-box" id="blessing-section">
+                        <h5 id="blessing-title" style="font-size: 0.92rem; color: var(--ink-ocean);">🔒 滿 20 金幣解鎖精靈評語</h5>
+                        <div id="blessing-display" style="font-weight: 700; margin-top: 6px; color: var(--ocean-deep); font-size: 0.9rem;"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- 結帳彈窗 -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-window">
+            <i class="fa-solid fa-crown" style="font-size: 3.3rem; color: var(--coin-amber); margin-bottom: 10px;"></i>
+            <h2 style="color: var(--ocean-deep); font-size: 1.4rem;">防霉任務達成！</h2>
+            <p style="margin: 12px 0 18px 0; color: var(--ink-muted); font-size: 0.95rem;">
+                恭喜你成功召喚克潮靈防霉神器，讓衣櫃與房間保持乾爽安心無黴菌！
+            </p>
+            <button class="btn" onclick="closeModalWindow()">太棒了！</button>
+        </div>
+    </div>
+
+    <!-- 頁尾教學宣告 -->
+    <footer>
+        【教學示範聲明】
+本網站僅供資訊教學與功能模擬測試使用，非真實營運之網路商店。
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script>
+        const CONFIG_MODEL_URL = "https://teachablemachine.withgoogle.com/models/VTvRju9rw/";
+        const configProducts = [
+            {"name":"克潮靈櫥櫃用除濕劑-玫瑰香","price":3,"imgUrl":"https://cpaizo.github.io/farcent/photos/03%E9%99%A4%E6%BF%95%E9%98%B2%E9%9C%89/01%E5%85%8B%E6%BD%AE%E9%9D%88%E6%AB%A5%E6%AB%83%E7%94%A8%E9%99%A4%E6%BF%95%E5%8A%91-%E7%8E%AB%E7%91%B0%E9%A6%99.png"},
+            {"name":"克潮靈集水袋除濕盒-去霉味","price":2,"imgUrl":"https://cpaizo.github.io/farcent/photos/03%E9%99%A4%E6%BF%95%E9%98%B2%E9%9C%89/02%E5%85%8B%E6%BD%AE%E9%9D%88%E9%9B%86%E6%B0%B4%E8%A2%8B%E9%99%A4%E6%BF%95%E7%9B%92-%E5%8E%BB%E9%9C%89%E5%91%B3.png"},
+            {"name":"克潮靈吊掛式除濕袋-晨露香氛","price":1,"imgUrl":"https://cpaizo.github.io/farcent/photos/03%E9%99%A4%E6%BF%95%E9%98%B2%E9%9C%89/03%E5%85%8B%E6%BD%AE%E9%9D%88%E5%90%8A%E6%8E%9B%E5%BC%8F%E9%99%A4%E6%BF%95%E8%A2%8B-%E6%99%A8%E9%9C%B2%E9%A6%99%E6%B0%9B.png"},
+            {"name":"克潮靈環保除濕桶-無香","price":1,"imgUrl":"https://cpaizo.github.io/farcent/photos/03%E9%99%A4%E6%BF%95%E9%98%B2%E9%9C%89/04%E5%85%8B%E6%BD%AE%E9%9D%88%E7%92%B0%E4%BF%9D%E9%99%A4%E6%BF%95%E6%A1%B6-%E7%84%A1%E9%A6%99.png"}
+        ];
+        const blessingWords = [
+            "💧 哇！溼氣通通被吸走了，房間變得好乾爽！",
+            "✨ 黴菌怪獸被防霉魔法嚇得不敢靠近了！",
+            "☀️ 滿屋爽朗，連乾爽精靈都開心得露營開派對了！"
+        ];
+        const CONFIG_CART_EMPTY_MSG = "收集袋空空如也，快來挑選吸水防霉寶物吧...";
+        const CONFIG_EFFECT_ICON = "🪙";
+        const CONFIG_CHECKOUT_TITLE = "防霉任務達成！";
+
+        const itemDatabase = {};
+        const myCart = {};
+        const gridWrapper = document.getElementById('dynamic-product-grid');
+
+        configProducts.forEach((prod, idx) => {
+            itemDatabase[prod.name] = { price: prod.price, imgUrl: prod.imgUrl };
+            myCart[prod.name] = 0;
+            const div = document.createElement('div');
+            div.className = 'product-card';
+            div.onclick = () => addProductLogic(prod.name);
+            div.innerHTML = `
+                <span class="stall-slot-tag">攤位 0${idx + 1}</span>
+                <img src="${prod.imgUrl}" alt="${prod.name}" class="product-icon">
+                <div style="font-weight: 800; font-size: 0.92rem; color: var(--ink-ocean);">${prod.name}</div>
+                <div style="color: var(--coin-amber); font-weight: 900; margin-top: 6px; background: var(--aqua-light); padding: 2px 10px; border-radius: 999px; font-size: 0.88rem;">${prod.price} 金幣</div>
+            `;
+            gridWrapper.appendChild(div);
+        });
+
+        let model, webcam, labelContainer, maxPredictions;
+        let isCamStarted = false;
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        function makeBeepSound() {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.frequency.value = 1000;
+            gain.gain.value = 0.1;
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            osc.start();
+            osc.stop(audioContext.currentTime + 0.1);
+        }
+
+        function speakMagicWord(msg) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const speech = new SpeechSynthesisUtterance(msg);
+                speech.lang = 'zh-TW';
+                window.speechSynthesis.speak(speech);
+            }
+        }
+
+        let lastItem = "", lastTime = 0;
+        function addProductLogic(name) {
+            if (myCart[name] === undefined) return;
+            if (myCart[name] === 0) speakMagicWord("放入" + name);
+            else makeBeepSound();
+            myCart[name]++;
+            renderCart();
+        }
+
+        async function startWebcam() {
+            if (isCamStarted) return;
+            document.getElementById('webcam-container').style.display = 'block';
+            model = await tmImage.load(CONFIG_MODEL_URL + "model.json", CONFIG_MODEL_URL + "metadata.json");
+            maxPredictions = model.getTotalClasses();
+            webcam = new tmImage.Webcam(180, 180, true);
+            await webcam.setup();
+            await webcam.play();
+            window.requestAnimationFrame(webcamLoop);
+            document.getElementById("webcam-container").appendChild(webcam.canvas);
+            labelContainer = document.getElementById("result-container");
+            labelContainer.innerHTML = "";
+            for (let i = 0; i < maxPredictions; i++) {
+                const row = document.createElement("div");
+                row.className = "prediction-row";
+                row.innerHTML = `<div class="prediction-label"><span class="item-name">..</span><span class="item-score">0%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill"></div></div>`;
+                labelContainer.appendChild(row);
+            }
+            isCamStarted = true;
+        }
+
+        async function webcamLoop() {
+            webcam.update();
+            const predictions = await model.predict(webcam.canvas);
+            const now = Date.now();
+            for (let i = 0; i < maxPredictions; i++) {
+                const name = predictions[i].className.trim();
+                const score = predictions[i].probability;
+                if (labelContainer.childNodes[i]) {
+                    labelContainer.childNodes[i].querySelector('.item-name').innerText = name;
+                    labelContainer.childNodes[i].querySelector('.item-score').innerText = (score * 100).toFixed(0) + "%";
+                    labelContainer.childNodes[i].querySelector('.progress-bar-fill').style.width = (score * 100) + "%";
+                }
+                if (score > 0.90 && itemDatabase[name] && (name !== lastItem || now - lastTime > 4000)) {
+                    lastItem = name;
+                    lastTime = now;
+                    addProductLogic(name);
+                }
+            }
+            window.requestAnimationFrame(webcamLoop);
+        }
+
+        function renderCart() {
+            const wrapper = document.getElementById('cart-items-wrapper');
+            wrapper.innerHTML = "";
+            let sum = 0, count = 0;
+
+            for (let name in myCart) {
+                let qty = myCart[name];
+                if (qty > 0) {
+                    count++;
+                    let price = itemDatabase[name].price;
+                    sum += price * qty;
+                    const item = document.createElement('div');
+                    item.className = 'cart-item';
+                    item.innerHTML = `
+                        <div><strong>${name}</strong> <span style="font-size:0.82rem; opacity:0.8;">(${price}金幣)</span></div>
+                        <div style="display:flex; align-items:center; gap:4px;">
+                            <button class="qty-btn" onclick="modQty('${name}', -1)">-</button>
+                            <span style="margin: 0 4px; font-weight:bold;">${qty}</span>
+                            <button class="qty-btn" onclick="modQty('${name}', 1)">+</button>
+                        </div>
+                    `;
+                    wrapper.appendChild(item);
+                }
+            }
+            if (count === 0) {
+                wrapper.innerHTML = `<p style="text-align:center; color:#6C8EA2; padding:18px; font-size:0.88rem;">${CONFIG_CART_EMPTY_MSG}</p>`;
+            }
+            document.getElementById('magic-total').innerText = sum + " 金幣";
+
+            const bBox = document.getElementById('blessing-section');
+            if (bBox) {
+                if (sum >= 20) {
+                    bBox.classList.add('unlocked');
+                    document.getElementById('blessing-title').innerText = "✨ 已獲得精靈評語";
+                    document.getElementById('blessing-display').innerText = blessingWords[Math.floor(Math.random() * blessingWords.length)];
+                } else {
+                    bBox.classList.remove('unlocked');
+                    document.getElementById('blessing-title').innerText = "🔒 滿 20 金幣解鎖精靈評語";
+                    document.getElementById('blessing-display').innerText = "";
+                }
+            }
+        }
+
+        function modQty(name, amt) {
+            myCart[name] += amt;
+            if (myCart[name] < 0) myCart[name] = 0;
+            renderCart();
+        }
+
+        function createEffectRain() {
+            for (let i = 0; i < 35; i++) {
+                const item = document.createElement('div');
+                item.className = 'petal';
+                item.innerText = CONFIG_EFFECT_ICON;
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(item);
+                setTimeout(() => item.remove(), 4000);
+            }
+        }
+
+        function triggerCheckout() {
+            let total = parseInt(document.getElementById('magic-total').innerText);
+            if (total === 0) return alert("收集袋還是空的喔！");
+            speakMagicWord(CONFIG_CHECKOUT_TITLE);
+            document.getElementById('success-modal').classList.add('show');
+            createEffectRain();
+        }
+
+        function closeModalWindow() {
+            document.getElementById('success-modal').classList.remove('show');
+            for (let k in myCart) myCart[k] = 0;
+            renderCart();
+        }
+        renderCart();
+    </script>
+</body>
+</html>

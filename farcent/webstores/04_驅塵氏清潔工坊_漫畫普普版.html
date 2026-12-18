@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧹 AI 智能魔法清潔工坊｜無印和風便當盒</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --muji-bg: #FFF8E7;
+            --muji-surface: #FFFFFF;
+            --muji-tint: #FFF3B0;
+            --muji-border: #1A1A1A;
+            --muji-ink: #1A1A1A;
+            --muji-muted: #555555;
+            --muji-wood: #E63946;
+            --muji-wood-dark: #C1121F;
+            --muji-sage: #2A9D8F;
+            --header-muji: #FFD23F;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        /* 美式漫畫普普風：奶油底 + 半調圓點 */
+        body {
+            background-color: var(--muji-bg);
+            background-image:
+                radial-gradient(rgba(230, 57, 70, 0.16) 3px, transparent 3.5px),
+                radial-gradient(rgba(42, 157, 143, 0.16) 3px, transparent 3.5px);
+            background-size: 34px 34px, 34px 34px;
+            background-position: 0 0, 17px 17px;
+            color: var(--muji-ink);
+            padding-bottom: 30px;
+            min-height: 100vh;
+        }
+
+        /* 黃色漫畫刊頭 */
+        header {
+            background-color: var(--header-muji);
+            background-image: radial-gradient(rgba(26,26,26,0.14) 2.6px, transparent 3px);
+            background-size: 26px 26px;
+            padding: 44px 20px 38px;
+            text-align: center;
+            border-bottom: 5px solid #1A1A1A;
+        }
+
+        .muji-kicker {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 900;
+            letter-spacing: 0.26em;
+            color: #fff;
+            background: #E63946;
+            border: 3px solid #1A1A1A;
+            padding: 7px 20px;
+            border-radius: 999px;
+            transform: rotate(-2deg);
+            box-shadow: 4px 4px 0 #1A1A1A;
+            margin-bottom: 18px;
+        }
+
+        header h1 {
+            font-size: clamp(1.9rem, 5vw, 3.1rem);
+            font-weight: 900;
+            letter-spacing: 0.03em;
+            color: #1A1A1A;
+            text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(230,57,70,0.75);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        header p {
+            display: inline-block;
+            background: #fff;
+            border: 3px solid #1A1A1A;
+            border-radius: 999px;
+            padding: 10px 26px;
+            font-weight: 800;
+            font-size: 1rem;
+            box-shadow: 4px 4px 0 #1A1A1A;
+        }
+
+        /* 排版：商品整排在上，下面三欄並排 */
+        .bento-container {
+            max-width: 1180px;
+            margin: 34px auto 0;
+            padding: 0 18px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+        .bento-products { grid-column: span 12; order: 1; }
+        .bento-ai { grid-column: span 4; order: 2; }
+        .bento-cart { grid-column: span 4; order: 3; }
+        .bento-checkout { grid-column: span 4; order: 4; }
+
+        @media (max-width: 920px) {
+            .bento-ai, .bento-products, .bento-cart, .bento-checkout {
+                grid-column: span 12;
+            }
+        }
+
+        .card {
+            border: 3.5px solid #1A1A1A;
+            border-radius: 22px;
+            padding: 26px;
+            box-shadow: 8px 8px 0 #1A1A1A;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 12px 12px 0 #1A1A1A;
+        }
+        .bento-products { background: #FFF3B0; }
+        .bento-ai { background: #DFF3FF; }
+        .bento-cart { background: #FFE0E6; }
+        .bento-checkout { background: #D9F2E3; }
+
+        .card-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+            border-bottom: 3px dashed rgba(26,26,26,0.55);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 1.26rem;
+            font-weight: 900;
+        }
+
+        .bento-tag {
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 0.16em;
+            color: #fff;
+            background: #1A1A1A;
+            padding: 6px 14px;
+            border-radius: 999px;
+            transform: rotate(2deg);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px 22px;
+            border: 3.5px solid #1A1A1A;
+            border-radius: 999px;
+            background: #E63946;
+            color: #fff;
+            font-size: 1.08rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            box-shadow: 5px 5px 0 #1A1A1A;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+        }
+        .btn:hover { background: #F2542D; transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #1A1A1A; }
+        .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #1A1A1A; }
+
+        #webcam-container { margin-top: 20px; text-align: center; }
+        #webcam-container canvas {
+            border-radius: 18px;
+            border: 4px solid #1A1A1A;
+            box-shadow: 6px 6px 0 #1A1A1A;
+            max-width: 100%;
+            height: auto;
+            background: #fff;
+        }
+        #result-container { margin-top: 6px; }
+
+        .prediction-row { margin-top: 12px; }
+        .prediction-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        .progress-bar-bg {
+            height: 15px;
+            background: #fff;
+            border: 2.5px solid #1A1A1A;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: repeating-linear-gradient(45deg, #2A9D8F 0 12px, #57CC99 12px 24px);
+            transition: width 0.18s ease;
+        }
+
+        /* 商品四欄漫畫卡 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+        @media (max-width: 900px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 560px) { .product-grid { grid-template-columns: 1fr; } }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: #fff;
+            border: 3.5px solid #1A1A1A;
+            border-radius: 20px;
+            padding: 22px 16px 18px;
+            cursor: pointer;
+            box-shadow: 6px 6px 0 #1A1A1A;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .product-card:nth-child(odd) { transform: rotate(-0.7deg); }
+        .product-card:nth-child(even) { transform: rotate(0.7deg); }
+        .product-card:hover {
+            transform: translate(-3px, -5px) rotate(0deg);
+            box-shadow: 10px 11px 0 #E63946;
+        }
+        .product-card:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #1A1A1A; }
+
+        .product-icon {
+            width: 136px;
+            height: 136px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #FFE8A3 0%, #FFF6DE 70%);
+            border: 3px solid #1A1A1A;
+            border-radius: 50%;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+        .product-icon img {
+            width: 108px;
+            height: 108px;
+            object-fit: contain;
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .product-name {
+            font-weight: 900;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .product-price {
+            font-weight: 900;
+            color: #fff;
+            background: #2A9D8F;
+            border: 2.5px solid #1A1A1A;
+            padding: 4px 16px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            box-shadow: 3px 3px 0 #1A1A1A;
+        }
+
+        .cart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border: 3px solid #1A1A1A;
+            border-radius: 16px;
+            padding: 13px 16px;
+            box-shadow: 4px 4px 0 #1A1A1A;
+        }
+        .cart-item-name { font-weight: 900; font-size: 0.94rem; line-height: 1.45; }
+        .cart-item-details { font-size: 0.82rem; color: var(--muji-muted); margin-top: 2px; font-weight: 700; }
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 3px solid #1A1A1A;
+            background: #FFD23F;
+            color: #1A1A1A;
+            font-size: 1.05rem;
+            font-weight: 900;
+            cursor: pointer;
+            line-height: 1;
+            box-shadow: 2.5px 2.5px 0 #1A1A1A;
+            transition: transform 0.13s ease, background 0.13s ease;
+        }
+        .qty-btn:hover { background: #E63946; color: #fff; transform: scale(1.12) rotate(-6deg); }
+
+        .price-summary {
+            background: #fff;
+            border: 3px solid #1A1A1A;
+            border-radius: 16px;
+            padding: 16px 18px;
+            box-shadow: 4px 4px 0 #1A1A1A;
+        }
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.12rem;
+            font-weight: 900;
+        }
+
+        .blessing-box {
+            margin-top: 20px;
+            background: #fff;
+            border: 3.5px dashed #1A1A1A;
+            border-radius: 18px;
+            padding: 20px 18px;
+            text-align: center;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .blessing-box.unlocked {
+            background: #FFF3B0;
+            border-style: solid;
+            box-shadow: 6px 6px 0 #1A1A1A;
+            transform: rotate(-0.6deg);
+        }
+        .blessing-icon {
+            font-size: 2rem;
+            color: #B8B2A7;
+            margin: 12px 0 6px;
+        }
+        .blessing-box.unlocked .blessing-icon {
+            color: #E63946;
+            animation: pulseBeat 0.9s ease infinite alternate;
+        }
+        @keyframes pulseBeat {
+            from { transform: scale(1) rotate(-5deg); }
+            to { transform: scale(1.22) rotate(5deg); }
+        }
+        #blessing-title { font-size: 1rem; font-weight: 900; }
+        #blessing-display {
+            font-weight: 800;
+            margin-top: 8px;
+            color: var(--muji-wood-dark);
+            line-height: 1.7;
+        }
+
+        .petal {
+            position: fixed;
+            top: -40px;
+            font-size: 26px;
+            pointer-events: none;
+            z-index: 999;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(340deg); opacity: 0.9; }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 26, 26, 0.66);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+        .modal-overlay.show { display: flex; }
+
+        .modal-window {
+            background: #FFD23F;
+            background-image: radial-gradient(rgba(26,26,26,0.12) 2.4px, transparent 2.8px);
+            background-size: 24px 24px;
+            border: 4px solid #1A1A1A;
+            border-radius: 26px;
+            padding: 40px 34px 32px;
+            max-width: 430px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 10px 10px 0 #1A1A1A;
+            animation: modal-pop 0.3s ease;
+        }
+        @keyframes modal-pop {
+            from { transform: scale(0.8) rotate(-3deg); opacity: 0; }
+            to { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .modal-window i {
+            font-size: 3.4rem;
+            color: #E63946;
+            text-shadow: 3px 3px 0 #fff;
+            margin-bottom: 12px;
+        }
+        .modal-window h2 {
+            font-size: 1.55rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+        .modal-window p {
+            color: #333;
+            font-weight: 700;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .footer-disclaimer {
+            max-width: 1180px;
+            margin: 36px auto 0;
+            text-align: center;
+            padding: 20px 18px 10px;
+            color: var(--muji-muted);
+            font-size: 0.86rem;
+            line-height: 1.8;
+            border-top: 3px dashed rgba(26,26,26,0.4);
+        }
+        .footer-disclaimer p { margin: 2px 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="muji-kicker">MUJI STYLE · BENTO WORKBENCH</div>
+        <h1 id="dynamic-store-name">片刻載入中...</h1>
+        <p id="dynamic-promo-text">片刻載入中...</p>
+    </header>
+
+    <main class="bento-container">
+        <!-- 模組 1：AI 鏡頭辨識 -->
+        <section class="card bento-ai">
+            <div class="card-header-row">
+                <div class="card-title">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--muji-wood);"></i>
+                    <span>召喚魔法陣 (AI 鏡頭)</span>
+                </div>
+                <span class="bento-tag">AI CAM</span>
+            </div>
+            <button class="btn" onclick="startWebcam()">
+                <i class="fa-solid fa-camera-retro"></i> 啟動魔法水晶球 (開啟相機)
+            </button>
+            <div id="webcam-container" style="display: none;"></div>
+            <div id="result-container"></div>
+        </section>
+
+        <!-- 模組 2：精靈展示櫃 -->
+        <section class="card bento-products">
+            <div class="card-header-row">
+                <div class="card-title">
+                    <i class="fa-solid fa-broom" style="color: var(--muji-wood);"></i>
+                    <span>手動點選召喚 (精靈展示櫃)</span>
+                </div>
+                <span class="bento-tag">4 ITEMS</span>
+            </div>
+            <div class="product-grid" id="dynamic-product-grid"></div>
+        </section>
+
+        <!-- 模組 3：清潔百寶袋 -->
+        <section class="card bento-cart">
+            <div class="card-header-row">
+                <div class="card-title">
+                    <i class="fa-solid fa-cart-shopping" style="color: var(--muji-wood);"></i>
+                    <span>我的清潔百寶袋 (購物車)</span>
+                </div>
+                <span class="bento-tag">BAG</span>
+            </div>
+            <div class="cart-list" id="cart-items-wrapper"></div>
+        </section>
+
+        <!-- 模組 4：魔法結帳櫃檯與精靈評語 -->
+        <section class="card bento-checkout">
+            <div class="card-header-row">
+                <div class="card-title">
+                    <i class="fa-solid fa-coins" style="color: var(--muji-wood);"></i>
+                    <span>魔法結帳櫃檯</span>
+                </div>
+                <span class="bento-tag">CHECKOUT</span>
+            </div>
+            <div class="price-summary">
+                <div class="total-line">
+                    <span>得力助手結算價：</span>
+                    <span id="magic-total" style="color: var(--muji-wood-dark);">0 金幣</span>
+                </div>
+            </div>
+            <button class="btn" style="margin-top: 14px;" onclick="triggerCheckout()">
+                <i class="fa-solid fa-sparkles"></i> 詠唱結帳咒語
+            </button>
+            <div class="blessing-box" id="blessing-section">
+                <h3 id="blessing-title">🔒 滿額隱藏魔法：清掃小精靈的評語</h3>
+                <p id="blessing-subtitle" style="font-size: 0.84rem; color: var(--muji-muted); margin-top: 4px;">
+                    當結算價達到 <span style="color: var(--muji-wood-dark); font-weight: 800;">20 金幣</span> 時即會召喚精靈！
+                </p>
+                <div class="blessing-icon" id="blessing-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div id="blessing-display"></div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-window">
+            <i class="fa-solid fa-sparkles"></i>
+            <h2 id="modal-title">清掃任務達成！</h2>
+            <p id="modal-body-text">恭喜你成功召喚驅塵神器，家裡變得閃亮晶晶！</p>
+            <button class="btn" onclick="closeModalWindow()">太棒了！</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script>
+        const CONFIG_STORE_NAME = "花仙子 × 驅塵氏：閃亮城堡的魔法清潔工坊";
+        const CONFIG_PROMO_TEXT = "揮動驅塵魔法棒！召喚森林精靈，把家裡的灰塵怪獸通通變不見！";
+        const CONFIG_MODEL_URL = "https://teachablemachine.withgoogle.com/models/CfAjkqqbw/";
+        const configProducts = [
+            {
+                "name": "驅塵氏黏塵滾輪",
+                "price": 3,
+                "imgUrl": "https://www.farcent.com.tw/files/products/Product%20Pictures/W0/P-WW8602XXF.png"
+            },
+            {
+                "name": "驅塵氏抗菌濕拖巾-木質麝香",
+                "price": 1,
+                "imgUrl": "https://www.farcent.com.tw/files/products/Product%20Pictures/W0/P-WW7068WXF.png"
+            },
+            {
+                "name": "驅塵氏雙軌密封夾鏈袋(中)",
+                "price": 1,
+                "imgUrl": "https://www.farcent.com.tw/files/products/Product%20Pictures/W0/P-WW7782XXF.png"
+            },
+            {
+                "name": "驅塵氏靜電除塵紙(無香)",
+                "price": 1,
+                "imgUrl": "https://cpaizo.github.io/farcent/photos/04%E5%B1%85%E5%AE%B6%E6%89%93%E6%8E%83%E5%B7%A5%E5%85%B7/04%E9%A9%85%E5%A1%B5%E6%B0%8F%E9%9D%9C%E9%9B%BB%E9%99%A4%E5%A1%B5%E7%B4%99(%E7%84%A1%E9%A6%99).png"
+            }
+        ];
+
+        const TEXT_EMPTY_CART = "百寶袋空空如也，快用鏡頭召喚驅塵神器，把灰塵變不見！";
+        const TEXT_CHECKOUT_EMPTY_ALERT = "百寶袋裡面還沒有東西可以結帳喔！";
+        const TEXT_CHECKOUT_EMPTY_SPEECH = "清潔百寶袋還是空的唷，快去挑選清掃助手吧！";
+        const TEXT_CHECKOUT_SUCCESS_SPEECH = "鋪好亮晶晶魔法！清掃挑戰成功！";
+        const blessingWords = [
+            "🧹 哇！地板乾淨到可以當鏡子照了呢！",
+            "✨ 灰塵怪獸看到你的驅塵神器，都嚇得拔腿就跑囉！",
+            "🌿 家裡亮晶晶，心情也會跟著變得超級好！",
+            "💎 一塵不染的空間，就是最棒的魔法治癒！",
+            "🌟 乾淨的家會引來幸運精靈，祝你今天好運連連！"
+        ];
+
+        document.getElementById('dynamic-store-name').innerText = CONFIG_STORE_NAME;
+        document.getElementById('dynamic-promo-text').innerText = CONFIG_PROMO_TEXT;
+        document.getElementById('cart-items-wrapper').innerHTML = `<p style="color: #7A756E; text-align: center; padding: 24px 12px; font-size: 0.9rem;">${TEXT_EMPTY_CART}</p>`;
+
+        const itemDatabase = {};
+        const myCart = {};
+        const gridWrapper = document.getElementById('dynamic-product-grid');
+        gridWrapper.innerHTML = "";
+
+        configProducts.forEach((prod, index) => {
+            itemDatabase[prod.name] = { price: prod.price };
+            myCart[prod.name] = 0;
+            const cardDiv = document.createElement('div');
+            cardDiv.className = 'product-card';
+            cardDiv.onclick = function() { addProductManually(prod.name); };
+            cardDiv.innerHTML = `
+                <div class="product-icon">
+                    <img src="${prod.imgUrl}" alt="${prod.name}">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">${index + 1}. ${prod.name}</div>
+                    <span class="product-price">${prod.price} 金幣</span>
+                </div>
+            `;
+            gridWrapper.appendChild(cardDiv);
+        });
+
+        let model, webcam, labelContainer, maxPredictions;
+        let isCamStarted = false;
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        function makeBeepSound() {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1000, audioContext.currentTime);
+            gain.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            osc.start();
+            osc.stop(audioContext.currentTime + 0.1);
+        }
+
+        function makeMagicSound(frequency, duration) {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = frequency;
+            gain.gain.setValueAtTime(0.08, audioContext.currentTime);
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            osc.start();
+            osc.stop(audioContext.currentTime + duration);
+        }
+
+        function speakMagicWord(message) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const speech = new SpeechSynthesisUtterance(message);
+                speech.lang = 'zh-TW';
+                speech.rate = 1.1;
+                window.speechSynthesis.speak(speech);
+            }
+        }
+
+        let lastScannedItem = "", lastScannedTime = 0;
+        function addProductLogic(name) {
+            if (myCart[name] === undefined) return;
+            if (myCart[name] === 0) {
+                myCart[name] = 1;
+                speakMagicWord("發現" + name + "，已放入清潔百寶袋");
+            } else {
+                myCart[name]++;
+                makeBeepSound();
+            }
+            renderCart();
+        }
+
+        function addProductManually(name) { addProductLogic(name); }
+
+        async function startWebcam() {
+            if (isCamStarted) return;
+            const jsonURL = CONFIG_MODEL_URL + "model.json";
+            const metaURL = CONFIG_MODEL_URL + "metadata.json";
+            try {
+                document.getElementById('webcam-container').style.display = 'block';
+                model = await tmImage.load(jsonURL, metaURL);
+                maxPredictions = model.getTotalClasses();
+                webcam = new tmImage.Webcam(180, 180, true);
+                await webcam.setup();
+                await webcam.play();
+                window.requestAnimationFrame(webcamTrackingLoop);
+                document.getElementById("webcam-container").appendChild(webcam.canvas);
+                labelContainer = document.getElementById("result-container");
+                labelContainer.innerHTML = "";
+                for (let i = 0; i < maxPredictions; i++) {
+                    const row = document.createElement("div");
+                    row.className = "prediction-row";
+                    row.innerHTML = `
+                        <div class="prediction-label">
+                            <span class="item-name">載入中...</span>
+                            <span class="item-score">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill"></div>
+                        </div>
+                    `;
+                    labelContainer.appendChild(row);
+                }
+                isCamStarted = true;
+                speakMagicWord("AI 辨識精靈鏡頭已順利開啟！");
+            } catch (err) {
+                console.error(err);
+                alert("開啟鏡頭失敗！請檢查權限與模型網址是否填寫正確。");
+            }
+        }
+
+        async function webcamTrackingLoop() {
+            webcam.update();
+            await runAiPrediction();
+            window.requestAnimationFrame(webcamTrackingLoop);
+        }
+
+        async function runAiPrediction() {
+            const predictionResult = await model.predict(webcam.canvas);
+            const currentTime = Date.now();
+            for (let i = 0; i < maxPredictions; i++) {
+                const className = predictionResult[i].className.trim();
+                const scoreValue = predictionResult[i].probability;
+                const UI_rows = labelContainer.childNodes;
+                if (UI_rows[i]) {
+                    UI_rows[i].querySelector('.item-name').innerText = className;
+                    UI_rows[i].querySelector('.item-score').innerText = (scoreValue * 100).toFixed(0) + "%";
+                    UI_rows[i].querySelector('.progress-bar-fill').style.width = (scoreValue * 100) + "%";
+                }
+                if (scoreValue > 0.90 && itemDatabase[className] !== undefined) {
+                    if (className !== lastScannedItem || (currentTime - lastScannedTime) > 5000) {
+                        lastScannedItem = className;
+                        lastScannedTime = currentTime;
+                        addProductLogic(className);
+                    }
+                }
+            }
+        }
+
+        function createFlowerRain() {
+            const flowers = ['✨', '🧹', '💎', '🌟', '🧼', '🔮', '🍃'];
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    petal.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+                    petal.style.left = Math.random() * 100 + 'vw';
+                    petal.style.fontSize = Math.random() * 15 + 15 + 'px';
+                    petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+                    document.body.appendChild(petal);
+                    setTimeout(() => { petal.remove(); }, 5000);
+                }, i * 100);
+            }
+        }
+
+        function renderCart() {
+            const wrapper = document.getElementById('cart-items-wrapper');
+            wrapper.innerHTML = "";
+            let sumRaw = 0, totalItemsCount = 0;
+
+            for (let name in myCart) {
+                let quantity = myCart[name];
+                if (quantity > 0) {
+                    totalItemsCount++;
+                    let pricePerUnit = itemDatabase[name].price;
+                    let lineTotalRaw = pricePerUnit * quantity;
+                    sumRaw += lineTotalRaw;
+
+                    const rowHtml = document.createElement('div');
+                    rowHtml.className = 'cart-item';
+                    rowHtml.innerHTML = `
+                        <div>
+                            <div class="cart-item-name">${name}</div>
+                            <div class="cart-item-details">${pricePerUnit} 金幣/件</div>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button class="qty-btn" onclick="modifyQty('${name}', -1)">-</button>
+                            <span style="font-weight:bold; min-width:15px; text-align:center;">${quantity}</span>
+                            <button class="qty-btn" onclick="modifyQty('${name}', 1)">+</button>
+                            <span style="font-weight:bold; min-width:50px; text-align:right;">${lineTotalRaw}金幣</span>
+                        </div>
+                    `;
+                    wrapper.appendChild(rowHtml);
+                }
+            }
+            if (totalItemsCount === 0) {
+                wrapper.innerHTML = `<p style="color: #7A756E; text-align: center; padding: 24px 12px; font-size: 0.9rem;">${TEXT_EMPTY_CART}</p>`;
+            }
+
+            let sumFinal = sumRaw;
+            document.getElementById('magic-total').innerText = sumFinal + " 金幣";
+
+            const blessingBox = document.getElementById('blessing-section');
+            const blessingDisplay = document.getElementById('blessing-display');
+            if (sumFinal >= 20) {
+                if (!blessingBox.classList.contains('unlocked')) {
+                    blessingBox.classList.add('unlocked');
+                    document.getElementById('blessing-title').innerText = "✨ 已召喚家事精靈！獲得清掃評語";
+                    blessingDisplay.innerText = blessingWords[Math.floor(Math.random() * blessingWords.length)];
+                    speakMagicWord("成功召喚家事精靈，送你一段清掃評語！");
+                }
+            } else {
+                blessingBox.classList.remove('unlocked');
+                document.getElementById('blessing-title').innerText = "🔒 滿額隱藏魔法：清掃小精靈的評語";
+                blessingDisplay.innerText = "";
+            }
+        }
+
+        function modifyQty(name, amount) {
+            if (myCart[name] === undefined) return;
+            myCart[name] += amount;
+            if (myCart[name] < 0) myCart[name] = 0;
+            if (amount > 0) makeBeepSound();
+            renderCart();
+        }
+
+        function triggerCheckout() {
+            let totalCost = parseInt(document.getElementById('magic-total').innerText);
+            if (totalCost === 0) {
+                speakMagicWord(TEXT_CHECKOUT_EMPTY_SPEECH);
+                alert(TEXT_CHECKOUT_EMPTY_ALERT);
+                return;
+            }
+            makeMagicSound(523.25, 0.15);
+            setTimeout(() => makeMagicSound(659.25, 0.15), 150);
+            setTimeout(() => makeMagicSound(783.99, 0.3), 300);
+            speakMagicWord(TEXT_CHECKOUT_SUCCESS_SPEECH);
+            document.getElementById('success-modal').classList.add('show');
+            createFlowerRain();
+        }
+
+        function closeModalWindow() {
+            document.getElementById('success-modal').classList.remove('show');
+            for (let name in myCart) myCart[name] = 0;
+            renderCart();
+        }
+    </script>
+    <footer class="footer-disclaimer">
+        <p>【教學示範聲明】</p>
+        <p>本網站僅供資訊教學與功能模擬測試使用，非真實營運之網路商店。</p>
+    </footer>
+</body>
+</html>
