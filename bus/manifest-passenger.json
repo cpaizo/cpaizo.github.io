@@ -1,0 +1,20 @@
+{
+  "name": "聽見公車 乘客",
+  "short_name": "聽見公車",
+  "start_url": "000路公車-視障乘客頁.html",
+  "display": "standalone",
+  "background_color": "#fff8e6",
+  "theme_color": "#1565c0",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

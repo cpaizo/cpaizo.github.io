@@ -10,7 +10,9 @@ h1{font-size:30px;margin:8px}
 #reserveBtn:disabled{opacity:.4}
 #big{font-size:64px;font-weight:bold;color:#d32f2f;min-height:90px;margin:16px}
 footer{margin-top:20px;font-size:13px;color:#777}
-</style></head><body>
+</style><link rel="manifest" href="manifest-passenger.json">
+<meta name="theme-color" content="#1565c0">
+</head><body>
 <h1>🚌 聽見公車</h1>
 <div id="status" role="status" aria-live="polite">正在連線…</div>
 <button id="reserveBtn" aria-label="預約第 6 站的 000 路公車">預約 000 路公車<br>第 6 站上車</button>
@@ -19,7 +21,7 @@ footer{margin-top:20px;font-size:13px;color:#777}
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <script>
 const TOPIC='hearbus000/cpaizo';
-const TARGET=6;
+let TARGET=6;
 let reserved=false,lastStation=1,reminded=false;
 const status=document.getElementById('status'),big=document.getElementById('big');
 function speak(text){
@@ -30,7 +32,7 @@ function speak(text){
 const client=mqtt.connect('wss://broker.emqx.io:8084/mqtt');
 client.on('connect',()=>{
   client.subscribe(TOPIC+'/station');
-  status.textContent='已連線，請按下方按鈕預約公車';
+  status.textContent='已連線，左右滑換站，點一下螢幕預約';speak('歡迎使用聽見公車，左右滑換站，點一下螢幕預約第 '+TARGET+' 站');
 });
 client.on('message',(topic,payload)=>{
   const station=parseInt(payload.toString());
@@ -51,10 +53,27 @@ client.on('message',(topic,payload)=>{
     speak('公車目前在第 '+station+' 站');
   }
 });
+function updateBtn(){const b=document.getElementById('reserveBtn');b.innerHTML='預約 000 路公車<br>第 '+TARGET+' 站上車';b.setAttribute('aria-label','預約第 '+TARGET+' 站的 000 路公車');}
+let touchX=null;
+document.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(reserved||touchX===null)return;
+  const dx=e.changedTouches[0].clientX-touchX;touchX=null;
+  if(Math.abs(dx)>50){
+    TARGET+=dx<0?1:-1;
+    if(TARGET>6)TARGET=1;if(TARGET<1)TARGET=6;
+    updateBtn();speak('第 '+TARGET+' 站，點一下螢幕預約');
+  }
+},{passive:true});
+document.addEventListener('click',e=>{
+  if(reserved)return;
+  if(e.target.id!=='reserveBtn')document.getElementById('reserveBtn').click();
+});
 document.getElementById('reserveBtn').onclick=()=>{
   reserved=true;reminded=false;big.textContent='';
   client.publish(TOPIC+'/reserve',String(TARGET));
   document.getElementById('reserveBtn').disabled=true;
-  speak('已預約第 6 站，公車目前在第 '+lastStation+' 站，請耐心等候');
+  speak('已預約第 '+TARGET+' 站，公車目前在第 '+lastStation+' 站，請耐心等候');
 };
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</body></html>

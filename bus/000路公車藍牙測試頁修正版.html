@@ -31,6 +31,8 @@
   #rcStop { background:#e53935; }
   .note { max-width: 520px; margin: 0 auto; text-align: left; color: #555; line-height: 1.7; }
 </style>
+<link rel="manifest" href="manifest-bus.json">
+<meta name="theme-color" content="#1565c0">
 </head>
 <body>
 <div class="topbar">
@@ -179,5 +181,6 @@ document.querySelectorAll('.rc').forEach(btn => {
   }
 });
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
