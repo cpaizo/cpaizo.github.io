@@ -59,8 +59,8 @@
 <script>
 // micro:bit Bluetooth UART (Nordic UART Service)
 const UART_SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
-const UART_RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e'; // 寫入 micro:bit
-const UART_TX = '6e400003-b5a3-f393-e0a9-e50e24dcca9e'; // micro:bit 回報 (notify)
+const UART_RX = '6e400003-b5a3-f393-e0a9-e50e24dcca9e'; // 寫入 micro:bit（micro:bit 與 Nordic 慣例相反）
+const UART_TX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e'; // micro:bit 回報 (notify)
 
 let rxChar = null, device = null, buffer = '';
 const $ = id => document.getElementById(id);
