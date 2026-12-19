@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>000 路公車 藍牙測試頁</title>
+<style>
+  body { font-family: "Noto Sans TC", sans-serif; margin: 0; padding: 10px; background: #fff8e6; color: #222; text-align: center; }
+  h1 { font-size: 22px; margin: 2px 0; text-align:left; }
+  .sub { color:#666; font-size:14px; margin-bottom:6px; text-align:left; }
+  #status { font-size: 15px; font-weight: bold; padding: 8px; border-radius: 10px; background: #eee; }
+  #status.on { background: #c8f5c8; }
+  .stations { display: flex; justify-content: center; gap: 6px; margin: 10px 0 6px; flex-wrap: nowrap; }
+  .st { width: 40px; height: 40px; flex:none; border-radius: 50%; background: #ddd; color: #555;
+        display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: bold; }
+  .st.now { background: #ffb300; color: #fff; transform: scale(1.15); }
+  .st.done { background: #66bb6a; color: #fff; }
+  .st.target { outline: 4px solid #e53935; }
+  button { font-size: 20px; font-weight: bold; border: 0; border-radius: 14px; padding: 12px 16px; margin: 4px; cursor: pointer; }
+  button:disabled { opacity: .35; cursor: not-allowed; }
+  #connectBtn { background: #1e88e5; color: #fff; font-size:16px; padding:10px 14px; white-space:nowrap; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .conn { display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+  label { font-size: 17px; }
+  select { font-size: 18px; padding: 4px; border-radius: 10px; }
+  #log { text-align: left; background: #222; color: #b9f6ca; border-radius: 12px; padding: 12px 16px;
+         max-width: 520px; margin: 18px auto; height: 70px; overflow-y: auto; font-size: 15px; white-space: pre-wrap; }
+  .pad { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; max-width:420px; margin:8px auto; }
+  .pad button { background:#37474f; color:#fff; min-height:76px; font-size:22px; padding:8px; touch-action:none; user-select:none; -webkit-user-select:none; }
+  .pad button:active { background:#2e7d32; }
+  #rcStop { background:#e53935; }
+  .note { max-width: 520px; margin: 0 auto; text-align: left; color: #555; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><h1>🚌 000 路公車</h1><div class="sub">手機遙控＋數站</div></div>
+  <div class="conn"><div id="status">⚪ 還沒連線</div><button id="connectBtn">🔵 連接車子藍牙</button></div>
+</div>
+
+<div class="stations" id="stations"></div>
+<div id="nowText" style="font-size:19px;font-weight:bold;">公車目前在第 1 站</div>
+
+<p><label>乘客預約站：
+  <select id="target">
+    <option>2</option><option>3</option><option>4</option>
+    <option>5</option><option selected>6</option>
+  </select> 站</label></p>
+
+
+
+
+<div style="font-size:17px;font-weight:bold;margin-top:6px;">按住才動，放開停止</div>
+<div class="pad">
+  <div></div><button class="rc" data-cmd="F" disabled>▲<br>前進</button><div></div>
+  <button class="rc" data-cmd="L" disabled>◀<br>左轉</button>
+  <button class="rc" id="rcStop" data-cmd="S" disabled>■<br>停止</button>
+  <button class="rc" data-cmd="R" disabled>▶<br>右轉</button>
+  <div></div><button class="rc" data-cmd="B" disabled>▼<br>後退</button><div></div>
+</div>
+
+<div id="log"></div>
+<div class="note">
+  使用方式：用 <b>Android 手機 Chrome</b> 開這頁（iPhone 不支援 Web Bluetooth）。<br>
+  1. 車子燒好藍牙遙控版程式，電源打開。<br>
+  2. 按「連接車子藍牙」，選你的 micro:bit。<br>
+  3. 按住方向鍵操控，放開自動停止。
+</div>
+
+<footer style="margin-top:14px;font-size:13px;color:#777;">© 2026 亞東科技大學機械工程系 紀彥廷｜專題作業，僅供教學使用，未經同意不得轉載</footer>
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<script>
+// micro:bit Bluetooth UART (Nordic UART Service)
+const UART_SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+const UART_RX = '6e400003-b5a3-f393-e0a9-e50e24dcca9e'; // 寫入 micro:bit（micro:bit 與 Nordic 慣例相反）
+const UART_TX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e'; // micro:bit 回報 (notify)
+
+let rxChar = null, device = null, buffer = '';
+const $ = id => document.getElementById(id);
+const TOPIC='hearbus000/cpaizo';
+const mqttClient=mqtt.connect('wss://broker.emqx.io:8084/mqtt');
+mqttClient.on('connect',()=>{mqttClient.subscribe(TOPIC+'/reserve');log('MQTT 已連線，等待乘客預約');});
+mqttClient.on('message',(t,payload)=>{
+  const target=payload.toString();
+  $('target').value=target; showStation(1,false);
+  log('乘客預約第 '+target+' 站');
+  alert('第 '+target+' 站有視障乘客預約');
+});
+const logEl = $('log');
+
+function log(msg) {
+  const t = new Date().toLocaleTimeString('zh-TW', {hour12:false});
+  logEl.textContent += `[${t}] ${msg}\n`;
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+
+// 畫 1~6 站圓圈
+const stEls = [];
+for (let i = 1; i <= 6; i++) {
+  const d = document.createElement('div');
+  d.className = 'st'; d.textContent = i;
+  $('stations').appendChild(d); stEls.push(d);
+}
+function showStation(now, arrived) {
+  const target = parseInt($('target').value);
+  stEls.forEach((el, idx) => {
+    const n = idx + 1;
+    el.className = 'st' + (n < now ? ' done' : n === now ? ' now' : '') + (n === target ? ' target' : '');
+  });
+  $('nowText').textContent = arrived
+    ? `✅ 已到第 ${now} 站，停車開門`
+    : `公車目前在第 ${now} 站`;
+}
+showStation(1, false);
+$('target').addEventListener('change', () => showStation(1, false));
+
+async function send(line) {
+  if (!rxChar) return;
+  await rxChar.writeValueWithoutResponse(new TextEncoder().encode(line + '\n'));
+  log('送出：' + line);
+}
+
+function handleLine(line) {
+  line = line.trim();
+  if (!line) return;
+  log('車子回報：' + line);
+  const m = line.match(/^(READY|STATION|ARRIVED):(\d+)$/);
+  if (m) { showStation(parseInt(m[2]), m[1] === 'ARRIVED'); mqttClient.publish(TOPIC+'/station', m[2]); }
+}
+
+$('connectBtn').addEventListener('click', async () => {
+  if (!navigator.bluetooth) {
+    alert('這個瀏覽器不支援 Web Bluetooth，請用 Android 手機或筆電的 Chrome 開這頁。');
+    return;
+  }
+  try {
+    log('搜尋 micro:bit 中…');
+    device = await navigator.bluetooth.requestDevice({
+      filters: [{ namePrefix: 'BBC micro:bit' }],
+      optionalServices: [UART_SERVICE]
+    });
+    device.addEventListener('gattserverdisconnected', () => {
+      $('status').textContent = '⚪ 藍牙已斷線';
+      $('status').className = '';
+      document.querySelectorAll('.rc').forEach(b=>b.disabled=true);
+      log('藍牙斷線了');
+    });
+    const server = await device.gatt.connect();
+    const service = await server.getPrimaryService(UART_SERVICE);
+    rxChar = await service.getCharacteristic(UART_RX);
+    const txChar = await service.getCharacteristic(UART_TX);
+    await txChar.startNotifications();
+    txChar.addEventListener('characteristicvaluechanged', e => {
+      buffer += new TextDecoder().decode(e.target.value);
+      let idx;
+      while ((idx = buffer.indexOf('\n')) >= 0) {
+        handleLine(buffer.slice(0, idx));
+        buffer = buffer.slice(idx + 1);
+      }
+    });
+    $('status').textContent = '🟢 已連上車子：' + (device.name || 'micro:bit');
+    $('status').className = 'on';
+    document.querySelectorAll('.rc').forEach(b=>b.disabled=false);
+    log('連線成功，可以按出發了');
+  } catch (err) {
+    log('連線失敗：' + err.message);
+    alert('連線失敗：' + err.message + '\n請確認車子有電、藍牙版程式已燒錄，MakeCode 專案設定選 No Pairing Required。');
+  }
+});
+
+document.querySelectorAll('.rc').forEach(btn => {
+  const cmd = btn.dataset.cmd;
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); send(cmd); });
+  if (cmd !== 'S') {
+    btn.addEventListener('pointerup', () => send('S'));
+    btn.addEventListener('pointerleave', () => send('S'));
+    btn.addEventListener('pointercancel', () => send('S'));
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聽見公車 視障乘客頁</title>
+<style>
+body{font-family:"Noto Sans TC",sans-serif;text-align:center;margin:0;padding:16px;background:#fff8e6;color:#222}
+h1{font-size:30px;margin:8px}
+#status{font-size:22px;font-weight:bold;padding:14px;border-radius:14px;background:#eee;margin:12px auto;max-width:520px}
+#reserveBtn{font-size:34px;font-weight:bold;background:#1565c0;color:#fff;border:0;border-radius:20px;padding:30px;width:94%;max-width:520px}
+#reserveBtn:disabled{opacity:.4}
+#big{font-size:64px;font-weight:bold;color:#d32f2f;min-height:90px;margin:16px}
+footer{margin-top:20px;font-size:13px;color:#777}
+</style></head><body>
+<h1>🚌 聽見公車</h1>
+<div id="status" role="status" aria-live="polite">正在連線…</div>
+<button id="reserveBtn" aria-label="預約第 6 站的 000 路公車">預約 000 路公車<br>第 6 站上車</button>
+<div id="big"></div>
+<footer>© 2026 亞東科技大學機械工程系 紀彥廷｜專題作業，僅供教學使用，未經同意不得轉載</footer>
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<script>
+const TOPIC='hearbus000/cpaizo';
+const TARGET=6;
+let reserved=false,lastStation=1,reminded=false;
+const status=document.getElementById('status'),big=document.getElementById('big');
+function speak(text){
+  status.textContent=text;
+  try{const u=new SpeechSynthesisUtterance(text);u.lang='zh-TW';u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+  if(navigator.vibrate)navigator.vibrate(200);
+}
+const client=mqtt.connect('wss://broker.emqx.io:8084/mqtt');
+client.on('connect',()=>{
+  client.subscribe(TOPIC+'/station');
+  status.textContent='已連線，請按下方按鈕預約公車';
+});
+client.on('message',(topic,payload)=>{
+  const station=parseInt(payload.toString());
+  if(isNaN(station))return;
+  lastStation=station;
+  if(!reserved)return;
+  if(station===TARGET){
+    big.textContent='公車進站';
+    speak('000 路公車進站，前門在此，請上車');
+    reserved=false;reminded=false;
+    document.getElementById('reserveBtn').disabled=false;
+  }else if(station===TARGET-1 && !reminded){
+    reminded=true;
+    big.textContent='請舉手';
+    speak('公車快到了，請舉手讓司機看到');
+    if(navigator.vibrate)navigator.vibrate([300,150,300]);
+  }else{
+    speak('公車目前在第 '+station+' 站');
+  }
+});
+document.getElementById('reserveBtn').onclick=()=>{
+  reserved=true;reminded=false;big.textContent='';
+  client.publish(TOPIC+'/reserve',String(TARGET));
+  document.getElementById('reserveBtn').disabled=true;
+  speak('已預約第 6 站，公車目前在第 '+lastStation+' 站，請耐心等候');
+};
+</script></body></html>
