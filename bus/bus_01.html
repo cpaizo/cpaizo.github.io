@@ -19,18 +19,20 @@
   button { font-size: 24px; font-weight: bold; border: 0; border-radius: 16px; padding: 18px 28px; margin: 6px; cursor: pointer; }
   button:disabled { opacity: .35; cursor: not-allowed; }
   #connectBtn { background: #1e88e5; color: #fff; width: 92%; max-width: 520px; }
-  #goBtn { background: #43a047; color: #fff; width: 92%; max-width: 520px; font-size: 32px; padding: 24px; }
-  #stopBtn { background: #e53935; color: #fff; }
   label { font-size: 20px; }
   select { font-size: 22px; padding: 8px; border-radius: 10px; }
   #log { text-align: left; background: #222; color: #b9f6ca; border-radius: 12px; padding: 12px 16px;
          max-width: 520px; margin: 18px auto; height: 130px; overflow-y: auto; font-size: 15px; white-space: pre-wrap; }
+  .pad { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; max-width:560px; margin:18px auto; }
+  .pad button { background:#37474f; color:#fff; min-height:120px; font-size:30px; touch-action:none; user-select:none; -webkit-user-select:none; }
+  .pad button:active { background:#2e7d32; }
+  #rcStop { background:#e53935; }
   .note { max-width: 520px; margin: 0 auto; text-align: left; color: #555; line-height: 1.7; }
 </style>
 </head>
 <body>
 <h1>🚌 000 路公車 藍牙測試</h1>
-<div class="sub">第二步測試：連上車子藍牙，按出發跑 1 → 5 站</div>
+<div class="sub">手機遙控：連上車子藍牙，按住方向鍵操控</div>
 
 <div id="status">⚪ 還沒連線</div>
 <button id="connectBtn">🔵 連接車子藍牙</button>
@@ -41,19 +43,27 @@
 <p><label>乘客預約站：
   <select id="target">
     <option>2</option><option>3</option><option>4</option>
-    <option selected>5</option><option>6</option>
+    <option>5</option><option selected>6</option>
   </select> 站</label></p>
 
-<button id="goBtn" disabled>▶ 出發</button><br>
-<button id="stopBtn" disabled>■ 停止重置</button>
+
+
+
+<h2>按住才動，放開停止</h2>
+<div class="pad">
+  <div></div><button class="rc" data-cmd="F" disabled>▲<br>前進</button><div></div>
+  <button class="rc" data-cmd="L" disabled>◀<br>左轉</button>
+  <button class="rc" id="rcStop" data-cmd="S" disabled>■<br>停止</button>
+  <button class="rc" data-cmd="R" disabled>▶<br>右轉</button>
+  <div></div><button class="rc" data-cmd="B" disabled>▼<br>後退</button><div></div>
+</div>
 
 <div id="log"></div>
 <div class="note">
-  使用方式：用 <b>Android 手機或筆電的 Chrome</b> 開這頁（iPhone 不支援 Web Bluetooth）。<br>
-  1. 車子先燒好藍牙版程式，放在第 1 站白線通過之後一點點，車頭順時針。<br>
-  2. 按「連接車子藍牙」，在清單選你的 micro:bit（名稱像 BBC micro:bit）。<br>
-  3. 按「出發」，看上面站號跟著車子跳，到預約站自動停車。<br>
-  連跑三次都穩，藍牙這段就過關，再接乘客頁和 MQTT。
+  使用方式：用 <b>Android 手機 Chrome</b> 開這頁（iPhone 不支援 Web Bluetooth）。<br>
+  1. 車子燒好藍牙遙控版程式，電源打開。<br>
+  2. 按「連接車子藍牙」，選你的 micro:bit。<br>
+  3. 按住方向鍵操控，放開自動停止。
 </div>
 
 <script>
@@ -71,6 +81,7 @@ function log(msg) {
   logEl.textContent += `[${t}] ${msg}\n`;
   logEl.scrollTop = logEl.scrollHeight;
 }
+
 
 // 畫 1~6 站圓圈
 const stEls = [];
@@ -120,7 +131,7 @@ $('connectBtn').addEventListener('click', async () => {
     device.addEventListener('gattserverdisconnected', () => {
       $('status').textContent = '⚪ 藍牙已斷線';
       $('status').className = '';
-      $('goBtn').disabled = true; $('stopBtn').disabled = true;
+      document.querySelectorAll('.rc').forEach(b=>b.disabled=true);
       log('藍牙斷線了');
     });
     const server = await device.gatt.connect();
@@ -138,7 +149,7 @@ $('connectBtn').addEventListener('click', async () => {
     });
     $('status').textContent = '🟢 已連上車子：' + (device.name || 'micro:bit');
     $('status').className = 'on';
-    $('goBtn').disabled = false; $('stopBtn').disabled = false;
+    document.querySelectorAll('.rc').forEach(b=>b.disabled=false);
     log('連線成功，可以按出發了');
   } catch (err) {
     log('連線失敗：' + err.message);
@@ -146,14 +157,14 @@ $('connectBtn').addEventListener('click', async () => {
   }
 });
 
-$('goBtn').addEventListener('click', async () => {
-  showStation(1, false);
-  await send('TARGET:' + $('target').value);
-  await send('GO');
-});
-$('stopBtn').addEventListener('click', async () => {
-  await send('STOP');
-  showStation(1, false);
+document.querySelectorAll('.rc').forEach(btn => {
+  const cmd = btn.dataset.cmd;
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); send(cmd); });
+  if (cmd !== 'S') {
+    btn.addEventListener('pointerup', () => send('S'));
+    btn.addEventListener('pointerleave', () => send('S'));
+    btn.addEventListener('pointercancel', () => send('S'));
+  }
 });
 </script>
 </body>
