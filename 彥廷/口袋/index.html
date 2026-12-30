@@ -91,12 +91,6 @@
   }
   .balance .cur{font-size:.42em; color:var(--muted); font-weight:700; margin-right:.35em; letter-spacing:.1em}
   .balance-meta{color:var(--muted); font-size:.9rem; margin:0 0 20px}
-  .hanko{
-    position:absolute; right:26px; bottom:96px; width:56px; height:56px; border-radius:50%;
-    background:var(--shu); color:#fff3e2; display:grid; place-items:center; transform:rotate(-9deg);
-    font-family:"Noto Serif TC",serif; font-weight:900; font-size:1.5rem; opacity:.92;
-    box-shadow:inset 0 0 0 2.5px rgba(255,243,226,.55);
-  }
   .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; position:relative}
   .stat{background:var(--field); border:1.5px solid var(--line); border-radius:16px; padding:10px 14px}
   .stat .k{font-size:.8rem; color:var(--muted); font-weight:700; letter-spacing:.12em}
@@ -228,7 +222,6 @@
   @media (max-width:760px){
     .wrap{padding:14px 12px 48px}
     .cover{padding:24px 20px 20px}
-    .hanko{bottom:auto; top:136px; right:58px; width:48px; height:48px; font-size:1.25rem}
     .card{padding:20px 16px}
     .grid2{grid-template-columns:1fr}
     .stats{gap:8px}
@@ -284,7 +277,6 @@
       <p class="balance-label">現在餘額</p>
       <p class="balance"><span class="cur">NT$</span><span id="balanceNum">0</span></p>
       <p class="balance-meta" id="balanceMeta">期初 NT$ 0 · 共 0 筆</p>
-      <div class="hanko" aria-hidden="true">貯</div>
       <div class="stats">
         <div class="stat"><div class="k">本月存入</div><div class="v in" id="statIn">+0</div></div>
         <div class="stat"><div class="k">本月支出</div><div class="v out" id="statOut">−0</div></div>
