@@ -118,13 +118,14 @@
   }
   .row:last-child{border-bottom:0}
   .date-badge{
-    flex:none; width:56px; text-align:center; background:var(--paper2); border:1.5px solid var(--line);
-    border-radius:14px; padding:5px 0 4px; line-height:1.25;
+    flex:none; width:58px; text-align:center; background:var(--paper2); border:1.5px solid var(--line);
+    border-radius:14px; padding:5px 0 4px; line-height:1.25; overflow:hidden;
   }
-  .date-badge .d{font-family:"Noto Serif TC",serif; font-weight:900; font-size:1.05rem}
+  .date-badge .d{font-family:"Noto Serif TC",serif; font-weight:900; font-size:1.02rem; white-space:nowrap}
   .date-badge .w{font-size:.72rem; color:var(--muted); font-weight:700}
   .row-main{flex:1 1 auto; min-width:0}
   .row-title{font-weight:700; overflow-wrap:anywhere}
+  .row-title.in{color:var(--in)} .row-title.out{color:var(--out)}
   .row-note{color:var(--muted); font-size:.86rem; overflow-wrap:anywhere}
   .row-amt{flex:none; text-align:right}
   .row-amt .amt{font-family:"Noto Serif TC",serif; font-weight:900; font-size:1.12rem; white-space:nowrap}
@@ -272,7 +273,7 @@
         <button type="button" class="btn" data-copy="gas">複製 Code.gs</button>
       </div>
     </div>
-    <div class="note-box"><b>試算表空白就可以</b>，不用自己建欄位。第一次連線時，程式會自動建立「存摺明細」與「存摺設定」兩張工作表和欄位（明細欄位：id、date、type、title、amount、note、createdAt）。</div>
+    <div class="note-box"><b>試算表空白就可以</b>，不用自己建欄位。第一次連線時，程式會自動建立「存摺明細」與「存摺設定」兩張工作表和欄位（明細欄位：id、date、type、amount、note、createdAt）。</div>
   </section>
 
   <section class="hero">
@@ -318,13 +319,14 @@
   <div class="admin-only">
     <section class="card pw-card" aria-label="管理密碼">
       <h2>管理密碼（寫入需要）</h2>
-      <p class="hint">「連線成功」只代表 GAS 網址正確，<b>不代表密碼正確</b>。新增、編輯、刪除前，請先在這裡輸入管理密碼——要和 Apps Script「專案設定 → 指令碼屬性」裡 <code>ADMIN_KEY</code> 的值完全相同。密碼不會存在裝置上，所以每次打開網頁都要輸入一次。</p>
+      <p class="hint">「連線成功」只代表 GAS 網址正確，<b>不代表密碼正確</b>。新增、編輯、刪除前，請先在這裡輸入管理密碼——要和 Apps Script「專案設定 → 指令碼屬性」裡 <code>ADMIN_KEY</code> 的值完全相同。密碼只要輸入一次：輸入後會記在<b>這台裝置的瀏覽器</b>裡，下次打開自動填入、不用再打（不會寫進 index.html 檔案）。共用裝置不要輸入密碼；不想留了，按下方「忘記這台裝置記住的密碼」清除。</p>
       <div class="pw-row">
         <label class="f">管理密碼<input type="password" id="adminPassword" placeholder="與指令碼屬性 ADMIN_KEY 的值相同" autocomplete="off" /></label>
         <button type="button" class="btn" id="togglePwBtn">顯示密碼</button>
         <button type="button" class="btn primary" id="verifyPwBtn">檢查密碼是否正確</button>
+        <button type="button" class="btn" id="forgetPwBtn">忘記這台裝置記住的密碼</button>
       </div>
-      <div class="note-box" id="pwStatus">還沒檢查密碼。輸入後按「檢查密碼是否正確」，確認通過再記帳，就不會寫到一半才被擋下來。</div>
+      <div class="note-box" id="pwStatus">還沒輸入密碼。輸入一次後這台裝置會記住，下次打開自動填入；按「檢查密碼是否正確」確認通過再記帳，就不會寫到一半才被擋下來。</div>
     </section>
 
     <div class="grid2">
@@ -341,7 +343,6 @@
                 <button type="button" class="t-out" id="typeOut" aria-pressed="false">支出 −</button>
               </div>
             </div>
-            <label class="f span2">項目<input type="text" id="fTitle" placeholder="例如：零用錢、買文具" maxlength="60" required /></label>
             <label class="f">金額（NT$）<input type="number" id="fAmount" min="1" step="1" inputmode="numeric" placeholder="100" required /></label>
             <label class="f">備註（可空）<input type="text" id="fNote" placeholder="想記下來的話" maxlength="80" /></label>
           </div>
@@ -372,7 +373,7 @@
       <form id="gasForm">
         <div class="fields" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
           <label class="f span2">GAS 網頁應用程式網址（…/exec，記在這台裝置）<input type="url" id="gUrl" placeholder="https://script.google.com/macros/s/……/exec" autocomplete="off" /></label>
-          <label class="f span2">管理密碼（與上方「管理密碼」同步，不會存在裝置上）<input type="password" id="gPassword" placeholder="與指令碼屬性 ADMIN_KEY 的值相同" autocomplete="off" /></label>
+          <label class="f span2">管理密碼（與上方「管理密碼」同步，記在這台裝置）<input type="password" id="gPassword" placeholder="與指令碼屬性 ADMIN_KEY 的值相同" autocomplete="off" /></label>
         </div>
         <div class="btn-row">
           <button type="submit" class="btn primary">連線並記住</button>
@@ -381,7 +382,7 @@
         </div>
       </form>
       <div class="note-box" id="gasStatus">尚未連線。先照下方「部署教學」第 1 步拿到 GAS 網址，再貼回來這裡；連線成功後這台裝置會記住，下次不用再輸入。</div>
-      <div class="note-box"><b>寫入顯示「密碼錯誤」時，依序檢查這三件事：</b>① 上方「管理密碼」有沒有輸入（每次打開網頁都要輸入一次，連線成功不等於密碼正確）；② 輸入的密碼和 Apps Script「專案設定 → 指令碼屬性」裡 <code>ADMIN_KEY</code> 的值是否完全相同（注意大小寫，可按「顯示密碼」核對）；③ 如果剛換過 Code.gs，有沒有重新「部署 → 管理部署作業 → 編輯 → 新版本」——沒重新部署的話，GAS 跑的還是舊程式（舊程式不認 ADMIN_KEY，密碼打對也會被擋）。只改 ADMIN_KEY 的值不用重新部署，立刻生效。檢查完按上方「檢查密碼是否正確」先測試，通過再記帳。</div>
+      <div class="note-box"><b>寫入顯示「密碼錯誤」時，依序檢查這三件事：</b>① 上方「管理密碼」有沒有輸入（輸入一次後這台裝置會記住並自動填入；連線成功不等於密碼正確）；② 輸入的密碼和 Apps Script「專案設定 → 指令碼屬性」裡 <code>ADMIN_KEY</code> 的值是否完全相同（注意大小寫，可按「顯示密碼」核對）；③ 如果剛換過 Code.gs，有沒有重新「部署 → 管理部署作業 → 編輯 → 新版本」——沒重新部署的話，GAS 跑的還是舊程式（舊程式不認 ADMIN_KEY，密碼打對也會被擋）。只改 ADMIN_KEY 的值不用重新部署，立刻生效。檢查完按上方「檢查密碼是否正確」先測試，通過再記帳。</div>
     </section>
 
     <section class="card" aria-label="資料工具">
@@ -410,7 +411,7 @@
           <li>複製產生的 <code>https://script.google.com/macros/s/……/exec</code> 網址，貼回上方「連接 Google GAS」，按「連線並記住」。網址會記在這台裝置的瀏覽器，下次打開不用再輸入；它不會被寫進 index.html 檔案。</li>
           <li>之後只要改了 Code.gs，都要再部署一次「新版本」：<b>部署 → 管理部署作業 → 鉛筆圖示 → 版本選「新版本」→ 部署</b>。沒重新部署的話，GAS 跑的還是舊程式，寫入可能顯示「密碼錯誤」。只改 <code>ADMIN_KEY</code> 的值（換密碼）不用重新部署，儲存後立刻生效。</li>
         </ol>
-        <div class="note-box"><b>欄位不用自己建</b>：第一次連線時，程式會自動在試算表建立兩張工作表——「存摺明細」（欄位依序是 id、date、type、title、amount、note、createdAt）和「存摺設定」（account、opening）。原本那張空白工作表留著沒關係。之後不要改這兩張工作表的名稱，也不要改第一列欄位名稱，不然程式會找不到資料。</div>
+        <div class="note-box"><b>欄位不用自己建</b>：第一次連線時，程式會自動在試算表建立兩張工作表——「存摺明細」（欄位依序是 id、date、type、amount、note、createdAt）和「存摺設定」（account、opening）。原本那張空白工作表留著沒關係。之後不要改這兩張工作表的名稱，也不要改第一列欄位名稱，不然程式會找不到資料。舊版試算表若已有 title（項目）欄，新版 Code.gs 會自動辨識、金額不受影響；更新 Code.gs 並重新部署「新版本」後，可以手動把試算表裡的 title 欄整欄刪除。</div>
         <div class="file-tree">檔案包內容
 passbook-pwa/
 ├─ gas/
@@ -454,7 +455,7 @@ passbook-pwa/
           <li><b>iPhone Safari</b>：分享按鈕 →「加入主畫面」。</li>
           <li>之後點主畫面的「溫暖存摺」圖示，就像 App 一樣全螢幕打開；明細資料每次開啟都會向 GAS 讀最新的一份。</li>
         </ol>
-        <div class="note-box">權限怎麼分：<b>觀看者</b>在自己的裝置第一次打開時輸入一次 GAS 網址（之後該裝置會記住），只能讀餘額與明細；<b>管理者</b>切換後還要輸入管理密碼，GAS 檢查通過才允許新增、編輯、刪除。GAS 網址只存在各裝置的瀏覽器、管理密碼不儲存在任何裝置，兩者都不會寫進 index.html；密碼不要分享給觀看者。</div>
+        <div class="note-box">權限怎麼分：<b>觀看者</b>在自己的裝置第一次打開時輸入一次 GAS 網址（之後該裝置會記住），只能讀餘額與明細；<b>管理者</b>切換後輸入一次管理密碼（之後這台裝置會記住、自動填入），GAS 檢查通過才允許新增、編輯、刪除。GAS 網址和管理密碼都只存在各裝置的瀏覽器，不會寫進 index.html；觀看者的裝置不要輸入密碼，密碼也不要分享給觀看者。</div>
       </details>
     </section>
   </div>
@@ -465,7 +466,8 @@ passbook-pwa/
 <script>
 "use strict";
 /* GAS 網址不寫在網頁檔案裡：第一次輸入、連線成功後，記在這台裝置的瀏覽器
-   （localStorage），下次打開自動連線。管理密碼不儲存。 */
+   （localStorage），下次打開自動連線。管理密碼同樣只記在這台裝置，
+   輸入一次後自動填入；兩者都不寫進網頁檔案。 */
 var GAS_URL_STORAGE_KEY = "wennuan-passbook:gas-url";
 function loadSavedGasUrl(){
   try { return localStorage.getItem(GAS_URL_STORAGE_KEY) || ""; }
@@ -476,6 +478,20 @@ function saveGasUrl(url){
 }
 function forgetSavedGasUrl(){
   try { localStorage.removeItem(GAS_URL_STORAGE_KEY); } catch (e) {}
+}
+var PASSWORD_STORAGE_KEY = "wennuan-passbook:admin-password";
+function loadSavedPassword(){
+  try { return localStorage.getItem(PASSWORD_STORAGE_KEY) || ""; }
+  catch (e) { return ""; }
+}
+function savePassword(pw){
+  try {
+    if (pw) localStorage.setItem(PASSWORD_STORAGE_KEY, pw);
+    else localStorage.removeItem(PASSWORD_STORAGE_KEY);
+  } catch (e) {}
+}
+function forgetSavedPassword(){
+  try { localStorage.removeItem(PASSWORD_STORAGE_KEY); } catch (e) {}
 }
 function isValidGasUrl(url){
   return /^https:\/\/script\.google\.com\/.+\/exec(\?.*)?$/.test(url || "");
@@ -492,7 +508,7 @@ var state = {
   formType: "in",
   editingId: null,
   gasUrl: loadSavedGasUrl(),
-  password: "",
+  password: loadSavedPassword(),
   connected: false,
   demo: false,
   lastSync: null
@@ -521,9 +537,55 @@ function offsetDate(days){
   return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
 }
 var WEEK = ["日","一","二","三","四","五","六"];
+/* Google 試算表會把 "2026-12-30" 自動轉成日期值，GAS 讀回來的可能是
+   "2026/12/30"、ISO 時間字串，甚至 "Wed Dec 30" 這類英文日期。
+   一律先正規化成 yyyy-MM-dd 再顯示，才不會出現 undefined/undefined。 */
+function normalizeDateStr(value){
+  if (value == null) return "";
+  var str = String(value).trim();
+  if (!str || str === "undefined" || str === "null") return "";
+  function pad(n){ return String(n).padStart(2, "0"); }
+  if (/T\d{2}:\d{2}/.test(str)){ /* ISO 時間字串：先換成本地日期 */
+    var iso = new Date(str);
+    if (!isNaN(iso.getTime()))
+      return iso.getFullYear() + "-" + pad(iso.getMonth() + 1) + "-" + pad(iso.getDate());
+  }
+  var m = str.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+  if (m) return m[1] + "-" + pad(m[2]) + "-" + pad(m[3]);
+  var MONTHS = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  m = str.match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?!\d)(?:\D+(\d{4}))?/i)
+   || str.match(/(\d{1,2})(?!\d)\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\D+(\d{4}))?/i);
+  if (m){
+    var mon, day, year;
+    if (isNaN(Number(m[1]))){ mon = MONTHS[m[1].toLowerCase()]; day = Number(m[2]); year = m[3] ? Number(m[3]) : null; }
+    else { day = Number(m[1]); mon = MONTHS[m[2].toLowerCase()]; year = m[3] ? Number(m[3]) : null; }
+    if (!year){
+      /* 年份被截掉時先用今年；若算出來是未來日期，多半是去年年底的紀錄 */
+      var now = new Date();
+      year = now.getFullYear();
+      if (new Date(year, mon - 1, day) > new Date(now.getFullYear(), now.getMonth(), now.getDate()))
+        year -= 1;
+    }
+    return year + "-" + pad(mon) + "-" + pad(day);
+  }
+  if (/^\d+(\.\d+)?$/.test(str)){
+    var serial = Number(str);
+    if (serial > 20000 && serial < 80000){ /* 試算表日期序號 */
+      var sd = new Date(Date.UTC(1899, 11, 30) + Math.floor(serial) * 86400000);
+      return sd.getUTCFullYear() + "-" + pad(sd.getUTCMonth() + 1) + "-" + pad(sd.getUTCDate());
+    }
+    return "";
+  }
+  var d = new Date(str);
+  if (!isNaN(d.getTime()))
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  return "";
+}
 function dateParts(s){
-  var p = String(s).split("-");
-  var d = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+  var norm = normalizeDateStr(s);
+  if (!norm) return { md: "—", week: "日期不明", year: "" };
+  var p = norm.split("-");
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
   return { md: p[1] + "/" + p[2], week: "週" + WEEK[d.getDay()], year: p[0] };
 }
 function newId(){ return "e" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
@@ -582,7 +644,7 @@ function render(){
     var isIn = e.type === "in";
     return '<li class="row">'
       + '<div class="date-badge"><div class="d">' + esc(dp.md) + '</div><div class="w">' + esc(dp.week) + '</div></div>'
-      + '<div class="row-main"><div class="row-title">' + esc(e.title) + '</div>'
+      + '<div class="row-main"><div class="row-title ' + (isIn ? "in" : "out") + '">' + (isIn ? "存入" : "支出") + '</div>'
       + (e.note ? '<div class="row-note">' + esc(e.note) + '</div>' : '')
       + '</div>'
       + '<div class="row-amt"><div class="amt ' + (isIn ? "in" : "out") + '">' + (isIn ? "+" : "−") + fmt(e.amount) + '</div>'
@@ -645,8 +707,10 @@ function applyRemote(data){
   state.account = data.account || state.account;
   state.opening = Number(data.opening) || 0;
   state.entries = (data.entries || []).map(function(e, i){
-    return { id: String(e.id || newId()), date: String(e.date), type: e.type === "out" ? "out" : "in",
-             title: String(e.title || ""), amount: Math.abs(Number(e.amount) || 0),
+    return { id: String(e.id || newId()),
+             date: normalizeDateStr(e.date) || normalizeDateStr(e.createdAt),
+             type: e.type === "out" ? "out" : "in",
+             amount: Math.abs(Number(e.amount) || 0),
              note: String(e.note || ""), seq: i };
   });
   seqCounter = state.entries.length;
@@ -665,7 +729,8 @@ function gasGet(){
   });
 }
 /* 管理密碼：上方密碼欄與 GAS 卡片密碼欄同步；前後空白自動去掉，
-   避免複製貼上多帶空白就被 GAS 擋下。密碼不儲存，每次打開都要輸入。 */
+   避免複製貼上多帶空白就被 GAS 擋下。輸入一次後記在這台裝置的
+   瀏覽器（localStorage），下次打開自動填入；可按「忘記」清除。 */
 function currentPassword(){
   var v = ($("adminPassword").value || $("gPassword").value || "").trim();
   state.password = v;
@@ -676,6 +741,7 @@ function syncPasswordFields(fromId){
   $("adminPassword").value = v;
   $("gPassword").value = v;
   state.password = v.trim();
+  savePassword(state.password);
   $("adminPassword").classList.remove("need-pw");
   $("gPassword").classList.remove("need-pw");
 }
@@ -704,36 +770,44 @@ function focusPassword(msg){
 var PW_WRONG_MSG = "管理密碼不正確，這一筆還沒寫入（內容有保留，改好密碼再按一次即可）。"
   + "請檢查：①密碼和 Apps Script「專案設定 → 指令碼屬性」裡 ADMIN_KEY 的值是否完全相同（注意大小寫，可按「顯示密碼」核對）；"
   + "②剛換過 Code.gs 後，有沒有重新部署「新版本」——沒重新部署，GAS 跑的還是舊程式（不認 ADMIN_KEY）。";
-function verifyPassword(){
+function verifyPassword(opts){
+  var silent = !!(opts && opts.silent);
   if (!state.gasUrl || !state.connected){
     pwStatus("還沒連上 GAS：先在下方「連接 Google GAS」貼上網址並連線，再檢查密碼。", "err");
-    toast("請先連線 GAS");
+    if (!silent) toast("請先連線 GAS");
     return Promise.resolve(false);
   }
   if (!currentPassword()){
-    focusPassword("還沒輸入管理密碼。連線成功只代表網址正確；寫入前請先在這裡輸入密碼（每次打開網頁都要輸入一次）。");
+    if (silent) pwStatus("還沒輸入管理密碼：記帳前請先在這裡輸入一次，之後這台裝置會記住。", "err");
+    else focusPassword("還沒輸入管理密碼。連線成功只代表網址正確；寫入前請先在這裡輸入密碼（只要輸入一次，這台裝置之後會記住）。");
     return Promise.resolve(false);
   }
-  pwStatus("檢查密碼中……");
+  pwStatus(silent ? "已自動填入這台裝置記住的管理密碼，檢查中……" : "檢查密碼中……");
   return fetch(state.gasUrl, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({ action: "verify", password: state.password })
   }).then(function(res){ return res.json(); }).then(function(data){
     if (data && data.ok){
-      pwStatus("密碼正確，可以放心記帳了。", "ok");
-      toast("管理密碼正確");
+      savePassword(state.password);
+      pwStatus("密碼正確，可以放心記帳了。這台裝置已記住密碼，下次打開自動填入、不用再打。", "ok");
+      if (!silent) toast("管理密碼正確");
       return true;
     }
     var err = (data && data.error) || "";
     if (err.indexOf("未知的 action") >= 0){
       /* 舊版 Code.gs 沒有 verify：密碼檢查排在 action 判斷之前，
          回「未知的 action」代表密碼已經通過。 */
-      pwStatus("密碼正確，可以記帳。提醒：你的 Code.gs 是舊版，建議重新複製新版 Code.gs 並部署「新版本」，之後就能直接檢查密碼。", "ok");
-      toast("管理密碼正確");
+      savePassword(state.password);
+      pwStatus("密碼正確，可以記帳。這台裝置已記住密碼，下次打開自動填入。提醒：你的 Code.gs 是舊版，建議重新複製新版 Code.gs 並部署「新版本」，之後就能直接檢查密碼。", "ok");
+      if (!silent) toast("管理密碼正確");
       return true;
     }
-    if (err.indexOf("還沒設定") >= 0) focusPassword(err);
+    if (silent){
+      pwStatus("這台裝置記住的管理密碼不正確：切換到「管理者」在上方改成正確密碼（改完會自動更新記住的密碼），或按「忘記這台裝置記住的密碼」清除。" + (err.indexOf("還沒設定") >= 0 ? "（" + err + "）" : ""), "err");
+      toast("記住的管理密碼不正確，請到管理者區更新");
+    }
+    else if (err.indexOf("還沒設定") >= 0) focusPassword(err);
     else focusPassword(PW_WRONG_MSG);
     return false;
   }).catch(function(err){
@@ -741,7 +815,15 @@ function verifyPassword(){
     return false;
   });
 }
-$("verifyPwBtn").addEventListener("click", verifyPassword);
+$("verifyPwBtn").addEventListener("click", function(){ verifyPassword(); });
+$("forgetPwBtn").addEventListener("click", function(){
+  forgetSavedPassword();
+  state.password = "";
+  $("adminPassword").value = "";
+  $("gPassword").value = "";
+  pwStatus("已忘記這台裝置記住的管理密碼。下次記帳前要再輸入一次（輸入後會重新記住）。");
+  toast("已清除這台裝置記住的密碼");
+});
 
 function gasPost(payload){
   payload.password = currentPassword();
@@ -784,8 +866,9 @@ $("setupForm").addEventListener("submit", function(ev){
   setupStatus("連線中……");
   connectWithUrl(url).then(function(){
     setupStatus("");
-    gasStatus("連線成功，已讀取最新資料。網址已記在這台裝置的瀏覽器，下次打開不用再輸入。寫入時切換到「管理者」，先輸入管理密碼再記帳。");
-    toast("已連接 GAS；記帳前記得輸入管理密碼");
+    gasStatus("連線成功，已讀取最新資料。網址已記在這台裝置的瀏覽器，下次打開不用再輸入。寫入時切換到「管理者」記帳" + (state.password ? "（管理密碼已自動填入）。" : "，輸入一次管理密碼後這台裝置會記住。"));
+    toast(state.password ? "已連接 GAS" : "已連接 GAS；記帳前輸入一次管理密碼即可");
+    if (state.password) verifyPassword({ silent: true });
   }).catch(function(err){
     state.connected = false; render();
     setupStatus("連線失敗：" + err.message + "。請確認網址是 …/exec 結尾，且部署時存取權選「所有人」。連線成功前不會記住網址，修正後再按一次即可。");
@@ -808,7 +891,7 @@ $("gasForm").addEventListener("submit", function(ev){
   }
   gasStatus("連線中……");
   connectWithUrl(url).then(function(){
-    gasStatus("連線成功，已讀取最新資料。網址已記在這台裝置的瀏覽器，下次打開自動連線、不用再輸入。注意：連線成功只代表網址正確，寫入還需要管理密碼（密碼不會被記住，每次打開都要輸入）。");
+    gasStatus("連線成功，已讀取最新資料。網址已記在這台裝置的瀏覽器，下次打開自動連線、不用再輸入。注意：連線成功只代表網址正確，寫入還需要管理密碼（只要輸入一次，這台裝置之後會記住並自動填入）。");
     toast("已連接 GAS");
     if (currentPassword()) verifyPassword();
     else pwStatus("已連線，但還沒輸入管理密碼：記帳前請先在這裡輸入密碼，再按「檢查密碼是否正確」確認。", "err");
@@ -844,7 +927,8 @@ function commit(payload, applyLocal, doneMsg){
       return Promise.resolve(false);
     }
     return gasPost(payload).then(function(){
-      pwStatus("密碼正確，剛才那一筆已寫入 Google 試算表。", "ok");
+      savePassword(state.password);
+      pwStatus("密碼正確，剛才那一筆已寫入 Google 試算表。這台裝置已記住密碼，下次打開不用再打。", "ok");
       toast(doneMsg);
       return true;
     }).catch(function(err){
@@ -873,7 +957,7 @@ function resetForm(){
   $("submitBtn").textContent = "寫進存摺";
   $("cancelEditBtn").hidden = true;
   $("fDate").value = todayStr();
-  $("fTitle").value = ""; $("fAmount").value = ""; $("fNote").value = "";
+  $("fAmount").value = ""; $("fNote").value = "";
   setFormType("in");
 }
 $("cancelEditBtn").addEventListener("click", resetForm);
@@ -884,11 +968,9 @@ $("entryForm").addEventListener("submit", function(ev){
     id: state.editingId || newId(),
     date: $("fDate").value || todayStr(),
     type: state.formType,
-    title: $("fTitle").value.trim(),
     amount: Math.abs(Number($("fAmount").value) || 0),
     note: $("fNote").value.trim()
   };
-  if (!entry.title){ toast("請填項目名稱"); return; }
   if (!entry.amount){ toast("請填大於 0 的金額"); return; }
   var editing = !!state.editingId;
   commit(
@@ -919,7 +1001,7 @@ $("rows").addEventListener("click", function(ev){
     $("formTitle").textContent = "編輯這一筆";
     $("submitBtn").textContent = "儲存修改";
     $("cancelEditBtn").hidden = false;
-    $("fDate").value = e.date; $("fTitle").value = e.title;
+    $("fDate").value = e.date;
     $("fAmount").value = e.amount; $("fNote").value = e.note || "";
     setFormType(e.type);
     $("entryForm").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -974,18 +1056,18 @@ function copyText(text, doneMsg){
 
 $("demoBtn").addEventListener("click", function(){
   var demo = [
-    [-21, "in",  "【示範】零用錢", 500, "每週固定存入"],
-    [-19, "out", "【示範】買文具", 120, ""],
-    [-16, "in",  "【示範】幫忙做家事", 200, "謝謝媽媽"],
-    [-13, "out", "【示範】點心", 60, ""],
-    [-10, "in",  "【示範】零用錢", 500, ""],
-    [-7,  "out", "【示範】故事書", 280, "二手書店"],
-    [-3,  "in",  "【示範】紅包存起來", 1000, "先存一半"],
-    [0,   "out", "【示範】公車票", 30, ""]
+    [-21, "in",  500, "【示範】零用錢 · 每週固定存入"],
+    [-19, "out", 120, "【示範】買文具"],
+    [-16, "in",  200, "【示範】幫忙做家事 · 謝謝媽媽"],
+    [-13, "out", 60,  "【示範】點心"],
+    [-10, "in",  500, "【示範】零用錢"],
+    [-7,  "out", 280, "【示範】故事書 · 二手書店"],
+    [-3,  "in",  1000, "【示範】紅包存起來 · 先存一半"],
+    [0,   "out", 30,  "【示範】公車票"]
   ];
   state.opening = 1000;
   state.entries = demo.map(function(d, i){
-    return { id: newId(), date: offsetDate(d[0]), type: d[1], title: d[2], amount: d[3], note: d[4], seq: i + 1 };
+    return { id: newId(), date: offsetDate(d[0]), type: d[1], amount: d[2], note: d[3], seq: i + 1 };
   });
   seqCounter = demo.length;
   state.demo = true; state.connected = false; state.page = 0;
@@ -996,10 +1078,10 @@ $("demoBtn").addEventListener("click", function(){
 
 $("exportCsvBtn").addEventListener("click", function(){
   var r = withBalanceDesc();
-  var lines = ["日期,類型,項目,金額,備註,餘額"];
+  var lines = ["日期,類型,金額,備註,餘額"];
   r.list.slice().reverse().forEach(function(e){
     function q(s){ return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; }
-    lines.push([e.date, e.type === "in" ? "存入" : "支出", q(e.title),
+    lines.push([e.date, e.type === "in" ? "存入" : "支出",
       (e.type === "in" ? "" : "-") + e.amount, q(e.note || ""), e.after].join(","));
   });
   downloadFile("wennuan-passbook.csv", "﻿" + lines.join("\r\n"), "text/csv;charset=utf-8");
@@ -1021,9 +1103,9 @@ $("importFile").addEventListener("change", function(ev){
     state.account = data.account || state.account;
     state.opening = Number(data.opening) || 0;
     state.entries = entries.map(function(e, i){
-      return { id: String(e.id || newId()), date: String(e.date), type: e.type === "out" ? "out" : "in",
-               title: String(e.title || ""), amount: Math.abs(Number(e.amount) || 0),
-               note: String(e.note || ""), seq: i + 1 };
+      return { id: String(e.id || newId()), date: normalizeDateStr(e.date) || normalizeDateStr(e.createdAt), type: e.type === "out" ? "out" : "in",
+               amount: Math.abs(Number(e.amount) || 0),
+               note: [e.title, e.note].filter(Boolean).join(" · "), seq: i + 1 };
     });
     seqCounter = state.entries.length;
     state.demo = false; state.page = 0;
@@ -1100,7 +1182,7 @@ var CODE_GS = [
 "  let sheet = ss.getSheetByName(SHEET_NAME);",
 "  if (!sheet) {",
 "    sheet = ss.insertSheet(SHEET_NAME);",
-"    sheet.appendRow(['id', 'date', 'type', 'title', 'amount', 'note', 'createdAt']);",
+"    sheet.appendRow(['id', 'date', 'type', 'amount', 'note', 'createdAt']);",
 "  }",
 "  let meta = ss.getSheetByName(META_SHEET);",
 "  if (!meta) {",
@@ -1111,23 +1193,54 @@ var CODE_GS = [
 "  return { sheet: sheet, meta: meta };",
 "}",
 "",
+"function layout_(sheet) {",
+"  // 依第一列欄位名稱找位置：舊版試算表有 title（項目）欄也能正確讀寫，",
+"  // 更新並重新部署後，可手動把試算表裡的 title 欄整欄刪除。",
+"  const header = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), 1)).getValues()[0];",
+"  const idx = {};",
+"  header.forEach(function (h, i) { idx[String(h).trim()] = i; });",
+"  function col(name, fallback) { return idx[name] != null ? idx[name] : fallback; }",
+"  return {",
+"    date: col('date', 1), type: col('type', 2),",
+"    amount: col('amount', 3), note: col('note', 4),",
+"    createdAt: col('createdAt', 5), hasTitle: idx['title'] != null",
+"  };",
+"}",
+"",
+"function formatDateCell_(v) {",
+"  const tz = Session.getScriptTimeZone();",
+"  // 試算表常把 '2026-12-30' 自動轉成日期值，讀回來是 Date 物件；",
+"  // 用 getTime 判斷，一律格式化成 yyyy-MM-dd 回傳給網頁。",
+"  if (v && typeof v.getTime === 'function' && !isNaN(v.getTime())) {",
+"    return Utilities.formatDate(v, tz, 'yyyy-MM-dd');",
+"  }",
+"  const s = String(v == null ? '' : v).trim();",
+"  const m = s.match(/(\\d{4})[-\\/](\\d{1,2})[-\\/](\\d{1,2})/);",
+"  if (m) {",
+"    return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);",
+"  }",
+"  if (s) {",
+"    const d = new Date(s);",
+"    if (!isNaN(d.getTime())) return Utilities.formatDate(d, tz, 'yyyy-MM-dd');",
+"  }",
+"  return '';",
+"}",
+"",
 "function readAll_() {",
 "  const s = sheets_();",
 "  const rows = s.sheet.getDataRange().getValues();",
-"  const tz = Session.getScriptTimeZone();",
+"  const col = layout_(s.sheet);",
 "  const entries = [];",
 "  for (let i = 1; i < rows.length; i++) {",
 "    const r = rows[i];",
 "    if (!r[0]) continue;",
-"    const date = (r[1] instanceof Date)",
-"      ? Utilities.formatDate(r[1], tz, 'yyyy-MM-dd')",
-"      : String(r[1]).slice(0, 10);",
+"    const date = formatDateCell_(r[col.date]) || formatDateCell_(r[col.createdAt]);",
 "    entries.push({",
 "      id: String(r[0]), date: date,",
-"      type: r[2] === 'out' ? 'out' : 'in',",
-"      title: String(r[3] || ''),",
-"      amount: Math.abs(Number(r[4]) || 0),",
-"      note: String(r[5] || '')",
+"      type: r[col.type] === 'out' ? 'out' : 'in',",
+"      amount: Math.abs(Number(r[col.amount]) || 0),",
+"      note: String(r[col.note] || ''),",
+"      createdAt: formatDateCell_(r[col.createdAt])",
 "    });",
 "  }",
 "  const metaRows = s.meta.getDataRange().getValues();",
@@ -1141,11 +1254,12 @@ var CODE_GS = [
 "",
 "function addEntry_(e) {",
 "  const s = sheets_();",
-"  s.sheet.appendRow([",
-"    String(e.id), String(e.date), e.type === 'out' ? 'out' : 'in',",
-"    String(e.title || ''), Math.abs(Number(e.amount) || 0),",
-"    String(e.note || ''), new Date()",
-"  ]);",
+"  const col = layout_(s.sheet);",
+"  const row = [String(e.id), String(e.date), e.type === 'out' ? 'out' : 'in'];",
+"  if (col.hasTitle) row.push(''); // 舊版試算表保留 title 欄位置，不再寫入項目",
+"  row.push(Math.abs(Number(e.amount) || 0), String(e.note || ''), new Date());",
+"  s.sheet.appendRow(row);",
+"  s.sheet.getRange(s.sheet.getLastRow(), col.date + 1).setNumberFormat('yyyy-MM-dd');",
 "}",
 "",
 "function findRow_(sheet, id) {",
@@ -1160,11 +1274,12 @@ var CODE_GS = [
 "  const s = sheets_();",
 "  const row = findRow_(s.sheet, e.id);",
 "  if (row < 0) throw new Error('找不到這一筆');",
-"  s.sheet.getRange(row, 2, 1, 5).setValues([[",
-"    String(e.date), e.type === 'out' ? 'out' : 'in',",
-"    String(e.title || ''), Math.abs(Number(e.amount) || 0),",
-"    String(e.note || '')",
-"  ]]);",
+"  const col = layout_(s.sheet);",
+"  const values = [String(e.date), e.type === 'out' ? 'out' : 'in'];",
+"  if (col.hasTitle) values.push(''); // 舊版試算表保留 title 欄位置，不再寫入項目",
+"  values.push(Math.abs(Number(e.amount) || 0), String(e.note || ''));",
+"  s.sheet.getRange(row, col.date + 1, 1, values.length).setValues([values]);",
+"  s.sheet.getRange(row, col.date + 1).setNumberFormat('yyyy-MM-dd');",
 "}",
 "",
 "function deleteEntry_(id) {",
@@ -1261,7 +1376,7 @@ function standaloneIndex(){
   html = html.replace(/(<input[^>]*id="(?:gUrl|setupUrl|gPassword|adminPassword)"[^>]*?) value="[^"]*"/g, "$1");
   html = html.replace(/type="text" id="(adminPassword|gPassword)"/g, 'type="password" id="$1"');
   html = html.replace(/<div class="note-box[^"]*" id="pwStatus">[\s\S]*?<\/div>/,
-    '<div class="note-box" id="pwStatus">還沒檢查密碼。輸入後按「檢查密碼是否正確」，確認通過再記帳，就不會寫到一半才被擋下來。</div>');
+    '<div class="note-box" id="pwStatus">還沒輸入密碼。輸入一次後這台裝置會記住，下次打開自動填入；按「檢查密碼是否正確」確認通過再記帳，就不會寫到一半才被擋下來。</div>');
   html = html.replace(/id="setupCard"(?! hidden)/, 'id="setupCard" hidden');
   html = html.replace(/<div class="note-box" id="setupStatus"[^>]*>[\s\S]*?<\/div>/,
     '<div class="note-box" id="setupStatus" hidden></div>');
@@ -1332,6 +1447,11 @@ document.querySelectorAll("[data-download]").forEach(function(btn){
 /* ---------- 啟動 ---------- */
 setRole("viewer");
 resetForm();
+if (state.password){
+  $("adminPassword").value = state.password;
+  $("gPassword").value = state.password;
+  pwStatus("這台裝置已記住管理密碼，已自動填入，不用再打。連上 GAS 後會自動檢查是否正確。");
+}
 render();
 if (state.gasUrl){
   /* 這台裝置記住過網址：直接自動連線，不再要求輸入 */
@@ -1339,8 +1459,11 @@ if (state.gasUrl){
   $("setupCard").hidden = true;
   gasStatus("這台裝置已記住 GAS 網址，開啟時自動連線中……");
   gasGet().then(function(){
-    gasStatus("已用這台裝置記住的 GAS 網址自動連線，並讀取最新資料。管理密碼不會被記住，記帳前請先在上方輸入密碼。");
+    gasStatus(state.password
+      ? "已用這台裝置記住的 GAS 網址自動連線，並讀取最新資料。管理密碼也已自動填入，可以直接切換「管理者」記帳。"
+      : "已用這台裝置記住的 GAS 網址自動連線，並讀取最新資料。記帳前請切換「管理者」輸入一次管理密碼，之後這台裝置會記住。");
     toast("已讀取最新存摺資料");
+    if (state.password) verifyPassword({ silent: true });
   }).catch(function(err){
     state.connected = false; render();
     $("setupUrl").value = state.gasUrl;
