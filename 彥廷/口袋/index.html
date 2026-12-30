@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#c24836" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="溫暖存摺" />
+<link rel="icon" href="data:," />
+<title>溫暖存摺</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f2e7d3; --paper:#fffaf0; --paper2:#fbeed6; --ink:#43302a; --muted:#8a7263;
+    --line:#e2d0b2; --shu:#c24836; --shu-deep:#9e3524; --matcha:#75854e; --gold:#b98c44;
+    --sakura:#f4ccd4; --in:#5d7a40; --out:#c24836; --shadow:0 18px 40px rgba(122,84,48,.16);
+    --field:#fffdf7;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#201612; --paper:#2d2019; --paper2:#38271d; --ink:#f4e7d3; --muted:#c6ab90;
+      --line:#4d3828; --shu:#e07a5f; --shu-deep:#eda086; --matcha:#a9bd7f; --gold:#d9b06c;
+      --sakura:#6e4350; --in:#a9bd7f; --out:#e07a5f; --shadow:0 18px 40px rgba(0,0,0,.4);
+      --field:#241811;
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); background:var(--bg);
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.5;
+    background:
+      radial-gradient(circle at 50% 120%, transparent 58%, rgba(185,140,68,.10) 59%, transparent 61%),
+      radial-gradient(circle at 0% 0%, rgba(244,204,212,.35), transparent 42%),
+      radial-gradient(circle at 100% 12%, rgba(117,133,78,.14), transparent 40%);
+    background-size:120px 60px,100% 100%,100% 100%;
+  }
+  .wrap{position:relative; max-width:1060px; margin:0 auto; padding:18px 16px 56px}
+  button,input,select,textarea{font:inherit; color:inherit}
+  button{min-height:44px; cursor:pointer}
+  :focus-visible{outline:3px solid var(--gold); outline-offset:2px; border-radius:8px}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:16px}
+  .role-switch{display:inline-flex; background:var(--paper); border:1.5px solid var(--line); border-radius:999px; padding:4px; box-shadow:var(--shadow)}
+  .role-switch button{
+    border:0; background:transparent; border-radius:999px; padding:8px 22px; font-weight:700;
+    color:var(--muted); min-height:40px; transition:background .2s,color .2s;
+  }
+  .role-switch button[aria-pressed="true"]{background:var(--shu); color:#fff8ec}
+  .status-pill{
+    display:inline-flex; align-items:center; gap:8px; background:var(--paper); border:1.5px solid var(--line);
+    border-radius:999px; padding:7px 16px; font-size:.88rem; color:var(--muted); font-weight:500;
+  }
+  .status-pill .dot{width:9px; height:9px; border-radius:50%; background:var(--gold); flex:none}
+  .status-pill.on .dot{background:var(--matcha)}
+  .status-pill.demo .dot{background:var(--shu)}
+
+  /* ---------- hero / cover ---------- */
+  .hero{display:block}
+  .cover{
+    position:relative; overflow:hidden; background:linear-gradient(150deg,var(--paper) 55%,var(--paper2));
+    border:1.5px solid var(--line); border-radius:26px; box-shadow:var(--shadow);
+    padding:28px 30px 24px;
+  }
+  .cover::after{ /* stitched edge like a paper passbook */
+    content:""; position:absolute; inset:10px; border:1.5px dashed var(--line); border-radius:18px; pointer-events:none;
+  }
+  .vertical{
+    position:absolute; top:26px; right:24px; writing-mode:vertical-rl; letter-spacing:.42em;
+    font-family:"Noto Serif TC",serif; font-weight:700; color:var(--muted); font-size:.95rem;
+  }
+  .account-name{font-family:"Noto Serif TC",serif; font-size:1.55rem; font-weight:900; margin:0 44px 2px 0; letter-spacing:.04em}
+  .account-sub{color:var(--muted); font-size:.9rem; margin:0 44px 18px 0}
+  .balance-label{font-size:.92rem; font-weight:700; color:var(--shu); letter-spacing:.28em; margin:0}
+  .balance{
+    font-family:"Noto Serif TC",serif; font-weight:900; line-height:1.15; margin:2px 0 4px;
+    font-size:clamp(2.5rem,8vw,3.9rem); letter-spacing:.01em; word-break:break-all;
+  }
+  .balance .cur{font-size:.42em; color:var(--muted); font-weight:700; margin-right:.35em; letter-spacing:.1em}
+  .balance-meta{color:var(--muted); font-size:.9rem; margin:0 0 20px}
+  .hanko{
+    position:absolute; right:26px; bottom:96px; width:56px; height:56px; border-radius:50%;
+    background:var(--shu); color:#fff3e2; display:grid; place-items:center; transform:rotate(-9deg);
+    font-family:"Noto Serif TC",serif; font-weight:900; font-size:1.5rem; opacity:.92;
+    box-shadow:inset 0 0 0 2.5px rgba(255,243,226,.55);
+  }
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; position:relative}
+  .stat{background:var(--field); border:1.5px solid var(--line); border-radius:16px; padding:10px 14px}
+  .stat .k{font-size:.8rem; color:var(--muted); font-weight:700; letter-spacing:.12em}
+  .stat .v{font-family:"Noto Serif TC",serif; font-weight:700; font-size:1.12rem; white-space:nowrap}
+  .stat .v.in{color:var(--in)} .stat .v.out{color:var(--out)}
+  /* ---------- ledger ---------- */
+  .card{
+    background:var(--paper); border:1.5px solid var(--line); border-radius:26px;
+    box-shadow:var(--shadow); padding:24px 26px; margin-top:18px;
+  }
+  .card h2{font-family:"Noto Serif TC",serif; font-size:1.3rem; font-weight:900; margin:0; letter-spacing:.05em}
+  .card .hint{color:var(--muted); font-size:.9rem; margin:2px 0 0}
+  .ledger-head{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; justify-content:space-between}
+  .ledger-head .range{color:var(--muted); font-size:.9rem; font-weight:500}
+  .rows{list-style:none; margin:14px 0 0; padding:0}
+  .row{
+    display:flex; align-items:center; gap:14px; padding:13px 6px;
+    border-bottom:1.5px dashed var(--line);
+  }
+  .row:last-child{border-bottom:0}
+  .date-badge{
+    flex:none; width:56px; text-align:center; background:var(--paper2); border:1.5px solid var(--line);
+    border-radius:14px; padding:5px 0 4px; line-height:1.25;
+  }
+  .date-badge .d{font-family:"Noto Serif TC",serif; font-weight:900; font-size:1.05rem}
+  .date-badge .w{font-size:.72rem; color:var(--muted); font-weight:700}
+  .row-main{flex:1 1 auto; min-width:0}
+  .row-title{font-weight:700; overflow-wrap:anywhere}
+  .row-note{color:var(--muted); font-size:.86rem; overflow-wrap:anywhere}
+  .row-amt{flex:none; text-align:right}
+  .row-amt .amt{font-family:"Noto Serif TC",serif; font-weight:900; font-size:1.12rem; white-space:nowrap}
+  .row-amt .amt.in{color:var(--in)} .row-amt .amt.out{color:var(--out)}
+  .row-amt .after{color:var(--muted); font-size:.8rem; white-space:nowrap}
+  .row-actions{display:none; flex:none; gap:6px}
+  body.admin .row-actions{display:flex}
+  .mini-btn{
+    min-height:38px; padding:5px 13px; border-radius:999px; border:1.5px solid var(--line);
+    background:var(--field); font-size:.86rem; font-weight:700; color:var(--muted);
+  }
+  .mini-btn.danger{color:var(--shu); border-color:var(--sakura)}
+  .mini-btn.confirming{background:var(--shu); color:#fff8ec; border-color:var(--shu)}
+  .empty{text-align:center; padding:34px 12px 26px; color:var(--muted)}
+  .empty .big{font-family:"Noto Serif TC",serif; font-size:1.2rem; font-weight:700; color:var(--ink); margin:0 0 4px}
+  .pager{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px}
+  .arrow-btn{
+    display:inline-flex; align-items:center; gap:8px; border:1.5px solid var(--line); background:var(--field);
+    border-radius:999px; padding:9px 20px; font-weight:700; min-height:46px;
+  }
+  .arrow-btn .arr{font-size:1.15rem; line-height:1}
+  .arrow-btn:disabled{opacity:.38; cursor:not-allowed}
+  .arrow-btn:not(:disabled):hover{border-color:var(--shu); color:var(--shu)}
+  .page-info{text-align:center; color:var(--muted); font-size:.9rem; font-weight:500}
+  .dots{display:flex; gap:6px; justify-content:center; margin-top:5px}
+  .dots i{width:8px; height:8px; border-radius:50%; background:var(--line)}
+  .dots i.now{background:var(--shu)}
+
+  /* ---------- admin ---------- */
+  .admin-only{display:none}
+  body.admin .admin-only{display:block}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  form .fields{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px}
+  label.f{display:block; font-size:.88rem; font-weight:700; color:var(--muted)}
+  label.f input,label.f select{
+    display:block; width:100%; margin-top:5px; min-height:46px; padding:9px 13px;
+    border:1.5px solid var(--line); border-radius:13px; background:var(--field); font-weight:500;
+  }
+  .span2{grid-column:span 2}
+  .type-toggle{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:5px}
+  .type-toggle button{
+    border:1.5px solid var(--line); background:var(--field); border-radius:13px; font-weight:700; color:var(--muted); min-height:46px;
+  }
+  .type-toggle button[aria-pressed="true"].t-in{background:var(--matcha); border-color:var(--matcha); color:#fffdf2}
+  .type-toggle button[aria-pressed="true"].t-out{background:var(--shu); border-color:var(--shu); color:#fff8ec}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px;
+    border:1.5px solid var(--line); background:var(--field); padding:10px 22px; font-weight:700; min-height:46px;
+    text-decoration:none;
+  }
+  .btn.primary{background:var(--shu); border-color:var(--shu); color:#fff8ec}
+  .btn.primary:hover{background:var(--shu-deep)}
+  .btn.matcha{background:var(--matcha); border-color:var(--matcha); color:#fffdf2}
+  .btn-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+  .note-box{
+    background:var(--paper2); border:1.5px dashed var(--line); border-radius:16px;
+    padding:13px 16px; font-size:.9rem; color:var(--muted); margin-top:14px;
+  }
+  .note-box b{color:var(--ink)}
+  details.deploy{border-top:1.5px dashed var(--line); padding:14px 2px 4px; margin-top:6px}
+  details.deploy:first-of-type{border-top:0}
+  details.deploy summary{
+    cursor:pointer; font-family:"Noto Serif TC",serif; font-weight:700; font-size:1.05rem;
+    padding:8px 0; min-height:44px; display:flex; align-items:center; gap:10px; list-style:none;
+  }
+  details.deploy summary::-webkit-details-marker{display:none}
+  details.deploy summary .step{
+    flex:none; width:30px; height:30px; border-radius:50%; background:var(--shu); color:#fff8ec;
+    display:grid; place-items:center; font-size:.92rem; font-family:"Noto Sans TC",sans-serif;
+  }
+  details.deploy ol{margin:4px 0 8px; padding-left:1.4em; color:var(--muted); font-size:.94rem}
+  details.deploy ol b{color:var(--ink)}
+  code{background:var(--paper2); border:1px solid var(--line); border-radius:7px; padding:1px 7px; font-size:.88em; overflow-wrap:anywhere}
+  .file-tree{
+    background:var(--field); border:1.5px solid var(--line); border-radius:14px; padding:12px 16px;
+    font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.88rem; white-space:pre; overflow-x:auto; margin:10px 0;
+  }
+  .setup-card{margin-top:0; margin-bottom:18px; border-color:var(--shu)}
+  .setup-card .hint b{color:var(--ink)}
+  .setup-card form .fields{display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px}
+  .viewer-note{margin-top:18px; text-align:center; color:var(--muted); font-size:.92rem}
+  body.admin .viewer-note{display:none}
+  footer{margin-top:26px; text-align:center; color:var(--muted); font-size:.85rem; letter-spacing:.14em}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px); background:var(--ink); color:var(--paper); border-radius:999px;
+    padding:11px 24px; font-weight:700; font-size:.94rem; opacity:0; pointer-events:none;
+    transition:opacity .25s,transform .25s; z-index:50; max-width:92vw; text-align:center; box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+  @media (max-width:760px){
+    .wrap{padding:14px 12px 48px}
+    .cover{padding:24px 20px 20px}
+    .hanko{bottom:auto; top:136px; right:58px; width:48px; height:48px; font-size:1.25rem}
+    .card{padding:20px 16px}
+    .grid2{grid-template-columns:1fr}
+    .stats{gap:8px}
+    .stat{padding:8px 10px}
+    .stat .v{font-size:1rem}
+    .row{gap:10px; padding:12px 2px}
+    .date-badge{width:50px}
+    body.admin .row{flex-wrap:wrap}
+    body.admin .row-actions{width:100%; justify-content:flex-end}
+    .arrow-btn{padding:9px 16px}
+    form .fields{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="role-switch" role="group" aria-label="身分切換">
+      <button type="button" id="roleViewer" aria-pressed="true">觀看者</button>
+      <button type="button" id="roleAdmin" aria-pressed="false">管理者</button>
+    </div>
+    <span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">尚未連線</span></span>
+  </div>
+
+  <section class="card setup-card" id="setupCard" hidden aria-label="第一次設定連線">
+    <h2>第一次打開：貼上 GAS 網址</h2>
+    <p class="hint">只要輸入這一次。連線成功後，網址會記在<b>這台裝置的瀏覽器</b>裡，下次打開自動連線、不用再輸入。網址<b>不會寫進 index.html 檔案</b>；換手機或換瀏覽器時，要在那台裝置再輸入一次。</p>
+    <form id="setupForm">
+      <div class="fields">
+        <label class="f">GAS 網頁應用程式網址（…/exec）<input type="url" id="setupUrl" placeholder="https://script.google.com/macros/s/……/exec" autocomplete="off" /></label>
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn primary">連線並記住</button>
+        <button type="button" class="btn" id="setupSkipBtn">還沒有網址，先試用看看</button>
+      </div>
+    </form>
+    <div class="note-box" id="setupStatus" hidden></div>
+    <div class="note-box"><b>試算表空白就可以</b>，不用自己建欄位。第一次連線時，程式會自動建立「存摺明細」與「存摺設定」兩張工作表和欄位（明細欄位：id、date、type、title、amount、note、createdAt）。還沒部署 GAS 的話，切換到「管理者」看下方部署教學第 1 步。</div>
+  </section>
+
+  <section class="hero">
+    <div class="cover">
+      <div class="vertical" aria-hidden="true">積少成多・ちょきん</div>
+      <h1 class="account-name" id="accountName">我的溫暖存摺</h1>
+      <p class="account-sub">一筆一筆，慢慢存成安心。</p>
+      <p class="balance-label">現在餘額</p>
+      <p class="balance"><span class="cur">NT$</span><span id="balanceNum">0</span></p>
+      <p class="balance-meta" id="balanceMeta">期初 NT$ 0 · 共 0 筆</p>
+      <div class="hanko" aria-hidden="true">貯</div>
+      <div class="stats">
+        <div class="stat"><div class="k">本月存入</div><div class="v in" id="statIn">+0</div></div>
+        <div class="stat"><div class="k">本月支出</div><div class="v out" id="statOut">−0</div></div>
+        <div class="stat"><div class="k">本月淨額</div><div class="v" id="statNet">0</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="存摺明細">
+    <div class="ledger-head">
+      <div>
+        <h2>存摺明細</h2>
+        <p class="hint">最新 5 筆先看，超過的用箭頭翻頁。</p>
+      </div>
+      <span class="range" id="rangeText"></span>
+    </div>
+    <ul class="rows" id="rows"></ul>
+    <div class="empty" id="emptyState">
+      <p class="big">存摺還是空白的</p>
+      <p>切換到「管理者」，記下第一筆存款吧。</p>
+    </div>
+    <nav class="pager" aria-label="明細翻頁">
+      <button type="button" class="arrow-btn" id="prevBtn"><span class="arr" aria-hidden="true">←</span>較新</button>
+      <div class="page-info"><span id="pageText">第 1 / 1 頁</span><div class="dots" id="dots" aria-hidden="true"></div></div>
+      <button type="button" class="arrow-btn" id="nextBtn">較舊<span class="arr" aria-hidden="true">→</span></button>
+    </nav>
+  </section>
+
+  <p class="viewer-note">觀看者模式只能看餘額與明細，不能修改。記帳請切換到「管理者」。</p>
+
+  <!-- ============ 管理者 ============ -->
+  <div class="admin-only">
+    <div class="grid2">
+      <section class="card" aria-label="記一筆">
+        <h2 id="formTitle">記一筆</h2>
+        <p class="hint">存入或支出，寫進存摺裡。</p>
+        <form id="entryForm">
+          <div class="fields">
+            <label class="f">日期<input type="date" id="fDate" required /></label>
+            <div>
+              <span class="f" style="display:block">類型</span>
+              <div class="type-toggle" role="group" aria-label="存入或支出">
+                <button type="button" class="t-in" id="typeIn" aria-pressed="true">存入 ＋</button>
+                <button type="button" class="t-out" id="typeOut" aria-pressed="false">支出 −</button>
+              </div>
+            </div>
+            <label class="f span2">項目<input type="text" id="fTitle" placeholder="例如：零用錢、買文具" maxlength="60" required /></label>
+            <label class="f">金額（NT$）<input type="number" id="fAmount" min="1" step="1" inputmode="numeric" placeholder="100" required /></label>
+            <label class="f">備註（可空）<input type="text" id="fNote" placeholder="想記下來的話" maxlength="80" /></label>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn primary" id="submitBtn">寫進存摺</button>
+            <button type="button" class="btn" id="cancelEditBtn" hidden>取消編輯</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-label="存摺設定">
+        <h2>存摺設定</h2>
+        <p class="hint">帳戶名稱與期初餘額。</p>
+        <form id="metaForm">
+          <div class="fields">
+            <label class="f span2">帳戶名稱<input type="text" id="mAccount" maxlength="30" /></label>
+            <label class="f span2">期初餘額（NT$）<input type="number" id="mOpening" step="1" inputmode="numeric" /></label>
+          </div>
+          <div class="btn-row"><button type="submit" class="btn matcha">套用設定</button></div>
+        </form>
+        <div class="note-box">還沒接上 Google GAS 之前，這裡是<b>本機試用模式</b>：資料只留在這個畫面，重新整理就會消失。接上 GAS 後，每一筆都會存進你的 Google 試算表；GAS 網址只記在這台裝置的瀏覽器，不寫進網頁檔案。</div>
+      </section>
+    </div>
+
+    <section class="card" aria-label="連接 Google GAS">
+      <h2>連接 Google GAS</h2>
+      <p class="hint">把存摺資料存在 Google 試算表裡。觀看者不用密碼就能讀；管理者寫入時，GAS 會檢查管理密碼。GAS 網址連線成功後會記在這台裝置的瀏覽器，下次打開不用再輸入，也不會寫進 index.html。</p>
+      <form id="gasForm">
+        <div class="fields" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+          <label class="f span2">GAS 網頁應用程式網址（…/exec，記在這台裝置）<input type="url" id="gUrl" placeholder="https://script.google.com/macros/s/……/exec" autocomplete="off" /></label>
+          <label class="f span2">管理密碼（寫入時用，不會存在裝置上）<input type="password" id="gPassword" placeholder="與 Code.gs 裡的 ADMIN_PASSWORD 相同" autocomplete="off" /></label>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn primary">連線並記住</button>
+          <button type="button" class="btn" id="gasReloadBtn">重新讀取最新資料</button>
+          <button type="button" class="btn" id="gasForgetBtn">忘記這台裝置記住的網址</button>
+        </div>
+      </form>
+      <div class="note-box" id="gasStatus">尚未連線。先照下方「部署教學」第 1 步拿到 GAS 網址，再貼回來這裡；連線成功後這台裝置會記住，下次不用再輸入。</div>
+    </section>
+
+    <section class="card" aria-label="資料工具">
+      <h2>資料工具</h2>
+      <p class="hint">示範、備份與匯出。</p>
+      <div class="btn-row">
+        <button type="button" class="btn" id="demoBtn">載入示範資料</button>
+        <button type="button" class="btn" id="exportCsvBtn">匯出 CSV</button>
+        <button type="button" class="btn" id="exportJsonBtn">匯出 JSON 備份</button>
+        <label class="btn" for="importFile" style="cursor:pointer">匯入 JSON 備份</label>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+        <button type="button" class="btn" id="clearBtn">清空本機資料</button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="部署教學">
+      <h2>部署教學：GAS ＋ GitHub Pages ＋ PWA</h2>
+      <p class="hint">照順序做一次，之後觀看者打開網址就能看餘額，還能把存摺加到手機主畫面。</p>
+
+      <details class="deploy" open>
+        <summary><span class="step">1</span>Google 試算表 ＋ GAS（存資料）</summary>
+        <ol>
+          <li>新建一個 <b>Google 試算表</b>，<b>保持完全空白就可以</b>，不用自己建工作表、不用打欄位名稱。點上方 <b>擴充功能 → Apps Script</b>。</li>
+          <li>把編輯器裡的內容全部刪掉，貼上下面複製的 <code>Code.gs</code>，並把第一行的 <code>ADMIN_PASSWORD</code> 改成你自己的管理密碼。</li>
+          <li>點 <b>部署 → 新增部署作業 → 網頁應用程式</b>：執行身分選「我」，存取權選「所有人」，按部署並授權。</li>
+          <li>複製產生的 <code>https://script.google.com/macros/s/……/exec</code> 網址，貼回上方「連接 Google GAS」，按「連線並記住」。網址會記在這台裝置的瀏覽器，下次打開不用再輸入；它不會被寫進 index.html 檔案。</li>
+          <li>之後改了 Code.gs，要再部署一次「新版本」，網址才會更新到新程式。</li>
+        </ol>
+        <div class="note-box"><b>欄位不用自己建</b>：第一次連線時，程式會自動在試算表建立兩張工作表——「存摺明細」（欄位依序是 id、date、type、title、amount、note、createdAt）和「存摺設定」（account、opening）。原本那張空白工作表留著沒關係。之後不要改這兩張工作表的名稱，也不要改第一列欄位名稱，不然程式會找不到資料。</div>
+        <div class="btn-row">
+          <button type="button" class="btn primary" data-copy="gas">複製 Code.gs</button>
+          <button type="button" class="btn" data-download="gas">下載 Code.gs</button>
+        </div>
+      </details>
+
+      <details class="deploy">
+        <summary><span class="step">2</span>GitHub Pages（放網頁）</summary>
+        <ol>
+          <li>在 GitHub 新建一個 repo，例如 <code>wennuan-passbook</code>（公開）。</li>
+          <li>下載下面四個檔案，上傳到 repo，結構如下。<code>index.html</code> 裡面<b>不含 GAS 網址</b>：每台裝置第一次打開時輸入一次網址，之後那台裝置的瀏覽器會記住、自動連線，不用再輸入。</li>
+          <li>repo 的 <b>Settings → Pages</b>：Source 選 <code>main</code> 分支、<code>/ (root)</code>，按 Save。</li>
+          <li>等一兩分鐘，網址就是 <code>https://你的帳號.github.io/wennuan-passbook/</code>。</li>
+        </ol>
+        <div class="file-tree">wennuan-passbook/
+├─ index.html
+├─ manifest.webmanifest
+├─ sw.js
+└─ icon.svg</div>
+        <div class="btn-row">
+          <button type="button" class="btn primary" data-download="index">下載 index.html</button>
+          <button type="button" class="btn" data-download="manifest">下載 manifest.webmanifest</button>
+          <button type="button" class="btn" data-download="sw">下載 sw.js</button>
+          <button type="button" class="btn" data-download="icon">下載 icon.svg</button>
+        </div>
+      </details>
+
+      <details class="deploy">
+        <summary><span class="step">3</span>PWA（加到手機主畫面）</summary>
+        <ol>
+          <li>用手機瀏覽器打開你的 GitHub Pages 網址。</li>
+          <li><b>Android Chrome</b>：選單 →「安裝應用程式」或「加到主畫面」。</li>
+          <li><b>iPhone Safari</b>：分享按鈕 →「加入主畫面」。</li>
+          <li>之後點主畫面的「溫暖存摺」圖示，就像 App 一樣全螢幕打開；明細資料每次開啟都會向 GAS 讀最新的一份。</li>
+        </ol>
+        <div class="note-box">權限怎麼分：<b>觀看者</b>在自己的裝置第一次打開時輸入一次 GAS 網址（之後該裝置會記住），只能讀餘額與明細；<b>管理者</b>切換後還要輸入管理密碼，GAS 檢查通過才允許新增、編輯、刪除。GAS 網址只存在各裝置的瀏覽器、管理密碼不儲存在任何裝置，兩者都不會寫進 index.html；密碼不要分享給觀看者。</div>
+      </details>
+    </section>
+  </div>
+
+  <footer>溫暖存摺 ・ 一筆一筆，慢慢來</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* GAS 網址不寫在網頁檔案裡：第一次輸入、連線成功後，記在這台裝置的瀏覽器
+   （localStorage），下次打開自動連線。管理密碼不儲存。 */
+var GAS_URL_STORAGE_KEY = "wennuan-passbook:gas-url";
+function loadSavedGasUrl(){
+  try { return localStorage.getItem(GAS_URL_STORAGE_KEY) || ""; }
+  catch (e) { return ""; }
+}
+function saveGasUrl(url){
+  try { localStorage.setItem(GAS_URL_STORAGE_KEY, url); } catch (e) {}
+}
+function forgetSavedGasUrl(){
+  try { localStorage.removeItem(GAS_URL_STORAGE_KEY); } catch (e) {}
+}
+function isValidGasUrl(url){
+  return /^https:\/\/script\.google\.com\/.+\/exec(\?.*)?$/.test(url || "");
+}
+
+var PAGE_SIZE = 5;
+var seqCounter = 0;
+var state = {
+  role: "viewer",
+  account: "我的溫暖存摺",
+  opening: 0,
+  entries: [],
+  page: 0,
+  formType: "in",
+  editingId: null,
+  gasUrl: loadSavedGasUrl(),
+  password: "",
+  connected: false,
+  demo: false,
+  lastSync: null
+};
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function fmt(n){
+  var v = Math.round(Number(n) || 0);
+  return (v < 0 ? "−" : "") + Math.abs(v).toLocaleString("zh-TW");
+}
+function fmtSigned(n){
+  var v = Math.round(Number(n) || 0);
+  return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("zh-TW");
+}
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function offsetDate(days){
+  var d = new Date(); d.setDate(d.getDate() + days);
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+var WEEK = ["日","一","二","三","四","五","六"];
+function dateParts(s){
+  var p = String(s).split("-");
+  var d = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+  return { md: p[1] + "/" + p[2], week: "週" + WEEK[d.getDay()], year: p[0] };
+}
+function newId(){ return "e" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+
+/* ---------- 計算 ---------- */
+function sortedAsc(){
+  return state.entries.slice().sort(function(a,b){
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    return (a.seq||0) - (b.seq||0);
+  });
+}
+function withBalanceDesc(){
+  var bal = Number(state.opening) || 0;
+  var asc = sortedAsc().map(function(e){
+    bal += (e.type === "in" ? 1 : -1) * (Number(e.amount) || 0);
+    var copy = Object.assign({}, e); copy.after = bal; return copy;
+  });
+  return { list: asc.reverse(), balance: bal };
+}
+
+/* ---------- 畫面 ---------- */
+function render(){
+  var r = withBalanceDesc();
+  var list = r.list;
+  var pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if (state.page > pages - 1) state.page = pages - 1;
+  if (state.page < 0) state.page = 0;
+
+  $("accountName").textContent = state.account || "我的溫暖存摺";
+  $("balanceNum").textContent = fmt(r.balance);
+  var meta = "期初 NT$ " + fmt(state.opening) + " · 共 " + list.length + " 筆";
+  if (state.lastSync) meta += " · 更新於 " + state.lastSync;
+  $("balanceMeta").textContent = meta;
+
+  var ym = todayStr().slice(0,7), mIn = 0, mOut = 0;
+  state.entries.forEach(function(e){
+    if (String(e.date).slice(0,7) === ym){
+      if (e.type === "in") mIn += Number(e.amount)||0; else mOut += Number(e.amount)||0;
+    }
+  });
+  $("statIn").textContent = "+" + fmt(mIn);
+  $("statOut").textContent = "−" + fmt(mOut);
+  $("statNet").textContent = fmtSigned(mIn - mOut);
+
+  var start = state.page * PAGE_SIZE;
+  var slice = list.slice(start, start + PAGE_SIZE);
+  $("rows").innerHTML = slice.map(function(e){
+    var dp = dateParts(e.date);
+    var isIn = e.type === "in";
+    return '<li class="row">'
+      + '<div class="date-badge"><div class="d">' + esc(dp.md) + '</div><div class="w">' + esc(dp.week) + '</div></div>'
+      + '<div class="row-main"><div class="row-title">' + esc(e.title) + '</div>'
+      + (e.note ? '<div class="row-note">' + esc(e.note) + '</div>' : '')
+      + '</div>'
+      + '<div class="row-amt"><div class="amt ' + (isIn ? "in" : "out") + '">' + (isIn ? "+" : "−") + fmt(e.amount) + '</div>'
+      + '<div class="after">餘額 ' + fmt(e.after) + '</div></div>'
+      + '<div class="row-actions">'
+      +   '<button type="button" class="mini-btn" data-edit="' + esc(e.id) + '">編輯</button>'
+      +   '<button type="button" class="mini-btn danger" data-del="' + esc(e.id) + '">刪除</button>'
+      + '</div></li>';
+  }).join("");
+  $("emptyState").style.display = list.length ? "none" : "block";
+  $("rangeText").textContent = list.length
+    ? "顯示第 " + (start+1) + "–" + (start + slice.length) + " 筆（最新在前）"
+    : "";
+  $("pageText").textContent = "第 " + (state.page+1) + " / " + pages + " 頁";
+  $("prevBtn").disabled = state.page <= 0;
+  $("nextBtn").disabled = state.page >= pages - 1;
+  var dots = "";
+  for (var i = 0; i < pages && pages <= 12; i++){
+    dots += '<i class="' + (i === state.page ? "now" : "") + '"></i>';
+  }
+  $("dots").innerHTML = dots;
+
+  var pill = $("statusPill");
+  pill.classList.toggle("on", state.connected);
+  pill.classList.toggle("demo", state.demo && !state.connected);
+  $("statusText").textContent = state.connected
+    ? "已連接 GAS · 資料存在 Google 試算表"
+    : state.demo ? "示範資料（不是你的真實存摺）"
+    : state.gasUrl ? "已記住 GAS 網址 · 尚未連上"
+    : "本機試用模式";
+}
+
+/* ---------- 身分 ---------- */
+function setRole(role){
+  state.role = role;
+  document.body.classList.toggle("admin", role === "admin");
+  $("roleViewer").setAttribute("aria-pressed", role === "viewer" ? "true" : "false");
+  $("roleAdmin").setAttribute("aria-pressed", role === "admin" ? "true" : "false");
+  if (role === "admin"){
+    $("mAccount").value = state.account;
+    $("mOpening").value = state.opening;
+    $("gUrl").value = state.gasUrl;
+  }
+}
+$("roleViewer").addEventListener("click", function(){ setRole("viewer"); });
+$("roleAdmin").addEventListener("click", function(){ setRole("admin"); });
+
+/* ---------- 翻頁（箭頭） ---------- */
+$("prevBtn").addEventListener("click", function(){ state.page--; render(); });
+$("nextBtn").addEventListener("click", function(){ state.page++; render(); });
+document.addEventListener("keydown", function(ev){
+  var tag = (ev.target && ev.target.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  if (ev.key === "ArrowLeft" && !$("prevBtn").disabled){ state.page--; render(); }
+  if (ev.key === "ArrowRight" && !$("nextBtn").disabled){ state.page++; render(); }
+});
+
+/* ---------- GAS 連線 ---------- */
+function applyRemote(data){
+  state.account = data.account || state.account;
+  state.opening = Number(data.opening) || 0;
+  state.entries = (data.entries || []).map(function(e, i){
+    return { id: String(e.id || newId()), date: String(e.date), type: e.type === "out" ? "out" : "in",
+             title: String(e.title || ""), amount: Math.abs(Number(e.amount) || 0),
+             note: String(e.note || ""), seq: i };
+  });
+  seqCounter = state.entries.length;
+  state.connected = true; state.demo = false; state.page = 0;
+  var d = new Date();
+  state.lastSync = String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  $("mAccount").value = state.account;
+  $("mOpening").value = state.opening;
+  render();
+}
+function gasGet(){
+  var url = state.gasUrl + (state.gasUrl.indexOf("?") >= 0 ? "&" : "?") + "action=list";
+  return fetch(url).then(function(res){ return res.json(); }).then(function(data){
+    if (!data || data.ok === false) throw new Error((data && data.error) || "GAS 回傳錯誤");
+    applyRemote(data);
+  });
+}
+function gasPost(payload){
+  payload.password = state.password;
+  return fetch(state.gasUrl, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  }).then(function(res){ return res.json(); }).then(function(data){
+    if (!data || data.ok === false) throw new Error((data && data.error) || "GAS 回傳錯誤");
+    applyRemote(data);
+  });
+}
+function gasStatus(msg){ $("gasStatus").textContent = msg; }
+
+/* 連線成功才把網址記在這台裝置；失敗不覆蓋之前記住的網址 */
+function connectWithUrl(url){
+  state.gasUrl = url;
+  return gasGet().then(function(){
+    saveGasUrl(url);
+    $("gUrl").value = url;
+    $("setupUrl").value = "";
+    $("setupCard").hidden = true;
+    render();
+  });
+}
+function setupStatus(msg){
+  var box = $("setupStatus");
+  box.hidden = !msg;
+  box.textContent = msg || "";
+}
+
+$("setupForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var url = $("setupUrl").value.trim();
+  if (!url){ toast("請先貼上 GAS 網址"); return; }
+  if (!isValidGasUrl(url)){
+    setupStatus("這個網址看起來不對：要是 https://script.google.com/macros/s/……/exec 結尾的網頁應用程式網址。");
+    return;
+  }
+  setupStatus("連線中……");
+  connectWithUrl(url).then(function(){
+    setupStatus("");
+    gasStatus("連線成功，已讀取最新資料。網址已記在這台裝置的瀏覽器，下次打開不用再輸入。");
+    toast("已連接 GAS，下次打開不用再輸入網址");
+  }).catch(function(err){
+    state.connected = false; render();
+    setupStatus("連線失敗：" + err.message + "。請確認網址是 …/exec 結尾，且部署時存取權選「所有人」。連線成功前不會記住網址，修正後再按一次即可。");
+    toast("連線失敗，請看下方說明");
+  });
+});
+$("setupSkipBtn").addEventListener("click", function(){
+  $("setupCard").hidden = true;
+  toast("先用本機試用模式；還沒設定前，下次打開還會提醒輸入網址");
+});
+
+$("gasForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var url = $("gUrl").value.trim();
+  state.password = $("gPassword").value;
+  if (!url){ toast("請先貼上 GAS 網址"); return; }
+  if (!isValidGasUrl(url)){
+    gasStatus("這個網址看起來不對：要是 https://script.google.com/macros/s/……/exec 結尾的網頁應用程式網址。");
+    return;
+  }
+  gasStatus("連線中……");
+  connectWithUrl(url).then(function(){
+    gasStatus("連線成功，已讀取最新資料。網址已記在這台裝置的瀏覽器，下次打開自動連線、不用再輸入；之後新增、編輯、刪除都會直接存進 Google 試算表（寫入時會檢查管理密碼，密碼不會被記住）。");
+    toast("已連接 GAS");
+  }).catch(function(err){
+    state.connected = false; render();
+    gasStatus("連線失敗：" + err.message + "。請確認網址是 …/exec 結尾，且部署時存取權選「所有人」。這次輸入的網址沒有被記住。");
+    toast("連線失敗，請看下方說明");
+  });
+});
+$("gasReloadBtn").addEventListener("click", function(){
+  var url = $("gUrl").value.trim() || state.gasUrl;
+  if (!url){ toast("請先貼上 GAS 網址"); return; }
+  connectWithUrl(url).then(function(){ toast("已讀取最新資料"); })
+          .catch(function(err){ toast("讀取失敗：" + err.message); });
+});
+$("gasForgetBtn").addEventListener("click", function(){
+  forgetSavedGasUrl();
+  state.gasUrl = "";
+  state.connected = false;
+  state.lastSync = null;
+  $("gUrl").value = "";
+  $("setupCard").hidden = false;
+  gasStatus("已忘記這台裝置記住的 GAS 網址（Google 試算表裡的資料不受影響）。下次打開會再請你輸入一次。");
+  render();
+  toast("已忘記這台裝置記住的網址");
+});
+
+/* 有 GAS 網址時，寫入走 GAS；沒有就只改本機畫面 */
+function commit(payload, applyLocal, doneMsg){
+  if (state.gasUrl && state.connected){
+    state.password = $("gPassword").value;
+    return gasPost(payload).then(function(){ toast(doneMsg); })
+      .catch(function(err){ toast("GAS 寫入失敗：" + err.message); });
+  }
+  applyLocal(); state.page = 0; render(); toast(doneMsg);
+  return Promise.resolve();
+}
+
+/* ---------- 記一筆 / 編輯 ---------- */
+function setFormType(t){
+  state.formType = t;
+  $("typeIn").setAttribute("aria-pressed", t === "in" ? "true" : "false");
+  $("typeOut").setAttribute("aria-pressed", t === "out" ? "true" : "false");
+}
+$("typeIn").addEventListener("click", function(){ setFormType("in"); });
+$("typeOut").addEventListener("click", function(){ setFormType("out"); });
+
+function resetForm(){
+  state.editingId = null;
+  $("formTitle").textContent = "記一筆";
+  $("submitBtn").textContent = "寫進存摺";
+  $("cancelEditBtn").hidden = true;
+  $("fDate").value = todayStr();
+  $("fTitle").value = ""; $("fAmount").value = ""; $("fNote").value = "";
+  setFormType("in");
+}
+$("cancelEditBtn").addEventListener("click", resetForm);
+
+$("entryForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var entry = {
+    id: state.editingId || newId(),
+    date: $("fDate").value || todayStr(),
+    type: state.formType,
+    title: $("fTitle").value.trim(),
+    amount: Math.abs(Number($("fAmount").value) || 0),
+    note: $("fNote").value.trim()
+  };
+  if (!entry.title){ toast("請填項目名稱"); return; }
+  if (!entry.amount){ toast("請填大於 0 的金額"); return; }
+  var editing = !!state.editingId;
+  commit(
+    { action: editing ? "update" : "add", entry: entry },
+    function(){
+      if (editing){
+        state.entries = state.entries.map(function(e){
+          return e.id === entry.id ? Object.assign({}, e, entry) : e;
+        });
+      } else {
+        entry.seq = ++seqCounter;
+        state.entries.push(entry);
+      }
+      state.demo = false;
+    },
+    editing ? "已更新這一筆" : "已寫進存摺"
+  ).then(resetForm);
+});
+
+/* 明細上的編輯 / 刪除（刪除要按兩次確認） */
+$("rows").addEventListener("click", function(ev){
+  var editBtn = ev.target.closest("[data-edit]");
+  var delBtn = ev.target.closest("[data-del]");
+  if (editBtn){
+    var e = state.entries.find(function(x){ return x.id === editBtn.getAttribute("data-edit"); });
+    if (!e) return;
+    state.editingId = e.id;
+    $("formTitle").textContent = "編輯這一筆";
+    $("submitBtn").textContent = "儲存修改";
+    $("cancelEditBtn").hidden = false;
+    $("fDate").value = e.date; $("fTitle").value = e.title;
+    $("fAmount").value = e.amount; $("fNote").value = e.note || "";
+    setFormType(e.type);
+    $("entryForm").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  if (delBtn){
+    if (!delBtn.classList.contains("confirming")){
+      delBtn.classList.add("confirming"); delBtn.textContent = "確定刪除？";
+      setTimeout(function(){ delBtn.classList.remove("confirming"); delBtn.textContent = "刪除"; }, 3000);
+      return;
+    }
+    var id = delBtn.getAttribute("data-del");
+    commit({ action: "delete", id: id }, function(){
+      state.entries = state.entries.filter(function(x){ return x.id !== id; });
+    }, "已刪除這一筆");
+  }
+});
+
+/* ---------- 設定 ---------- */
+$("metaForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var account = $("mAccount").value.trim() || "我的溫暖存摺";
+  var opening = Number($("mOpening").value) || 0;
+  commit({ action: "setMeta", account: account, opening: opening }, function(){
+    state.account = account; state.opening = opening;
+  }, "設定已套用");
+});
+</script>
+<script>
+"use strict";
+/* ---------- 資料工具 ---------- */
+function downloadFile(name, content, type){
+  var blob = new Blob([content], { type: type || "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
+function copyText(text, doneMsg){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(doneMsg); }
+    catch (e) { toast("複製失敗，請改用下載檔案"); }
+    ta.remove();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
+  } else fallback();
+}
+
+$("demoBtn").addEventListener("click", function(){
+  var demo = [
+    [-21, "in",  "【示範】零用錢", 500, "每週固定存入"],
+    [-19, "out", "【示範】買文具", 120, ""],
+    [-16, "in",  "【示範】幫忙做家事", 200, "謝謝媽媽"],
+    [-13, "out", "【示範】點心", 60, ""],
+    [-10, "in",  "【示範】零用錢", 500, ""],
+    [-7,  "out", "【示範】故事書", 280, "二手書店"],
+    [-3,  "in",  "【示範】紅包存起來", 1000, "先存一半"],
+    [0,   "out", "【示範】公車票", 30, ""]
+  ];
+  state.opening = 1000;
+  state.entries = demo.map(function(d, i){
+    return { id: newId(), date: offsetDate(d[0]), type: d[1], title: d[2], amount: d[3], note: d[4], seq: i + 1 };
+  });
+  seqCounter = demo.length;
+  state.demo = true; state.connected = false; state.page = 0;
+  $("mOpening").value = state.opening;
+  render();
+  toast("已載入示範資料，用 → 箭頭翻到較舊的明細");
+});
+
+$("exportCsvBtn").addEventListener("click", function(){
+  var r = withBalanceDesc();
+  var lines = ["日期,類型,項目,金額,備註,餘額"];
+  r.list.slice().reverse().forEach(function(e){
+    function q(s){ return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; }
+    lines.push([e.date, e.type === "in" ? "存入" : "支出", q(e.title),
+      (e.type === "in" ? "" : "-") + e.amount, q(e.note || ""), e.after].join(","));
+  });
+  downloadFile("wennuan-passbook.csv", "﻿" + lines.join("\r\n"), "text/csv;charset=utf-8");
+  toast("已匯出 CSV");
+});
+$("exportJsonBtn").addEventListener("click", function(){
+  downloadFile("wennuan-passbook-backup.json", JSON.stringify({
+    account: state.account, opening: state.opening, entries: sortedAsc()
+  }, null, 2), "application/json;charset=utf-8");
+  toast("已匯出 JSON 備份");
+});
+$("importFile").addEventListener("change", function(ev){
+  var file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  file.text().then(function(text){
+    var data = JSON.parse(text);
+    var entries = Array.isArray(data) ? data : data.entries;
+    if (!Array.isArray(entries)) throw new Error("格式不對");
+    state.account = data.account || state.account;
+    state.opening = Number(data.opening) || 0;
+    state.entries = entries.map(function(e, i){
+      return { id: String(e.id || newId()), date: String(e.date), type: e.type === "out" ? "out" : "in",
+               title: String(e.title || ""), amount: Math.abs(Number(e.amount) || 0),
+               note: String(e.note || ""), seq: i + 1 };
+    });
+    seqCounter = state.entries.length;
+    state.demo = false; state.page = 0;
+    $("mAccount").value = state.account; $("mOpening").value = state.opening;
+    render(); toast("已匯入備份");
+  }).catch(function(){ toast("匯入失敗：不是正確的備份檔"); });
+  ev.target.value = "";
+});
+$("clearBtn").addEventListener("click", function(){
+  if (!this.classList.contains("confirming")){
+    this.classList.add("confirming"); this.textContent = "確定清空本機資料？";
+    var btn = this;
+    setTimeout(function(){ btn.classList.remove("confirming"); btn.textContent = "清空本機資料"; }, 3000);
+    return;
+  }
+  this.classList.remove("confirming"); this.textContent = "清空本機資料";
+  state.entries = []; state.opening = 0; state.demo = false; state.page = 0;
+  $("mOpening").value = 0;
+  render(); toast("本機資料已清空（GAS 試算表不受影響）");
+});
+
+/* ---------- 部署檔案內容 ---------- */
+var CODE_GS = [
+"// 溫暖存摺 — Google Apps Script 後端",
+"// 貼到 Google 試算表 → 擴充功能 → Apps Script，改好密碼後部署為「網頁應用程式」。",
+"// 觀看者：doGet 讀取（免密碼）。管理者：doPost 寫入（檢查密碼）。",
+"",
+"const ADMIN_PASSWORD = '請改成你的管理密碼';",
+"const SHEET_NAME = '存摺明細';",
+"const META_SHEET = '存摺設定';",
+"",
+"function doGet(e) {",
+"  return json_(readAll_());",
+"}",
+"",
+"function doPost(e) {",
+"  try {",
+"    const body = JSON.parse(e.postData.contents);",
+"    if (body.password !== ADMIN_PASSWORD) {",
+"      return json_({ ok: false, error: '管理密碼不正確' });",
+"    }",
+"    const lock = LockService.getScriptLock();",
+"    lock.waitLock(10000);",
+"    try {",
+"      if (body.action === 'add') addEntry_(body.entry);",
+"      else if (body.action === 'update') updateEntry_(body.entry);",
+"      else if (body.action === 'delete') deleteEntry_(body.id);",
+"      else if (body.action === 'setMeta') setMeta_(body.account, body.opening);",
+"      else return json_({ ok: false, error: '未知的 action' });",
+"    } finally {",
+"      lock.releaseLock();",
+"    }",
+"    return json_(readAll_());",
+"  } catch (err) {",
+"    return json_({ ok: false, error: String(err) });",
+"  }",
+"}",
+"",
+"function sheets_() {",
+"  const ss = SpreadsheetApp.getActiveSpreadsheet();",
+"  let sheet = ss.getSheetByName(SHEET_NAME);",
+"  if (!sheet) {",
+"    sheet = ss.insertSheet(SHEET_NAME);",
+"    sheet.appendRow(['id', 'date', 'type', 'title', 'amount', 'note', 'createdAt']);",
+"  }",
+"  let meta = ss.getSheetByName(META_SHEET);",
+"  if (!meta) {",
+"    meta = ss.insertSheet(META_SHEET);",
+"    meta.appendRow(['account', '我的溫暖存摺']);",
+"    meta.appendRow(['opening', 0]);",
+"  }",
+"  return { sheet: sheet, meta: meta };",
+"}",
+"",
+"function readAll_() {",
+"  const s = sheets_();",
+"  const rows = s.sheet.getDataRange().getValues();",
+"  const tz = Session.getScriptTimeZone();",
+"  const entries = [];",
+"  for (let i = 1; i < rows.length; i++) {",
+"    const r = rows[i];",
+"    if (!r[0]) continue;",
+"    const date = (r[1] instanceof Date)",
+"      ? Utilities.formatDate(r[1], tz, 'yyyy-MM-dd')",
+"      : String(r[1]).slice(0, 10);",
+"    entries.push({",
+"      id: String(r[0]), date: date,",
+"      type: r[2] === 'out' ? 'out' : 'in',",
+"      title: String(r[3] || ''),",
+"      amount: Math.abs(Number(r[4]) || 0),",
+"      note: String(r[5] || '')",
+"    });",
+"  }",
+"  const metaRows = s.meta.getDataRange().getValues();",
+"  let account = '我的溫暖存摺', opening = 0;",
+"  metaRows.forEach(function (r) {",
+"    if (r[0] === 'account') account = String(r[1] || account);",
+"    if (r[0] === 'opening') opening = Number(r[1]) || 0;",
+"  });",
+"  return { ok: true, account: account, opening: opening, entries: entries };",
+"}",
+"",
+"function addEntry_(e) {",
+"  const s = sheets_();",
+"  s.sheet.appendRow([",
+"    String(e.id), String(e.date), e.type === 'out' ? 'out' : 'in',",
+"    String(e.title || ''), Math.abs(Number(e.amount) || 0),",
+"    String(e.note || ''), new Date()",
+"  ]);",
+"}",
+"",
+"function findRow_(sheet, id) {",
+"  const ids = sheet.getRange(1, 1, sheet.getLastRow(), 1).getValues();",
+"  for (let i = 1; i < ids.length; i++) {",
+"    if (String(ids[i][0]) === String(id)) return i + 1;",
+"  }",
+"  return -1;",
+"}",
+"",
+"function updateEntry_(e) {",
+"  const s = sheets_();",
+"  const row = findRow_(s.sheet, e.id);",
+"  if (row < 0) throw new Error('找不到這一筆');",
+"  s.sheet.getRange(row, 2, 1, 5).setValues([[",
+"    String(e.date), e.type === 'out' ? 'out' : 'in',",
+"    String(e.title || ''), Math.abs(Number(e.amount) || 0),",
+"    String(e.note || '')",
+"  ]]);",
+"}",
+"",
+"function deleteEntry_(id) {",
+"  const s = sheets_();",
+"  const row = findRow_(s.sheet, id);",
+"  if (row < 0) throw new Error('找不到這一筆');",
+"  s.sheet.deleteRow(row);",
+"}",
+"",
+"function setMeta_(account, opening) {",
+"  const s = sheets_();",
+"  s.meta.getRange(1, 1, 2, 2).setValues([",
+"    ['account', String(account || '我的溫暖存摺')],",
+"    ['opening', Number(opening) || 0]",
+"  ]);",
+"}",
+"",
+"function json_(obj) {",
+"  return ContentService.createTextOutput(JSON.stringify(obj))",
+"    .setMimeType(ContentService.MimeType.JSON);",
+"}",
+""
+].join("\n");
+
+var MANIFEST = JSON.stringify({
+  name: "溫暖存摺",
+  short_name: "溫暖存摺",
+  description: "一筆一筆，慢慢存成安心。餘額與最新 5 筆明細。",
+  lang: "zh-Hant",
+  start_url: "./index.html",
+  scope: "./",
+  display: "standalone",
+  orientation: "portrait",
+  background_color: "#f2e7d3",
+  theme_color: "#c24836",
+  icons: [
+    { src: "icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }
+  ]
+}, null, 2) + "\n";
+
+var SW_JS = [
+"// 溫暖存摺 Service Worker：快取畫面外殼，資料每次向 GAS 讀最新。",
+"const CACHE = 'wennuan-passbook-v1';",
+"const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];",
+"",
+"self.addEventListener('install', function (event) {",
+"  event.waitUntil(",
+"    caches.open(CACHE).then(function (cache) { return cache.addAll(ASSETS); })",
+"      .then(function () { return self.skipWaiting(); })",
+"  );",
+"});",
+"",
+"self.addEventListener('activate', function (event) {",
+"  event.waitUntil(",
+"    caches.keys().then(function (keys) {",
+"      return Promise.all(keys.map(function (key) {",
+"        return key === CACHE ? null : caches.delete(key);",
+"      }));",
+"    }).then(function () { return self.clients.claim(); })",
+"  );",
+"});",
+"",
+"self.addEventListener('fetch', function (event) {",
+"  const url = new URL(event.request.url);",
+"  // GAS 資料永遠走網路，不進快取",
+"  if (url.hostname.indexOf('script.google') >= 0 ||",
+"      url.hostname.indexOf('googleusercontent') >= 0) return;",
+"  if (event.request.mode === 'navigate') {",
+"    event.respondWith(",
+"      fetch(event.request).catch(function () { return caches.match('./index.html'); })",
+"    );",
+"    return;",
+"  }",
+"  event.respondWith(",
+"    caches.match(event.request).then(function (hit) {",
+"      return hit || fetch(event.request);",
+"    })",
+"  );",
+"});",
+""
+].join("\n");
+
+var ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
+  + '<rect width="512" height="512" rx="110" fill="#f7ecd7"/>'
+  + '<circle cx="256" cy="256" r="168" fill="#c24836"/>'
+  + '<circle cx="256" cy="256" r="140" fill="none" stroke="#fff3e2" stroke-width="10" opacity="0.65"/>'
+  + '<text x="256" y="330" font-size="190" text-anchor="middle" fill="#fff3e2" '
+  + 'font-family="serif" font-weight="900">貯</text></svg>\n';
+
+function standaloneIndex(){
+  var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+  /* GAS 網址與管理密碼都不寫進下載檔：每台裝置第一次打開時輸入一次，
+     之後記在該裝置的瀏覽器。下載檔也不帶入目前畫面上的帳戶與明細。 */
+  html = html.replace(/(<input[^>]*id="(?:gUrl|setupUrl|gPassword)"[^>]*?) value="[^"]*"/g, "$1");
+  html = html.replace(/id="setupCard"(?! hidden)/, 'id="setupCard" hidden');
+  html = html.replace(/<div class="note-box" id="setupStatus"[^>]*>[\s\S]*?<\/div>/,
+    '<div class="note-box" id="setupStatus" hidden></div>');
+  html = html.replace(/<div class="note-box" id="gasStatus">[\s\S]*?<\/div>/,
+    '<div class="note-box" id="gasStatus">尚未連線。先照下方「部署教學」第 1 步拿到 GAS 網址，再貼回來這裡；連線成功後這台裝置會記住，下次不用再輸入。</div>');
+  html = html.replace(/<h1 class="account-name" id="accountName">[\s\S]*?<\/h1>/,
+    '<h1 class="account-name" id="accountName">我的溫暖存摺</h1>');
+  html = html.replace(/<span id="balanceNum">[\s\S]*?<\/span>/,
+    '<span id="balanceNum">0</span>');
+  html = html.replace(/<p class="balance-meta" id="balanceMeta">[\s\S]*?<\/p>/,
+    '<p class="balance-meta" id="balanceMeta">期初 NT$ 0 · 共 0 筆</p>');
+  html = html.replace(/<div class="v in" id="statIn">[\s\S]*?<\/div>/,
+    '<div class="v in" id="statIn">+0</div>');
+  html = html.replace(/<div class="v out" id="statOut">[\s\S]*?<\/div>/,
+    '<div class="v out" id="statOut">−0</div>');
+  html = html.replace(/<div class="v" id="statNet">[\s\S]*?<\/div>/,
+    '<div class="v" id="statNet">0</div>');
+  html = html.replace(/<span class="range" id="rangeText">[\s\S]*?<\/span>/,
+    '<span class="range" id="rangeText"></span>');
+  html = html.replace(/<span id="pageText">[\s\S]*?<\/span>/,
+    '<span id="pageText">第 1 / 1 頁</span>');
+  html = html.replace(/<div class="dots" id="dots" aria-hidden="true">[\s\S]*?<\/div>/,
+    '<div class="dots" id="dots" aria-hidden="true"></div>');
+  html = html.replace(/<span class="status-pill[^"]*" id="statusPill">/,
+    '<span class="status-pill" id="statusPill">');
+  html = html.replace(/<span id="statusText">[\s\S]*?<\/span>/,
+    '<span id="statusText">尚未連線</span>');
+  html = html.replace(/id="roleViewer" aria-pressed="(?:true|false)"/,
+    'id="roleViewer" aria-pressed="true"');
+  html = html.replace(/id="roleAdmin" aria-pressed="(?:true|false)"/,
+    'id="roleAdmin" aria-pressed="false"');
+  /* 下載檔一律從觀看者畫面開始，不帶入目前畫面上的明細 */
+  html = html.replace('<body class="admin">', "<body>");
+  html = html.replace(/<ul class="rows" id="rows">[\s\S]*?<\/ul>/,
+    '<ul class="rows" id="rows"></ul>');
+  html = html.replace("<head>",
+    "<head>\n<link rel=\"manifest\" href=\"manifest.webmanifest\" />"
+    + "\n<link rel=\"apple-touch-icon\" href=\"icon.svg\" />");
+  var swScript = "<script>if('serviceWorker' in navigator){"
+    + "window.addEventListener('load',function(){"
+    + "navigator.serviceWorker.register('sw.js').catch(function(){});});}"
+    + "<\/script>";
+  html = html.replace("</body>", swScript + "\n</body>");
+  return html;
+}
+
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    copyText(CODE_GS, "Code.gs 已複製，貼到 Apps Script 吧");
+  });
+});
+document.querySelectorAll("[data-download]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var kind = btn.getAttribute("data-download");
+    if (kind === "gas") downloadFile("Code.gs", CODE_GS);
+    else if (kind === "manifest") downloadFile("manifest.webmanifest", MANIFEST, "application/manifest+json;charset=utf-8");
+    else if (kind === "sw") downloadFile("sw.js", SW_JS, "text/javascript;charset=utf-8");
+    else if (kind === "icon") downloadFile("icon.svg", ICON_SVG, "image/svg+xml;charset=utf-8");
+    else if (kind === "index"){
+      downloadFile("index.html", standaloneIndex(), "text/html;charset=utf-8");
+      toast("index.html 已下載（不含 GAS 網址，第一次打開再輸入）");
+      return;
+    }
+    toast("檔案已下載");
+  });
+});
+
+/* ---------- 啟動 ---------- */
+setRole("viewer");
+resetForm();
+render();
+if (state.gasUrl){
+  /* 這台裝置記住過網址：直接自動連線，不再要求輸入 */
+  $("gUrl").value = state.gasUrl;
+  $("setupCard").hidden = true;
+  gasStatus("這台裝置已記住 GAS 網址，開啟時自動連線中……");
+  gasGet().then(function(){
+    gasStatus("已用這台裝置記住的 GAS 網址自動連線，並讀取最新資料。");
+    toast("已讀取最新存摺資料");
+  }).catch(function(err){
+    state.connected = false; render();
+    $("setupUrl").value = state.gasUrl;
+    $("setupCard").hidden = false;
+    setupStatus("用記住的網址連線失敗：" + err.message + "。可以檢查網址後重新連線，或切換到「管理者」按「忘記這台裝置記住的網址」。");
+    toast("讀取 GAS 資料失敗，請檢查網址");
+  });
+} else {
+  /* 第一次在這台裝置打開：請輸入一次 GAS 網址 */
+  $("setupCard").hidden = false;
+}
+</script>
+</body>
+</html>
