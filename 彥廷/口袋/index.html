@@ -202,6 +202,12 @@
     background:var(--field); border:1.5px solid var(--line); border-radius:14px; padding:12px 16px;
     font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.88rem; white-space:pre; overflow-x:auto; margin:10px 0;
   }
+  .pw-card{border-color:var(--shu)}
+  .pw-row{display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin-top:14px}
+  .pw-row label.f{flex:1 1 240px}
+  input.need-pw{border-color:var(--shu) !important; box-shadow:0 0 0 3px var(--sakura)}
+  .note-box.err{border-color:var(--shu); color:var(--ink)}
+  .note-box.ok{border-color:var(--matcha); color:var(--ink)}
   .setup-card{margin-top:0; margin-bottom:18px; border-color:var(--shu)}
   .setup-card .hint b{color:var(--ink)}
   .setup-card form .fields{display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px}
@@ -304,6 +310,17 @@
 
   <!-- ============ 管理者 ============ -->
   <div class="admin-only">
+    <section class="card pw-card" aria-label="管理密碼">
+      <h2>管理密碼（寫入需要）</h2>
+      <p class="hint">「連線成功」只代表 GAS 網址正確，<b>不代表密碼正確</b>。新增、編輯、刪除前，請先在這裡輸入管理密碼——要和 Code.gs 第一行的 <code>ADMIN_PASSWORD</code> 完全相同。密碼不會存在裝置上，所以每次打開網頁都要輸入一次。</p>
+      <div class="pw-row">
+        <label class="f">管理密碼<input type="password" id="adminPassword" placeholder="與 Code.gs 第一行 ADMIN_PASSWORD 相同" autocomplete="off" /></label>
+        <button type="button" class="btn" id="togglePwBtn">顯示密碼</button>
+        <button type="button" class="btn primary" id="verifyPwBtn">檢查密碼是否正確</button>
+      </div>
+      <div class="note-box" id="pwStatus">還沒檢查密碼。輸入後按「檢查密碼是否正確」，確認通過再記帳，就不會寫到一半才被擋下來。</div>
+    </section>
+
     <div class="grid2">
       <section class="card" aria-label="記一筆">
         <h2 id="formTitle">記一筆</h2>
@@ -349,7 +366,7 @@
       <form id="gasForm">
         <div class="fields" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
           <label class="f span2">GAS 網頁應用程式網址（…/exec，記在這台裝置）<input type="url" id="gUrl" placeholder="https://script.google.com/macros/s/……/exec" autocomplete="off" /></label>
-          <label class="f span2">管理密碼（寫入時用，不會存在裝置上）<input type="password" id="gPassword" placeholder="與 Code.gs 裡的 ADMIN_PASSWORD 相同" autocomplete="off" /></label>
+          <label class="f span2">管理密碼（與上方「管理密碼」同步，不會存在裝置上）<input type="password" id="gPassword" placeholder="與 Code.gs 第一行 ADMIN_PASSWORD 相同" autocomplete="off" /></label>
         </div>
         <div class="btn-row">
           <button type="submit" class="btn primary">連線並記住</button>
@@ -358,6 +375,7 @@
         </div>
       </form>
       <div class="note-box" id="gasStatus">尚未連線。先照下方「部署教學」第 1 步拿到 GAS 網址，再貼回來這裡；連線成功後這台裝置會記住，下次不用再輸入。</div>
+      <div class="note-box"><b>寫入顯示「密碼錯誤」時，依序檢查這三件事：</b>① 上方「管理密碼」有沒有輸入（每次打開網頁都要輸入一次，連線成功不等於密碼正確）；② 輸入的密碼和 Code.gs 第一行 <code>ADMIN_PASSWORD</code> 是否完全相同（注意大小寫，可按「顯示密碼」核對）；③ 如果改過 Code.gs 的密碼，有沒有重新「部署 → 管理部署作業 → 編輯 → 新版本」——沒重新部署的話，GAS 用的還是舊密碼。檢查完按上方「檢查密碼是否正確」先測試，通過再記帳。</div>
     </section>
 
     <section class="card" aria-label="資料工具">
@@ -381,10 +399,10 @@
         <summary><span class="step">1</span>Google 試算表 ＋ GAS（存資料）</summary>
         <ol>
           <li>新建一個 <b>Google 試算表</b>，<b>保持完全空白就可以</b>，不用自己建工作表、不用打欄位名稱。點上方 <b>擴充功能 → Apps Script</b>。</li>
-          <li>把編輯器裡的內容全部刪掉，貼上下面複製的 <code>Code.gs</code>，並把第一行的 <code>ADMIN_PASSWORD</code> 改成你自己的管理密碼。</li>
+          <li>把編輯器裡的內容全部刪掉，貼上下面複製的 <code>Code.gs</code>，並把第一行的 <code>ADMIN_PASSWORD</code> 改成你自己的管理密碼（引號要留著，例如 <code>const ADMIN_PASSWORD = 'abc123';</code>，純數字密碼也要加引號）。</li>
           <li>點 <b>部署 → 新增部署作業 → 網頁應用程式</b>：執行身分選「我」，存取權選「所有人」，按部署並授權。</li>
           <li>複製產生的 <code>https://script.google.com/macros/s/……/exec</code> 網址，貼回上方「連接 Google GAS」，按「連線並記住」。網址會記在這台裝置的瀏覽器，下次打開不用再輸入；它不會被寫進 index.html 檔案。</li>
-          <li>之後改了 Code.gs，要再部署一次「新版本」，網址才會更新到新程式。</li>
+          <li>之後只要改了 Code.gs（<b>包括改管理密碼</b>），都要再部署一次「新版本」：<b>部署 → 管理部署作業 → 鉛筆圖示 → 版本選「新版本」→ 部署</b>。沒重新部署的話，GAS 用的還是舊程式和舊密碼，寫入就會顯示「密碼錯誤」。</li>
         </ol>
         <div class="note-box"><b>欄位不用自己建</b>：第一次連線時，程式會自動在試算表建立兩張工作表——「存摺明細」（欄位依序是 id、date、type、title、amount、note、createdAt）和「存摺設定」（account、opening）。原本那張空白工作表留著沒關係。之後不要改這兩張工作表的名稱，也不要改第一列欄位名稱，不然程式會找不到資料。</div>
         <div class="btn-row">
@@ -632,8 +650,86 @@ function gasGet(){
     applyRemote(data);
   });
 }
+/* 管理密碼：上方密碼欄與 GAS 卡片密碼欄同步；前後空白自動去掉，
+   避免複製貼上多帶空白就被 GAS 擋下。密碼不儲存，每次打開都要輸入。 */
+function currentPassword(){
+  var v = ($("adminPassword").value || $("gPassword").value || "").trim();
+  state.password = v;
+  return v;
+}
+function syncPasswordFields(fromId){
+  var v = $(fromId).value;
+  $("adminPassword").value = v;
+  $("gPassword").value = v;
+  state.password = v.trim();
+  $("adminPassword").classList.remove("need-pw");
+  $("gPassword").classList.remove("need-pw");
+}
+$("adminPassword").addEventListener("input", function(){ syncPasswordFields("adminPassword"); });
+$("gPassword").addEventListener("input", function(){ syncPasswordFields("gPassword"); });
+$("togglePwBtn").addEventListener("click", function(){
+  var show = $("adminPassword").type === "password";
+  $("adminPassword").type = show ? "text" : "password";
+  $("gPassword").type = show ? "text" : "password";
+  this.textContent = show ? "隱藏密碼" : "顯示密碼";
+});
+function pwStatus(msg, kind){
+  var box = $("pwStatus");
+  box.textContent = msg;
+  box.classList.toggle("err", kind === "err");
+  box.classList.toggle("ok", kind === "ok");
+}
+function focusPassword(msg){
+  pwStatus(msg, "err");
+  gasStatus(msg);
+  $("adminPassword").classList.add("need-pw");
+  $("adminPassword").scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(function(){ $("adminPassword").focus(); }, 350);
+  toast("請先確認管理密碼，這一筆還沒寫入");
+}
+var PW_WRONG_MSG = "管理密碼不正確，這一筆還沒寫入（內容有保留，改好密碼再按一次即可）。"
+  + "請檢查：①密碼和 Code.gs 第一行 ADMIN_PASSWORD 是否完全相同（注意大小寫，可按「顯示密碼」核對）；"
+  + "②改過 Code.gs 密碼後，有沒有重新部署「新版本」——沒重新部署，GAS 用的還是舊密碼。";
+function verifyPassword(){
+  if (!state.gasUrl || !state.connected){
+    pwStatus("還沒連上 GAS：先在下方「連接 Google GAS」貼上網址並連線，再檢查密碼。", "err");
+    toast("請先連線 GAS");
+    return Promise.resolve(false);
+  }
+  if (!currentPassword()){
+    focusPassword("還沒輸入管理密碼。連線成功只代表網址正確；寫入前請先在這裡輸入密碼（每次打開網頁都要輸入一次）。");
+    return Promise.resolve(false);
+  }
+  pwStatus("檢查密碼中……");
+  return fetch(state.gasUrl, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "verify", password: state.password })
+  }).then(function(res){ return res.json(); }).then(function(data){
+    if (data && data.ok){
+      pwStatus("密碼正確，可以放心記帳了。", "ok");
+      toast("管理密碼正確");
+      return true;
+    }
+    var err = (data && data.error) || "";
+    if (err.indexOf("未知的 action") >= 0){
+      /* 舊版 Code.gs 沒有 verify：密碼檢查排在 action 判斷之前，
+         回「未知的 action」代表密碼已經通過。 */
+      pwStatus("密碼正確，可以記帳。提醒：你的 Code.gs 是舊版，建議重新複製新版 Code.gs 並部署「新版本」，之後就能直接檢查密碼。", "ok");
+      toast("管理密碼正確");
+      return true;
+    }
+    focusPassword(PW_WRONG_MSG);
+    return false;
+  }).catch(function(err){
+    pwStatus("檢查密碼失敗：" + err.message + "。請確認網路與 GAS 網址後再試一次。", "err");
+    return false;
+  });
+}
+$("verifyPwBtn").addEventListener("click", verifyPassword);
+
 function gasPost(payload){
-  payload.password = state.password;
+  payload.password = currentPassword();
   return fetch(state.gasUrl, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -673,8 +769,8 @@ $("setupForm").addEventListener("submit", function(ev){
   setupStatus("連線中……");
   connectWithUrl(url).then(function(){
     setupStatus("");
-    gasStatus("連線成功，已讀取最新資料。網址已記在這台裝置的瀏覽器，下次打開不用再輸入。");
-    toast("已連接 GAS，下次打開不用再輸入網址");
+    gasStatus("連線成功，已讀取最新資料。網址已記在這台裝置的瀏覽器，下次打開不用再輸入。寫入時切換到「管理者」，先輸入管理密碼再記帳。");
+    toast("已連接 GAS；記帳前記得輸入管理密碼");
   }).catch(function(err){
     state.connected = false; render();
     setupStatus("連線失敗：" + err.message + "。請確認網址是 …/exec 結尾，且部署時存取權選「所有人」。連線成功前不會記住網址，修正後再按一次即可。");
@@ -697,8 +793,10 @@ $("gasForm").addEventListener("submit", function(ev){
   }
   gasStatus("連線中……");
   connectWithUrl(url).then(function(){
-    gasStatus("連線成功，已讀取最新資料。網址已記在這台裝置的瀏覽器，下次打開自動連線、不用再輸入；之後新增、編輯、刪除都會直接存進 Google 試算表（寫入時會檢查管理密碼，密碼不會被記住）。");
+    gasStatus("連線成功，已讀取最新資料。網址已記在這台裝置的瀏覽器，下次打開自動連線、不用再輸入。注意：連線成功只代表網址正確，寫入還需要管理密碼（密碼不會被記住，每次打開都要輸入）。");
     toast("已連接 GAS");
+    if (currentPassword()) verifyPassword();
+    else pwStatus("已連線，但還沒輸入管理密碼：記帳前請先在這裡輸入密碼，再按「檢查密碼是否正確」確認。", "err");
   }).catch(function(err){
     state.connected = false; render();
     gasStatus("連線失敗：" + err.message + "。請確認網址是 …/exec 結尾，且部署時存取權選「所有人」。這次輸入的網址沒有被記住。");
@@ -726,12 +824,22 @@ $("gasForgetBtn").addEventListener("click", function(){
 /* 有 GAS 網址時，寫入走 GAS；沒有就只改本機畫面 */
 function commit(payload, applyLocal, doneMsg){
   if (state.gasUrl && state.connected){
-    state.password = $("gPassword").value;
-    return gasPost(payload).then(function(){ toast(doneMsg); })
-      .catch(function(err){ toast("GAS 寫入失敗：" + err.message); });
+    if (!currentPassword()){
+      focusPassword("還沒輸入管理密碼，這一筆還沒寫入（內容有保留）。請在這裡輸入密碼——要和 Code.gs 第一行 ADMIN_PASSWORD 相同——再按一次「寫進存摺」。");
+      return Promise.resolve(false);
+    }
+    return gasPost(payload).then(function(){
+      pwStatus("密碼正確，剛才那一筆已寫入 Google 試算表。", "ok");
+      toast(doneMsg);
+      return true;
+    }).catch(function(err){
+      if (String(err.message).indexOf("密碼") >= 0) focusPassword(PW_WRONG_MSG);
+      else toast("GAS 寫入失敗：" + err.message + "（內容有保留，可再按一次）");
+      return false;
+    });
   }
   applyLocal(); state.page = 0; render(); toast(doneMsg);
-  return Promise.resolve();
+  return Promise.resolve(true);
 }
 
 /* ---------- 記一筆 / 編輯 ---------- */
@@ -781,7 +889,7 @@ $("entryForm").addEventListener("submit", function(ev){
       state.demo = false;
     },
     editing ? "已更新這一筆" : "已寫進存摺"
-  ).then(resetForm);
+  ).then(function(ok){ if (ok) resetForm(); });
 });
 
 /* 明細上的編輯 / 刪除（刪除要按兩次確認） */
@@ -938,8 +1046,16 @@ var CODE_GS = [
 "function doPost(e) {",
 "  try {",
 "    const body = JSON.parse(e.postData.contents);",
-"    if (body.password !== ADMIN_PASSWORD) {",
+"    // 密碼一律轉成文字再比對（純數字密碼沒加引號也不會永遠錯誤），前後空白忽略",
+"    const inputPassword = String((body && body.password) || '').trim();",
+"    if (String(ADMIN_PASSWORD).trim() === '請改成你的管理密碼') {",
+"      return json_({ ok: false, error: 'Code.gs 第一行的 ADMIN_PASSWORD 還沒改成你的密碼，改好後要重新部署新版本' });",
+"    }",
+"    if (inputPassword !== String(ADMIN_PASSWORD).trim()) {",
 "      return json_({ ok: false, error: '管理密碼不正確' });",
+"    }",
+"    if (body.action === 'verify') {",
+"      return json_({ ok: true, verified: true });",
 "    }",
 "    const lock = LockService.getScriptLock();",
 "    lock.waitLock(10000);",
@@ -1121,7 +1237,10 @@ function standaloneIndex(){
   var html = "<!doctype html>\n" + document.documentElement.outerHTML;
   /* GAS 網址與管理密碼都不寫進下載檔：每台裝置第一次打開時輸入一次，
      之後記在該裝置的瀏覽器。下載檔也不帶入目前畫面上的帳戶與明細。 */
-  html = html.replace(/(<input[^>]*id="(?:gUrl|setupUrl|gPassword)"[^>]*?) value="[^"]*"/g, "$1");
+  html = html.replace(/(<input[^>]*id="(?:gUrl|setupUrl|gPassword|adminPassword)"[^>]*?) value="[^"]*"/g, "$1");
+  html = html.replace(/type="text" id="(adminPassword|gPassword)"/g, 'type="password" id="$1"');
+  html = html.replace(/<div class="note-box[^"]*" id="pwStatus">[\s\S]*?<\/div>/,
+    '<div class="note-box" id="pwStatus">還沒檢查密碼。輸入後按「檢查密碼是否正確」，確認通過再記帳，就不會寫到一半才被擋下來。</div>');
   html = html.replace(/id="setupCard"(?! hidden)/, 'id="setupCard" hidden');
   html = html.replace(/<div class="note-box" id="setupStatus"[^>]*>[\s\S]*?<\/div>/,
     '<div class="note-box" id="setupStatus" hidden></div>');
@@ -1199,7 +1318,7 @@ if (state.gasUrl){
   $("setupCard").hidden = true;
   gasStatus("這台裝置已記住 GAS 網址，開啟時自動連線中……");
   gasGet().then(function(){
-    gasStatus("已用這台裝置記住的 GAS 網址自動連線，並讀取最新資料。");
+    gasStatus("已用這台裝置記住的 GAS 網址自動連線，並讀取最新資料。管理密碼不會被記住，記帳前請先在上方輸入密碼。");
     toast("已讀取最新存摺資料");
   }).catch(function(err){
     state.connected = false; render();
