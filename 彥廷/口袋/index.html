@@ -266,7 +266,13 @@
       </div>
     </form>
     <div class="note-box" id="setupStatus" hidden></div>
-    <div class="note-box"><b>試算表空白就可以</b>，不用自己建欄位。第一次連線時，程式會自動建立「存摺明細」與「存摺設定」兩張工作表和欄位（明細欄位：id、date、type、title、amount、note、createdAt）。還沒部署 GAS 的話，切換到「管理者」看下方部署教學第 1 步。</div>
+    <div class="note-box"><b>還沒有 GAS 網址？先拿 GAS 檔案。</b>下載 <code>Code.gs</code>（這就是 GAS 後端檔案），把內容貼到 Google 試算表 → 擴充功能 → Apps Script，設定指令碼屬性 <code>ADMIN_KEY</code> 後部署為網頁應用程式，再把產生的 …/exec 網址貼回上方。詳細步驟在「管理者」下方部署教學第 1 步。
+      <div class="btn-row">
+        <button type="button" class="btn primary" data-download="gas">下載 Code.gs（GAS 檔案）</button>
+        <button type="button" class="btn" data-copy="gas">複製 Code.gs</button>
+      </div>
+    </div>
+    <div class="note-box"><b>試算表空白就可以</b>，不用自己建欄位。第一次連線時，程式會自動建立「存摺明細」與「存摺設定」兩張工作表和欄位（明細欄位：id、date、type、title、amount、note、createdAt）。</div>
   </section>
 
   <section class="hero">
@@ -312,9 +318,9 @@
   <div class="admin-only">
     <section class="card pw-card" aria-label="管理密碼">
       <h2>管理密碼（寫入需要）</h2>
-      <p class="hint">「連線成功」只代表 GAS 網址正確，<b>不代表密碼正確</b>。新增、編輯、刪除前，請先在這裡輸入管理密碼——要和 Code.gs 第一行的 <code>ADMIN_PASSWORD</code> 完全相同。密碼不會存在裝置上，所以每次打開網頁都要輸入一次。</p>
+      <p class="hint">「連線成功」只代表 GAS 網址正確，<b>不代表密碼正確</b>。新增、編輯、刪除前，請先在這裡輸入管理密碼——要和 Apps Script「專案設定 → 指令碼屬性」裡 <code>ADMIN_KEY</code> 的值完全相同。密碼不會存在裝置上，所以每次打開網頁都要輸入一次。</p>
       <div class="pw-row">
-        <label class="f">管理密碼<input type="password" id="adminPassword" placeholder="與 Code.gs 第一行 ADMIN_PASSWORD 相同" autocomplete="off" /></label>
+        <label class="f">管理密碼<input type="password" id="adminPassword" placeholder="與指令碼屬性 ADMIN_KEY 的值相同" autocomplete="off" /></label>
         <button type="button" class="btn" id="togglePwBtn">顯示密碼</button>
         <button type="button" class="btn primary" id="verifyPwBtn">檢查密碼是否正確</button>
       </div>
@@ -366,7 +372,7 @@
       <form id="gasForm">
         <div class="fields" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
           <label class="f span2">GAS 網頁應用程式網址（…/exec，記在這台裝置）<input type="url" id="gUrl" placeholder="https://script.google.com/macros/s/……/exec" autocomplete="off" /></label>
-          <label class="f span2">管理密碼（與上方「管理密碼」同步，不會存在裝置上）<input type="password" id="gPassword" placeholder="與 Code.gs 第一行 ADMIN_PASSWORD 相同" autocomplete="off" /></label>
+          <label class="f span2">管理密碼（與上方「管理密碼」同步，不會存在裝置上）<input type="password" id="gPassword" placeholder="與指令碼屬性 ADMIN_KEY 的值相同" autocomplete="off" /></label>
         </div>
         <div class="btn-row">
           <button type="submit" class="btn primary">連線並記住</button>
@@ -375,7 +381,7 @@
         </div>
       </form>
       <div class="note-box" id="gasStatus">尚未連線。先照下方「部署教學」第 1 步拿到 GAS 網址，再貼回來這裡；連線成功後這台裝置會記住，下次不用再輸入。</div>
-      <div class="note-box"><b>寫入顯示「密碼錯誤」時，依序檢查這三件事：</b>① 上方「管理密碼」有沒有輸入（每次打開網頁都要輸入一次，連線成功不等於密碼正確）；② 輸入的密碼和 Code.gs 第一行 <code>ADMIN_PASSWORD</code> 是否完全相同（注意大小寫，可按「顯示密碼」核對）；③ 如果改過 Code.gs 的密碼，有沒有重新「部署 → 管理部署作業 → 編輯 → 新版本」——沒重新部署的話，GAS 用的還是舊密碼。檢查完按上方「檢查密碼是否正確」先測試，通過再記帳。</div>
+      <div class="note-box"><b>寫入顯示「密碼錯誤」時，依序檢查這三件事：</b>① 上方「管理密碼」有沒有輸入（每次打開網頁都要輸入一次，連線成功不等於密碼正確）；② 輸入的密碼和 Apps Script「專案設定 → 指令碼屬性」裡 <code>ADMIN_KEY</code> 的值是否完全相同（注意大小寫，可按「顯示密碼」核對）；③ 如果剛換過 Code.gs，有沒有重新「部署 → 管理部署作業 → 編輯 → 新版本」——沒重新部署的話，GAS 跑的還是舊程式（舊程式不認 ADMIN_KEY，密碼打對也會被擋）。只改 ADMIN_KEY 的值不用重新部署，立刻生效。檢查完按上方「檢查密碼是否正確」先測試，通過再記帳。</div>
     </section>
 
     <section class="card" aria-label="資料工具">
@@ -399,15 +405,23 @@
         <summary><span class="step">1</span>Google 試算表 ＋ GAS（存資料）</summary>
         <ol>
           <li>新建一個 <b>Google 試算表</b>，<b>保持完全空白就可以</b>，不用自己建工作表、不用打欄位名稱。點上方 <b>擴充功能 → Apps Script</b>。</li>
-          <li>把編輯器裡的內容全部刪掉，貼上下面複製的 <code>Code.gs</code>，並把第一行的 <code>ADMIN_PASSWORD</code> 改成你自己的管理密碼（引號要留著，例如 <code>const ADMIN_PASSWORD = 'abc123';</code>，純數字密碼也要加引號）。</li>
+          <li>把編輯器裡的內容全部刪掉，貼上下面複製的 <code>Code.gs</code>（密碼<b>不要</b>寫進程式碼）。接著點左邊齒輪「<b>專案設定</b>」→ 下方「<b>指令碼屬性</b>」→「新增指令碼屬性」：屬性填 <code>ADMIN_KEY</code>、值填你自己的管理密碼，按「儲存指令碼屬性」。</li>
           <li>點 <b>部署 → 新增部署作業 → 網頁應用程式</b>：執行身分選「我」，存取權選「所有人」，按部署並授權。</li>
           <li>複製產生的 <code>https://script.google.com/macros/s/……/exec</code> 網址，貼回上方「連接 Google GAS」，按「連線並記住」。網址會記在這台裝置的瀏覽器，下次打開不用再輸入；它不會被寫進 index.html 檔案。</li>
-          <li>之後只要改了 Code.gs（<b>包括改管理密碼</b>），都要再部署一次「新版本」：<b>部署 → 管理部署作業 → 鉛筆圖示 → 版本選「新版本」→ 部署</b>。沒重新部署的話，GAS 用的還是舊程式和舊密碼，寫入就會顯示「密碼錯誤」。</li>
+          <li>之後只要改了 Code.gs，都要再部署一次「新版本」：<b>部署 → 管理部署作業 → 鉛筆圖示 → 版本選「新版本」→ 部署</b>。沒重新部署的話，GAS 跑的還是舊程式，寫入可能顯示「密碼錯誤」。只改 <code>ADMIN_KEY</code> 的值（換密碼）不用重新部署，儲存後立刻生效。</li>
         </ol>
         <div class="note-box"><b>欄位不用自己建</b>：第一次連線時，程式會自動在試算表建立兩張工作表——「存摺明細」（欄位依序是 id、date、type、title、amount、note、createdAt）和「存摺設定」（account、opening）。原本那張空白工作表留著沒關係。之後不要改這兩張工作表的名稱，也不要改第一列欄位名稱，不然程式會找不到資料。</div>
+        <div class="file-tree">檔案包內容
+passbook-pwa/
+├─ gas/
+│  └─ Code.gs          ← GAS 檔案，貼到 Apps Script（不要上傳 GitHub）
+├─ index.html
+├─ manifest.webmanifest
+├─ sw.js
+└─ icon.svg</div>
         <div class="btn-row">
-          <button type="button" class="btn primary" data-copy="gas">複製 Code.gs</button>
-          <button type="button" class="btn" data-download="gas">下載 Code.gs</button>
+          <button type="button" class="btn primary" data-download="gas">下載 Code.gs（GAS 檔案）</button>
+          <button type="button" class="btn" data-copy="gas">複製 Code.gs</button>
         </div>
       </details>
 
@@ -415,7 +429,7 @@
         <summary><span class="step">2</span>GitHub Pages（放網頁）</summary>
         <ol>
           <li>在 GitHub 新建一個 repo，例如 <code>wennuan-passbook</code>（公開）。</li>
-          <li>下載下面四個檔案，上傳到 repo，結構如下。<code>index.html</code> 裡面<b>不含 GAS 網址</b>：每台裝置第一次打開時輸入一次網址，之後那台裝置的瀏覽器會記住、自動連線，不用再輸入。</li>
+          <li>下載下面四個網頁檔案，上傳到 repo，結構如下（<code>gas/Code.gs</code> 是 GAS 檔案，只貼到 Apps Script，<b>不要上傳到 GitHub</b>）。<code>index.html</code> 裡面<b>不含 GAS 網址</b>：每台裝置第一次打開時輸入一次網址，之後那台裝置的瀏覽器會記住、自動連線，不用再輸入。</li>
           <li>repo 的 <b>Settings → Pages</b>：Source 選 <code>main</code> 分支、<code>/ (root)</code>，按 Save。</li>
           <li>等一兩分鐘，網址就是 <code>https://你的帳號.github.io/wennuan-passbook/</code>。</li>
         </ol>
@@ -688,8 +702,8 @@ function focusPassword(msg){
   toast("請先確認管理密碼，這一筆還沒寫入");
 }
 var PW_WRONG_MSG = "管理密碼不正確，這一筆還沒寫入（內容有保留，改好密碼再按一次即可）。"
-  + "請檢查：①密碼和 Code.gs 第一行 ADMIN_PASSWORD 是否完全相同（注意大小寫，可按「顯示密碼」核對）；"
-  + "②改過 Code.gs 密碼後，有沒有重新部署「新版本」——沒重新部署，GAS 用的還是舊密碼。";
+  + "請檢查：①密碼和 Apps Script「專案設定 → 指令碼屬性」裡 ADMIN_KEY 的值是否完全相同（注意大小寫，可按「顯示密碼」核對）；"
+  + "②剛換過 Code.gs 後，有沒有重新部署「新版本」——沒重新部署，GAS 跑的還是舊程式（不認 ADMIN_KEY）。";
 function verifyPassword(){
   if (!state.gasUrl || !state.connected){
     pwStatus("還沒連上 GAS：先在下方「連接 Google GAS」貼上網址並連線，再檢查密碼。", "err");
@@ -719,7 +733,8 @@ function verifyPassword(){
       toast("管理密碼正確");
       return true;
     }
-    focusPassword(PW_WRONG_MSG);
+    if (err.indexOf("還沒設定") >= 0) focusPassword(err);
+    else focusPassword(PW_WRONG_MSG);
     return false;
   }).catch(function(err){
     pwStatus("檢查密碼失敗：" + err.message + "。請確認網路與 GAS 網址後再試一次。", "err");
@@ -825,7 +840,7 @@ $("gasForgetBtn").addEventListener("click", function(){
 function commit(payload, applyLocal, doneMsg){
   if (state.gasUrl && state.connected){
     if (!currentPassword()){
-      focusPassword("還沒輸入管理密碼，這一筆還沒寫入（內容有保留）。請在這裡輸入密碼——要和 Code.gs 第一行 ADMIN_PASSWORD 相同——再按一次「寫進存摺」。");
+      focusPassword("還沒輸入管理密碼，這一筆還沒寫入（內容有保留）。請在這裡輸入密碼——要和指令碼屬性 ADMIN_KEY 的值相同——再按一次「寫進存摺」。");
       return Promise.resolve(false);
     }
     return gasPost(payload).then(function(){
@@ -833,7 +848,8 @@ function commit(payload, applyLocal, doneMsg){
       toast(doneMsg);
       return true;
     }).catch(function(err){
-      if (String(err.message).indexOf("密碼") >= 0) focusPassword(PW_WRONG_MSG);
+      if (String(err.message).indexOf("還沒設定") >= 0) focusPassword(err.message);
+      else if (String(err.message).indexOf("密碼") >= 0) focusPassword(PW_WRONG_MSG);
       else toast("GAS 寫入失敗：" + err.message + "（內容有保留，可再按一次）");
       return false;
     });
@@ -1032,10 +1048,12 @@ $("clearBtn").addEventListener("click", function(){
 /* ---------- 部署檔案內容 ---------- */
 var CODE_GS = [
 "// 溫暖存摺 — Google Apps Script 後端",
-"// 貼到 Google 試算表 → 擴充功能 → Apps Script，改好密碼後部署為「網頁應用程式」。",
+"// 貼到 Google 試算表 → 擴充功能 → Apps Script，再部署為「網頁應用程式」。",
 "// 觀看者：doGet 讀取（免密碼）。管理者：doPost 寫入（檢查密碼）。",
+"// 管理密碼存在「專案設定 → 指令碼屬性」的 ADMIN_KEY，不要寫在程式裡。",
+"// （舊版把密碼寫在下面 ADMIN_PASSWORD 的人不用改：沒設 ADMIN_KEY 時會改讀它。）",
 "",
-"const ADMIN_PASSWORD = '請改成你的管理密碼';",
+"const ADMIN_PASSWORD = '';",
 "const SHEET_NAME = '存摺明細';",
 "const META_SHEET = '存摺設定';",
 "",
@@ -1046,12 +1064,15 @@ var CODE_GS = [
 "function doPost(e) {",
 "  try {",
 "    const body = JSON.parse(e.postData.contents);",
-"    // 密碼一律轉成文字再比對（純數字密碼沒加引號也不會永遠錯誤），前後空白忽略",
+"    // 密碼一律轉成文字再比對，前後空白忽略",
 "    const inputPassword = String((body && body.password) || '').trim();",
-"    if (String(ADMIN_PASSWORD).trim() === '請改成你的管理密碼') {",
-"      return json_({ ok: false, error: 'Code.gs 第一行的 ADMIN_PASSWORD 還沒改成你的密碼，改好後要重新部署新版本' });",
+"    const stored = String(PropertiesService.getScriptProperties().getProperty('ADMIN_KEY') || '').trim();",
+"    const fallback = String(ADMIN_PASSWORD || '').trim();",
+"    const expected = stored || (fallback === '請改成你的管理密碼' ? '' : fallback);",
+"    if (!expected) {",
+"      return json_({ ok: false, error: 'GAS 還沒設定管理密碼：到 Apps Script「專案設定 → 指令碼屬性」新增 ADMIN_KEY（值填你的密碼）並儲存' });",
 "    }",
-"    if (inputPassword !== String(ADMIN_PASSWORD).trim()) {",
+"    if (inputPassword !== expected) {",
 "      return json_({ ok: false, error: '管理密碼不正確' });",
 "    }",
 "    if (body.action === 'verify') {",
