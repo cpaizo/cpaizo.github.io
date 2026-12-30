@@ -273,7 +273,7 @@
         <button type="button" class="btn" data-copy="gas">複製 Code.gs</button>
       </div>
     </div>
-    <div class="note-box"><b>試算表空白就可以</b>，不用自己建欄位。第一次連線時，程式會自動建立「存摺明細」與「存摺設定」兩張工作表和欄位（明細欄位：id、date、type、amount、note、createdAt）。</div>
+    <div class="note-box"><b>試算表空白就可以</b>，不用自己建欄位。第一次連線時，程式會自動建立「存摺明細」與「存摺設定」兩張工作表和欄位（明細欄位：id、date、type、title、amount、note、createdAt；其中 title 是「項目」欄，只保留在試算表裡，網頁上不會顯示、也不用填）。</div>
   </section>
 
   <section class="hero">
@@ -411,7 +411,7 @@
           <li>複製產生的 <code>https://script.google.com/macros/s/……/exec</code> 網址，貼回上方「連接 Google GAS」，按「連線並記住」。網址會記在這台裝置的瀏覽器，下次打開不用再輸入；它不會被寫進 index.html 檔案。</li>
           <li>之後只要改了 Code.gs，都要再部署一次「新版本」：<b>部署 → 管理部署作業 → 鉛筆圖示 → 版本選「新版本」→ 部署</b>。沒重新部署的話，GAS 跑的還是舊程式，寫入可能顯示「密碼錯誤」。只改 <code>ADMIN_KEY</code> 的值（換密碼）不用重新部署，儲存後立刻生效。</li>
         </ol>
-        <div class="note-box"><b>欄位不用自己建</b>：第一次連線時，程式會自動在試算表建立兩張工作表——「存摺明細」（欄位依序是 id、date、type、amount、note、createdAt）和「存摺設定」（account、opening）。原本那張空白工作表留著沒關係。之後不要改這兩張工作表的名稱，也不要改第一列欄位名稱，不然程式會找不到資料。舊版試算表若已有 title（項目）欄，新版 Code.gs 會自動辨識、金額不受影響；更新 Code.gs 並重新部署「新版本」後，可以手動把試算表裡的 title 欄整欄刪除。</div>
+        <div class="note-box"><b>欄位不用自己建</b>：第一次連線時，程式會自動在試算表建立兩張工作表——「存摺明細」（欄位依序是 id、date、type、title、amount、note、createdAt）和「存摺設定」（account、opening）。原本那張空白工作表留著沒關係。試算表上的欄位全部保留、不要刪欄（包含 title 項目欄），也不要改這兩張工作表的名稱和第一列欄位名稱，不然程式會找不到資料。「項目」只拿掉網頁上的顯示與輸入，試算表裡的 title 欄和原本的值都會保留，編輯明細時也不會被清掉。如果試算表第一列沒有欄位名稱（直接是資料），更新 Code.gs 並重新部署「新版本」後，第一次讀取就會自動在最上面補回完整欄位列，原本的資料往下移、不會被刪掉。</div>
         <div class="file-tree">檔案包內容
 passbook-pwa/
 ├─ gas/
@@ -710,6 +710,7 @@ function applyRemote(data){
     return { id: String(e.id || newId()),
              date: normalizeDateStr(e.date) || normalizeDateStr(e.createdAt),
              type: e.type === "out" ? "out" : "in",
+             title: String(e.title || ""),
              amount: Math.abs(Number(e.amount) || 0),
              note: String(e.note || ""), seq: i };
   });
@@ -964,10 +965,14 @@ $("cancelEditBtn").addEventListener("click", resetForm);
 
 $("entryForm").addEventListener("submit", function(ev){
   ev.preventDefault();
+  var editingEntry = state.editingId
+    ? state.entries.find(function(x){ return x.id === state.editingId; }) : null;
   var entry = {
     id: state.editingId || newId(),
     date: $("fDate").value || todayStr(),
     type: state.formType,
+    /* 網頁不顯示「項目」：編輯時把試算表原本的 title 原樣帶回去，不清掉 */
+    title: editingEntry ? String(editingEntry.title || "") : "",
     amount: Math.abs(Number($("fAmount").value) || 0),
     note: $("fNote").value.trim()
   };
@@ -1067,7 +1072,7 @@ $("demoBtn").addEventListener("click", function(){
   ];
   state.opening = 1000;
   state.entries = demo.map(function(d, i){
-    return { id: newId(), date: offsetDate(d[0]), type: d[1], amount: d[2], note: d[3], seq: i + 1 };
+    return { id: newId(), date: offsetDate(d[0]), type: d[1], title: "", amount: d[2], note: d[3], seq: i + 1 };
   });
   seqCounter = demo.length;
   state.demo = true; state.connected = false; state.page = 0;
@@ -1078,10 +1083,10 @@ $("demoBtn").addEventListener("click", function(){
 
 $("exportCsvBtn").addEventListener("click", function(){
   var r = withBalanceDesc();
-  var lines = ["日期,類型,金額,備註,餘額"];
+  var lines = ["日期,類型,項目,金額,備註,餘額"];
   r.list.slice().reverse().forEach(function(e){
     function q(s){ return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; }
-    lines.push([e.date, e.type === "in" ? "存入" : "支出",
+    lines.push([e.date, e.type === "in" ? "存入" : "支出", q(e.title || ""),
       (e.type === "in" ? "" : "-") + e.amount, q(e.note || ""), e.after].join(","));
   });
   downloadFile("wennuan-passbook.csv", "﻿" + lines.join("\r\n"), "text/csv;charset=utf-8");
@@ -1104,8 +1109,9 @@ $("importFile").addEventListener("change", function(ev){
     state.opening = Number(data.opening) || 0;
     state.entries = entries.map(function(e, i){
       return { id: String(e.id || newId()), date: normalizeDateStr(e.date) || normalizeDateStr(e.createdAt), type: e.type === "out" ? "out" : "in",
+               title: String(e.title || ""),
                amount: Math.abs(Number(e.amount) || 0),
-               note: [e.title, e.note].filter(Boolean).join(" · "), seq: i + 1 };
+               note: String(e.note || ""), seq: i + 1 };
     });
     seqCounter = state.entries.length;
     state.demo = false; state.page = 0;
@@ -1137,6 +1143,7 @@ var CODE_GS = [
 "",
 "const ADMIN_PASSWORD = '';",
 "const SHEET_NAME = '存摺明細';",
+"const ENTRY_HEADERS = ['id', 'date', 'type', 'title', 'amount', 'note', 'createdAt'];",
 "const META_SHEET = '存摺設定';",
 "",
 "function doGet(e) {",
@@ -1182,28 +1189,68 @@ var CODE_GS = [
 "  let sheet = ss.getSheetByName(SHEET_NAME);",
 "  if (!sheet) {",
 "    sheet = ss.insertSheet(SHEET_NAME);",
-"    sheet.appendRow(['id', 'date', 'type', 'amount', 'note', 'createdAt']);",
+"    sheet.appendRow(ENTRY_HEADERS.slice());",
+"  } else {",
+"    ensureHeaders_(sheet); // 試算表欄位全部保留：缺欄位列或缺欄就自動補回",
 "  }",
 "  let meta = ss.getSheetByName(META_SHEET);",
 "  if (!meta) {",
 "    meta = ss.insertSheet(META_SHEET);",
+"  }",
+"  if (meta.getLastRow() === 0) {",
 "    meta.appendRow(['account', '我的溫暖存摺']);",
 "    meta.appendRow(['opening', 0]);",
 "  }",
 "  return { sheet: sheet, meta: meta };",
 "}",
 "",
+"function ensureHeaders_(sheet) {",
+"  // 「項目」只從網頁拿掉，試算表欄位全部保留，欄位列一定要在：",
+"  // 工作表空白就寫入完整欄位列；第一列是資料（欄位列不見了）就在最上面",
+"  // 插入欄位列、資料往下移不刪除；缺個別欄位就補回正確位置。",
+"  if (sheet.getLastRow() === 0) {",
+"    sheet.appendRow(ENTRY_HEADERS.slice());",
+"    return;",
+"  }",
+"  function firstRow_() {",
+"    const lastCol = Math.max(sheet.getLastColumn(), 1);",
+"    return sheet.getRange(1, 1, 1, lastCol).getValues()[0]",
+"      .map(function (h) { return String(h == null ? '' : h).trim(); });",
+"  }",
+"  const known = firstRow_().filter(function (h) {",
+"    return ENTRY_HEADERS.indexOf(h) >= 0;",
+"  }).length;",
+"  if (known < 2) {",
+"    sheet.insertRowsBefore(1);",
+"    sheet.getRange(1, 1, 1, ENTRY_HEADERS.length).setValues([ENTRY_HEADERS.slice()]);",
+"    return;",
+"  }",
+"  ENTRY_HEADERS.forEach(function (name, i) {",
+"    const header = firstRow_();",
+"    if (header.indexOf(name) >= 0) return;",
+"    if (i === 0) {",
+"      sheet.insertColumnBefore(1);",
+"      sheet.getRange(1, 1).setValue(name);",
+"      return;",
+"    }",
+"    const prevIdx = header.indexOf(ENTRY_HEADERS[i - 1]);",
+"    const insertAfter = prevIdx >= 0 ? prevIdx + 1 : header.length; // 1-based 欄號",
+"    sheet.insertColumnAfter(insertAfter);",
+"    sheet.getRange(1, insertAfter + 1).setValue(name);",
+"  });",
+"}",
+"",
 "function layout_(sheet) {",
-"  // 依第一列欄位名稱找位置：舊版試算表有 title（項目）欄也能正確讀寫，",
-"  // 更新並重新部署後，可手動把試算表裡的 title 欄整欄刪除。",
+"  // 依第一列欄位名稱找位置，試算表欄位全部保留（包含 title 項目欄）；",
+"  // 網頁上不顯示項目，title 只存在試算表裡。",
 "  const header = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), 1)).getValues()[0];",
 "  const idx = {};",
 "  header.forEach(function (h, i) { idx[String(h).trim()] = i; });",
 "  function col(name, fallback) { return idx[name] != null ? idx[name] : fallback; }",
 "  return {",
-"    date: col('date', 1), type: col('type', 2),",
-"    amount: col('amount', 3), note: col('note', 4),",
-"    createdAt: col('createdAt', 5), hasTitle: idx['title'] != null",
+"    date: col('date', 1), type: col('type', 2), title: col('title', 3),",
+"    amount: col('amount', 4), note: col('note', 5),",
+"    createdAt: col('createdAt', 6), width: Math.max(header.length, 7)",
 "  };",
 "}",
 "",
@@ -1238,6 +1285,7 @@ var CODE_GS = [
 "    entries.push({",
 "      id: String(r[0]), date: date,",
 "      type: r[col.type] === 'out' ? 'out' : 'in',",
+"      title: String(r[col.title] || ''),",
 "      amount: Math.abs(Number(r[col.amount]) || 0),",
 "      note: String(r[col.note] || ''),",
 "      createdAt: formatDateCell_(r[col.createdAt])",
@@ -1255,9 +1303,14 @@ var CODE_GS = [
 "function addEntry_(e) {",
 "  const s = sheets_();",
 "  const col = layout_(s.sheet);",
-"  const row = [String(e.id), String(e.date), e.type === 'out' ? 'out' : 'in'];",
-"  if (col.hasTitle) row.push(''); // 舊版試算表保留 title 欄位置，不再寫入項目",
-"  row.push(Math.abs(Number(e.amount) || 0), String(e.note || ''), new Date());",
+"  const row = new Array(col.width).fill('');",
+"  row[0] = String(e.id);",
+"  row[col.date] = String(e.date);",
+"  row[col.type] = e.type === 'out' ? 'out' : 'in';",
+"  row[col.title] = String(e.title || ''); // 網頁不填項目：新筆 title 留空，欄位保留",
+"  row[col.amount] = Math.abs(Number(e.amount) || 0);",
+"  row[col.note] = String(e.note || '');",
+"  row[col.createdAt] = new Date();",
 "  s.sheet.appendRow(row);",
 "  s.sheet.getRange(s.sheet.getLastRow(), col.date + 1).setNumberFormat('yyyy-MM-dd');",
 "}",
@@ -1275,10 +1328,15 @@ var CODE_GS = [
 "  const row = findRow_(s.sheet, e.id);",
 "  if (row < 0) throw new Error('找不到這一筆');",
 "  const col = layout_(s.sheet);",
-"  const values = [String(e.date), e.type === 'out' ? 'out' : 'in'];",
-"  if (col.hasTitle) values.push(''); // 舊版試算表保留 title 欄位置，不再寫入項目",
-"  values.push(Math.abs(Number(e.amount) || 0), String(e.note || ''));",
-"  s.sheet.getRange(row, col.date + 1, 1, values.length).setValues([values]);",
+"  // 網頁不顯示項目：沒傳 title 就保留試算表裡原本的 title，不要清掉",
+"  const title = e.title == null",
+"    ? s.sheet.getRange(row, col.title + 1).getValue()",
+"    : String(e.title);",
+"  s.sheet.getRange(row, col.date + 1).setValue(String(e.date));",
+"  s.sheet.getRange(row, col.type + 1).setValue(e.type === 'out' ? 'out' : 'in');",
+"  s.sheet.getRange(row, col.title + 1).setValue(title);",
+"  s.sheet.getRange(row, col.amount + 1).setValue(Math.abs(Number(e.amount) || 0));",
+"  s.sheet.getRange(row, col.note + 1).setValue(String(e.note || ''));",
 "  s.sheet.getRange(row, col.date + 1).setNumberFormat('yyyy-MM-dd');",
 "}",
 "",
